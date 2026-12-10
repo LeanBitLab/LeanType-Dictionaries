@@ -134,4 +134,4 @@ jobs:
           python3 pipeline/make_release.py $ready --repo "$GITHUB_REPOSITORY" --skipped "$held" --check-links
           n=$(python3 -c 'import json; print(json.load(open("dist/manifest.json"))["release"])')
           if gh release view "v$n" >/dev/null 2>&1; then echo "::error::v$n already exists (an unpublished draft?). Publish or delete it first."; exit 1; fi
-          gh release create "v$n" --draft --target "$GITHUB_SHA" --title "LeanType Dictionaries v$n" --notes-file dist/notes.md dist/*.dict dist/*.zip dist/manifest.json
+          gh release create "v$n" --draft --target "$GITHUB_SHA" --title "LeanType Dictionaries v$n" --notes-file dist/notes.md dist/*.zip dist/manifest.json

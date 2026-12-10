@@ -4,7 +4,7 @@ Official autocorrect and next-word dictionaries for [LeanType Keyboard](https://
 
 ## 📋 System Requirements
 
-- **Host Keyboard**: [LeanType](https://github.com/LeanBitLab/LeanType). In-app download and importing the **Lite** and **Full** zips need a LeanType version that is not released yet; the main `.dict` file can already be imported.
+- **Host Keyboard**: [LeanType](https://github.com/LeanBitLab/LeanType). In-app download and zip import need a LeanType version that is not released yet.
 
 ---
 
@@ -12,14 +12,16 @@ Official autocorrect and next-word dictionaries for [LeanType Keyboard](https://
 
 The [latest release](https://github.com/LeanBitLab/LeanType-Dictionaries/releases/latest) has a table with the current links for every language, including languages it did not change.
 
-| file | what it does |
+Download **one zip** per language. Each holds the dictionary (words, autocorrect, spell checking) and next-word suggestions.
+
+| zip | next-word suggestions |
 |---|---|
-| main (`.dict`) | words, autocorrect and spell checking; every language needs it |
-| lite (`.zip`) | adds next-word suggestions, about 3.5 MB |
-| full (`.zip`) | more next-word suggestions, about 6 MB |
+| lite | about 3.5 MB |
+| full | about 6 MB, more of them |
 
 - **Standard flavor**: **Settings → Languages & Layouts → Dictionaries**, pick the language and download.
-- **Offline flavor**: download the files from the release and import them on the same screen.
+- **Offline flavor**: download the zip from the release and import it on the same screen.
+- **Before LeanType can open the zips**: unzip and import `main.dict` alone (no next-word suggestions).
 
 Languages marked *(beta)* met most but not all of our quality checks.
 

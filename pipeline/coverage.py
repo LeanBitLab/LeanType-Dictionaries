@@ -16,12 +16,14 @@ def one(l):
         return l, len(have), None, 0, f"tatoeba failed: {e}"
     tot = sum(c.values()); miss = [(n, w) for w, n in c.items() if w not in have]
     return l, len(have), 100 * (1 - sum(n for n, _ in miss) / tot), tot, " ".join(w for _, w in sorted(miss, reverse=True)[:8])
-langs = sys.argv[1:] or sorted(os.path.basename(p)[:-9] for p in glob.glob(f"{D}/arms/*_mainfull") if os.path.exists(p + "/ours.combined"))
-with concurrent.futures.ProcessPoolExecutor(3) as ex: rows = list(ex.map(one, [l for l in langs if l in TAT]))
-if os.path.exists(f"{D}/docs/COVERAGE.tsv"):   # languages not checked in this run keep their row
-    new = {r[0] for r in rows}
-    for f in (x.split("\t") for x in open(f"{D}/docs/COVERAGE.tsv", encoding="utf-8").read().splitlines()[1:]):
-        if f[0] not in new: rows.append((f[0], int(f[2]), None if f[1] == "?" else float(f[1]), int(f[3]), f[4] if len(f) > 4 else ""))
-rows.sort(key=lambda r: (r[2] is None, r[2] or 0))
-out = "lang\tcovered_%\tlist_words\ttest_tokens\tmost_frequent_missing\n" + "".join(f"{l}\t{'?' if p is None else f'{p:.1f}'}\t{n}\t{t}\t{ex}\n" for l, n, p, t, ex in rows)
-os.makedirs(f"{D}/docs", exist_ok=True); open(f"{D}/docs/COVERAGE.tsv", "w").write(out); print(out, end="")
+def main():
+    langs = sys.argv[1:] or sorted(os.path.basename(p)[:-9] for p in glob.glob(f"{D}/arms/*_mainfull") if os.path.exists(p + "/ours.combined"))
+    with concurrent.futures.ProcessPoolExecutor(3) as ex: rows = list(ex.map(one, [l for l in langs if l in TAT]))
+    if os.path.exists(f"{D}/docs/COVERAGE.tsv"):   # languages not checked in this run keep their row
+        new = {r[0] for r in rows}
+        for f in (x.split("\t") for x in open(f"{D}/docs/COVERAGE.tsv", encoding="utf-8").read().splitlines()[1:]):
+            if f[0] not in new: rows.append((f[0], int(f[2]), None if f[1] == "?" else float(f[1]), int(f[3]), f[4] if len(f) > 4 else ""))
+    rows.sort(key=lambda r: (r[2] is None, r[2] or 0))
+    out = "lang\tcovered_%\tlist_words\ttest_tokens\tmost_frequent_missing\n" + "".join(f"{l}\t{'?' if p is None else f'{p:.1f}'}\t{n}\t{t}\t{ex}\n" for l, n, p, t, ex in rows)
+    os.makedirs(f"{D}/docs", exist_ok=True); open(f"{D}/docs/COVERAGE.tsv", "w").write(out); print(out, end="")
+if __name__ == "__main__": main()

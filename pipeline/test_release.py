@@ -12,8 +12,8 @@ with tempfile.TemporaryDirectory() as t:
     two = release(["de"], one, "o/r", f"{t}/out2", t, ["ar"])
     assert two["release"] == 2 and two["languages"]["de"]["version"] == 2
     assert two["languages"]["fr"] == one["languages"]["fr"] and "/v1/fr-full-v1.zip" in two["languages"]["fr"]["files"]["full"]["url"]
-    assert sorted(f for f in os.listdir(f"{t}/out2") if f.startswith(("de", "fr"))) == ["de-full-v2.zip", "de-lite-v2.zip", "de-main-v2.dict"]
-    assert zipfile.ZipFile(f"{t}/out2/de-full-v2.zip").namelist() == ["ngram.dict.header", "ngram.dict.body"]
+    assert sorted(f for f in os.listdir(f"{t}/out2") if f.startswith(("de", "fr"))) == ["de-full-v2.zip", "de-lite-v2.zip"]
+    assert zipfile.ZipFile(f"{t}/out2/de-full-v2.zip").namelist() == ["main.dict", "ngram.dict.header", "ngram.dict.body"]
     n = open(f"{t}/out2/notes.md").read()
     assert "German: v1 -> v2, +0 words" in n and "French (beta) | v1" in n and "German (beta) **(updated)** | v2" in n and "quality bar): ar" in n
 print("ok")

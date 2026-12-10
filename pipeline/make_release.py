@@ -2,7 +2,7 @@
 """Package built languages into dist/ with the new manifest.json and release notes. Uploads nothing.
 Usage: make_release.py LANG... [--manifest manifest.json] [--repo OWNER/NAME] [--out dist] [--skipped "LANG ..."] [--check-links]
 The manifest lists every language ever released. Languages not named keep their entry (and their link into an older release)."""
-import argparse, hashlib, json, os, shutil, sys, urllib.request, zipfile
+import argparse, hashlib, json, os, sys, urllib.request, zipfile
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TIERS = {"lite": "35", "full": "60"}
 APP_LOCALE = {"en": "en-US", "iw": "he"}
@@ -20,11 +20,11 @@ def release(langs, old, repo, out, src, skipped=()):
         return {"url": f"{base}/{os.path.basename(path)}", "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
     for l in langs:
         v = entries.get(l, {}).get("version", 0) + 1
-        main = f"{out}/{l}-main-v{v}.dict"; shutil.copyfile(f"{src}/{l}_mainfull/main_{l}.dict", main)
-        files = {"main": entry(main)}
+        files = {}
         for tier, arm in TIERS.items():
             path = f"{out}/{l}-{tier}-v{v}.zip"
             with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+                z.write(f"{src}/{l}_mainfull/main_{l}.dict", "main.dict")
                 for ext in ("header", "body"): z.write(f"{src}/{l}{arm}/main_{l}/main_{l}/main_{l}.{ext}", f"ngram.dict.{ext}")
             files[tier] = entry(path)
         st = f"{src}/{l}.status"
@@ -47,11 +47,11 @@ def notes(m, old, updated, skipped):
     if skipped: out += ["Not updated (below the quality bar): " + ", ".join(skipped), ""]
     out += ["## All dictionaries", "",
             "The files listed under Assets are only the updated ones. This table links every language.",
-            "Each language needs its main file; lite or full adds next-word suggestions.", "",
-            "| language | version | main | lite | full |", "|---|---|---|---|---|"]
+            "Download one file per language: lite, or full for more next-word suggestions.", "",
+            "| language | version | lite | full |", "|---|---|---|---|"]
     for l, e in sorted(m["languages"].items(), key=lambda t: t[1]["name"]):
         mark = " **(updated)**" if l in updated else ""; beta = " (beta)" if e["status"] == "beta" else ""
-        cells = [f"[{f['bytes'] / 1e6:.1f} MB]({f['url']})" for f in (e["files"][k] for k in ("main", "lite", "full"))]
+        cells = [f"[{f['bytes'] / 1e6:.1f} MB]({f['url']})" for f in (e["files"][k] for k in ("lite", "full"))]
         out.append(f"| {e['name']}{beta}{mark} | v{e['version']} | " + " | ".join(cells) + " |")
     out += ["", "Sources and licences per language are in the LICENSES folder of this repository.", ""]
     return "\n".join(out)
