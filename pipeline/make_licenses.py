@@ -19,6 +19,7 @@ for l in langs:
         base = f"Word list: [{name}]({REPO}/{name}.source) from Helium314/aosp-dictionaries, source lists stated as CC BY 4.0."
     else:
         base = "Word list: TO CHECK (the build did not record which list was used)."; missing.append(l)
+    if "_" in l: rows.insert(0, f"| Hunspell dictionaries (wooorm/dictionaries) | yes/no checks to swap regional spellings; no words copied | see that repository, per language |\n")
     if gaps: rows.append(wiki.format("extra frequent words the list lacked"))
     if os.path.exists(f"{R}/hunspell/{l}.dic"): rows.append("| Hunspell dictionary (wooorm/dictionaries) | yes/no check when removing English words; no words copied | see that repository, per language |\n")
     open(f"{D}/LICENSES/{l}.md", "w", encoding="utf-8").write(

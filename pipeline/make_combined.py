@@ -33,8 +33,8 @@ print("removed English/web words", len(drop), file=sys.stderr)
 byte = lambda p: max(1, min(254, round(255 + 8.589237 * math.log2(p))))
 from collections import Counter
 def hand_list(kind):   # words kept by hand in additions/ and removals/, one per line, # for comments
-    p = f"{os.path.dirname(os.path.dirname(os.path.abspath(__file__)))}/{kind}/{lang}.txt"
-    return [x.strip() for x in open(p, encoding="utf-8") if x.strip() and not x.startswith("#")] if os.path.exists(p) else []
+    ps = [f"{os.path.dirname(os.path.dirname(os.path.abspath(__file__)))}/{kind}/{x}.txt" for x in dict.fromkeys((lang.split("_")[0], lang))]
+    return [x.strip() for p in ps if os.path.exists(p) for x in open(p, encoding="utf-8") if x.strip() and not x.startswith("#")]
 for w in hand_list("removals"): words.pop(w, None)
 for w in hand_list("additions"): words.setdefault(w, (20, ""))   # after the filters, so they never drop a hand-added word
 nlow = Counter(lower(w, lang) for w in words)  # forms per lowercase key: more than one means a cased twin exists

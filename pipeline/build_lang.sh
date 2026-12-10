@@ -9,8 +9,13 @@
 # Steps whose output exists are skipped. Timings per step go to data/LANG/timings.tsv (read them before optimising the next language).
 set -e
 mode=$1; l=$2; t3=$3
-export LDICT_LANG=${2:-}   # lower-casing rules (Turkish i)
+base=${l%_*}; tld=; export LDICT_LANG=$base   # lower-casing rules (Turkish i)
 [ "$l" != en ] || export LOCALE_TAG=en_US REF=${REF:-main_en_US__experimental}
+# dialects (en_GB, pt_BR): the base word list with its spellings swapped (dialect.py), corpus limited to the country's domain
+if [ "$l" != "$base" ]; then
+  tld=${l#*_}; tld=${tld,,}; [ $tld != gb ] || tld=uk; export LOCALE_TAG=$l
+  case $base in en) REF=${REF:-main_en_US__experimental};; pt) REF=${REF:-main_pt_PT__experimental};; esac
+fi
 D=$(cd "$(dirname "$0")/.." && pwd); R=${LDICT_DATA:-$HOME/ldict-data}; export LDICT_DATA=$R; B=https://codeberg.org/Helium314/aosp-dictionaries/raw/branch/main/wordlists
 cd $D; mkdir -p $R/$l $R/ref data arms eval; [ -e data/$l ] || ln -s $R/$l data/$l
 d=data/$l
@@ -18,8 +23,9 @@ step() { echo "PROGRESS $l $1"; STEP=$1; T0=$(date +%s); }
 done_step() { echo -e "$STEP\t$(( $(date +%s) - T0 ))" >> $d/timings.tsv; }
 
 c4_file() {  # $1 = shard number, $2 = shard count (5 digits); English C4 is outside the multilingual set
-  if [ $l = en ]; then printf 'en/c4-train.%05d-of-%s.json.gz' $1 $2; else printf 'multilingual/c4-%s.tfrecord-%05d-of-%s.json.gz' $l $1 $2; fi
+  if [ $base = en ]; then printf 'en/c4-train.%05d-of-%s.json.gz' $1 $2; else printf 'multilingual/c4-%s.tfrecord-%05d-of-%s.json.gz' $base $1 $2; fi
 }
+of_country() { if [ -n "$tld" ]; then grep --line-buffered -E "\"url\": ?\"https?://[^/\"]+\.$tld[/:\"]"; else cat; fi; }
 fetch_c4() {  # shard count differs per language: probe the candidates once and cache it; small languages need several shards for 150k docs
   [ -s $d/tok/caps.tsv ] && return 0
   [ "$(wc -l < $d/c4.jsonl 2>/dev/null || echo 0)" -ge 150000 ] && return 0
@@ -31,7 +37,7 @@ fetch_c4() {  # shard count differs per language: probe the candidates once and 
   CAP=1200000000   # bytes: Cyrillic/Arabic crawls reach 2.4 GB for 150k documents and fill the disk
   while [ "$(wc -l < $d/c4.jsonl)" -lt 150000 ] && [ "$(stat -c %s $d/c4.jsonl)" -lt $CAP ] && [ $i -lt 40 ]; do
     need=$(( 150000 - $(wc -l < $d/c4.jsonl) )); room=$(( CAP - $(stat -c %s $d/c4.jsonl) ))
-    curl -sL --fail --retry 3 "https://huggingface.co/datasets/allenai/c4/resolve/main/$(c4_file $i $n)" | gunzip -c 2>/dev/null | head -n $need | head -c $room >> $d/c4.jsonl || true
+    curl -sL --fail --retry 3 "https://huggingface.co/datasets/allenai/c4/resolve/main/$(c4_file $i $n)" | gunzip -c 2>/dev/null | of_country | head -n $need | head -c $room >> $d/c4.jsonl || true
     i=$((i+1)); done
   [ "$(tail -c1 $d/c4.jsonl | wc -l)" = 1 ] || sed -i '$d' $d/c4.jsonl   # drop a line cut by the byte cap
 }
@@ -71,7 +77,7 @@ fetch_tat() {  # Tatoeba is optional: without it the corpus test text and no rea
 
 if [ $mode = redo ]; then
   rm -rf $d/tok $d/counts3 $d/wiki $d/real_tatoeba.txt $d/tatoeba.txt $d/ctx_* $d/ours_dump.tsv $d/timings.tsv arms/${l}_mainfull arms/${l}35 arms/${l}60 arms/${l}35.* arms/${l}60.* arms/summary_$l.txt eval/$l
-  rm -f $R/ref/$l.name; echo "cleared $l"; exit 0
+  rm -f $R/ref/$l.name $d/dialect.done; echo "cleared $l"; exit 0
 fi
 
 # tools that are not in git: the AOSP dictionary compiler (pinned by hash) and our n-gram counter (compiled)
@@ -86,6 +92,7 @@ fi
 
 if [ $mode = refilter ]; then
   rm -rf arms/${l}_mainfull arms/${l}35 arms/${l}60 arms/${l}35.* arms/${l}60.* arms/summary_$l.txt eval/$l $d/ours_dump.tsv $d/ctx_dev_cased.tsv $d/ctx_tat_cased.tsv
+  [ "$l" = "$base" ] || rm -f $R/ref/$l.name $d/dialect.done   # the list was edited in place: fetch it again
   echo "cleared word-list outputs of $l"; exit 0
 fi
 
@@ -103,6 +110,7 @@ if [ ! -e $d/real_tatoeba.txt ]; then step tatoeba; t3=$(ls $d/*.tsv | head -1)
   if [ -s $t3 ]; then python3 -I pipeline/prep_tatoeba.py $t3 $d/tatoeba.txt $d/real_tatoeba.txt; else : > $d/real_tatoeba.txt; cp $d/tok/test.txt $d/tatoeba.txt; fi; done_step; fi
 if [ ! -s $d/counts3/vocab.tsv ]; then step count; mkdir -p $d/counts3; data/ngram_count $d/tok/train.txt $d/counts3 3 3 > $d/counts3.log 2>&1; done_step; fi
 rm -f $d/c4.jsonl $d/tok/train.txt $d/counts3/ng4.tsv $d/counts3/ctx4.tsv   # regenerable; order 4 is never used (overlays are trigram)
+if [ -n "$tld" ] && [ ! -e $d/dialect.done ]; then step dialect; python3 -I pipeline/dialect.py $l $R/ref/$l.combined; touch $d/dialect.done; done_step; fi
 case $(cat $R/ref/$l.name 2>/dev/null) in own-*)
   if [ ! -s $R/ref/$l.combined ]; then step own_list; python3 -I pipeline/own_list.py $l $R/ref/$l.combined $R/ref/$l.offensive; done_step; fi;; esac
 if [ -s $R/ref/$l.gaps ] && [ ! -s arms/${l}_mainfull/main_$l.dict ]; then step gaps; python3 -I pipeline/own_list.py $l $R/ref/$l.combined --fill; done_step; fi

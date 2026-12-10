@@ -8,6 +8,7 @@ cs	Czech
 da	Danish	
 de	German	
 en	English	
+en_GB	English (UK)	
 eo	Esperanto	
 es	Spanish	
 et	Estonian	
@@ -30,6 +31,7 @@ ne	Nepali	gaps-ne
 nl	Dutch	
 pl	Polish	
 pt	Portuguese	main_pt_PT__experimental
+pt_BR	Portuguese (Brazil)	main_pt_PT__experimental
 ro	Romanian	
 ru	Russian	
 sk	Slovak	gaps-sk

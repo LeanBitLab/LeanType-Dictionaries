@@ -6,7 +6,7 @@ S=${WAYDROID:-192.168.240.112:5555}; PKG=${PKG:-com.leanbitlab.leantype.debug}; 
 for l in "$@"; do
   m=arms/${l}_mainfull/main_$l.dict; o=arms/${l}35/main_$l/main_$l/main_$l
   [ -s $m ] && [ -s $o.body ] || { echo "$l: not built" >&2; exit 1; }
-  d=$l; [ $l = en ] && d=en-US   # the app keeps US English in its own folder, which wins over "en"
+  d=${l/_/-}; [ $l = en ] && d=en-US   # the app keeps US English in its own folder, which wins over "en"
   adb -s $S shell "mkdir -p $base/$d/ngram.dict" || exit 1
   adb -s $S push $m $base/$d/main.dict >/dev/null && adb -s $S push $o.header $base/$d/ngram.dict/ngram.dict.header >/dev/null &&
     adb -s $S push $o.body $base/$d/ngram.dict/ngram.dict.body >/dev/null || exit 1

@@ -92,7 +92,7 @@ jobs:
           LANG_ID: ${{ matrix.lang }}
           REF: ${{ matrix.ref }}
         run: |
-          t3=$(python3 -c 'import os,sys; sys.path.insert(0,"pipeline"); from words import TAT; print(TAT[os.environ["LANG_ID"]])')
+          t3=$(python3 -c 'import os,sys; sys.path.insert(0,"pipeline"); from words import TAT; print(TAT[os.environ["LANG_ID"].split("_")[0]])')
           bash pipeline/build_lang.sh fetch "$LANG_ID" "$t3"
           bash pipeline/build_lang.sh build "$LANG_ID" "$t3"
       - name: Quality gate

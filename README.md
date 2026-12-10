@@ -32,7 +32,7 @@ Languages marked *(beta)* met most but not all of our quality checks.
 ## 🌍 Languages
 
 <!-- languages:start -->
-32 ready, 5 beta, 3 not released yet.
+32 ready, 5 beta, 5 not released yet.
 
 | language | status | version | words | coverage |
 |---|---|---|---|---|
@@ -46,6 +46,7 @@ Languages marked *(beta)* met most but not all of our quality checks.
 | Danish | ✅ ready | v1 | 1,383,572 | 99.5% |
 | Dutch | ✅ ready | v1 | 529,765 | 99.4% |
 | English | ✅ ready | v1 | 280,155 | 99.8% |
+| English (UK) | ⏳ not released yet | - | - | 99.6% |
 | Esperanto | ✅ ready | v1 | 249,832 | 97.9% |
 | Estonian | 🧪 beta | v1 | 724,290 | 94.0% |
 | Finnish | 🧪 beta | v1 | 322,934 | 93.6% |
@@ -67,6 +68,7 @@ Languages marked *(beta)* met most but not all of our quality checks.
 | Persian | ✅ ready | v1 | 1,520,799 | 96.5% |
 | Polish | ✅ ready | v1 | 2,599,598 | 99.6% |
 | Portuguese | ✅ ready | v1 | 1,182,526 | 99.2% |
+| Portuguese (Brazil) | ⏳ not released yet | - | - | 99.6% |
 | Romanian | ✅ ready | v1 | 2,438,595 | 99.5% |
 | Russian | ✅ ready | v1 | 1,541,966 | 99.5% |
 | Slovak | ✅ ready | v1 | 741,971 | 98.8% |

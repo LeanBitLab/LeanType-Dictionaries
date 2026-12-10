@@ -12,7 +12,7 @@ D = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RATIO = 20; COM
 def spelled(lang, words):
     """Words the language's own Hunspell dictionary accepts (asked yes/no only, nothing copied). Empty without hunspell or a dictionary."""
     if os.environ.get("NOHUNSPELL") or not shutil.which("hunspell"): return set()
-    base = f"{os.environ.get('LDICT_DATA') or os.path.expanduser('~/ldict-data')}/hunspell/{lang}"; folder = {"iw": "he", "pt": "pt-PT"}.get(lang, lang)
+    base = f"{os.environ.get('LDICT_DATA') or os.path.expanduser('~/ldict-data')}/hunspell/{lang}"; folder = {"iw": "he", "pt": "pt-PT", "pt_BR": "pt"}.get(lang, lang.replace("_", "-"))
     if not os.path.exists(base + ".dic"):
         os.makedirs(os.path.dirname(base), exist_ok=True)
         try:
@@ -53,12 +53,12 @@ WEB = {"www", "http", "https", "html", "href", "php"}   # not "com": it is a wor
 
 def analyse(l, words):
     """(removed, kept, wrong) for a list of words of language l; removed is empty for English and non-Latin scripts."""
-    if l == "en" or sum(unicodedata.name(w[0], "?").startswith("LATIN") for w in words[:500]) < 250: return set(), set(), []
+    if l.split("_")[0] == "en" or sum(unicodedata.name(w[0], "?").startswith("LATIN") for w in words[:500]) < 250: return set(), set(), []
     load_english()
     c = {}; tot = 0
     for x in open(f"{D}/data/{l}/counts3/vocab.tsv", encoding="utf-8"):
         w, n = x.rstrip("\n").split("\t"); c[w] = int(n); tot += int(n)
-    keep, check = native_use(l)
+    keep, check = native_use(l.split("_")[0])
     low = {w.lower() for w in words}
     def leaked(w, ratio): return len(w) > 1 and en.get(w, 0) > ratio * max(c.get(w, 0), 1) / tot
     first = {w for w in low if leaked(w, RATIO)}
