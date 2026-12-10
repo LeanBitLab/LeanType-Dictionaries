@@ -136,8 +136,11 @@ PY
 export LANG_CODE=$l BUILDER=build_xx.py COUNTS=$d/counts3 CAPS_FILE=$d/tok/caps.tsv MAXLEN=30 EXTRA_ALPHA EXTRA_VOWELS HB_DUMP=$D/$d/ours_dump.tsv DICT_TYPE=ngram CTX_DEV=$d/ctx_dev_cased.tsv CTX_OASST=$d/ctx_tat_cased.tsv REAL_WORDS=$d/real_tatoeba.txt
 step overlays
 for c in "${l}35 3500000 70000" "${l}60 6000000 90000"; do set -- $c
-  [ -d arms/$1/main_$l ] || { pipeline/sweep.sh $1 3 $2 $3 | cut -c1-200 > arms/$1.result & }
+  [ -s arms/$1/main_$l/main_$l/main_$l.body ] || { pipeline/sweep.sh $1 3 $2 $3 | cut -c1-200 > arms/$1.result & }
 done; wait
+for t in 35 60; do   # a failed tier must stop the language: sweep.sh runs in the background, where set -e does not reach
+  [ -s arms/$l$t/main_$l/main_$l/main_$l.body ] && grep -q "top3=" arms/$l$t.result || { echo "ERROR $l: overlay $t failed" >&2; tail -n 5 arms/$l$t.log >&2; exit 1; }
+done
 cat arms/${l}35.result arms/${l}60.result 2>/dev/null | tee -a arms/summary_$l.txt || true; grep -q "{'2': 0, '3': 0}" arms/${l}35.result 2>/dev/null && { echo "ERROR $l: overlay has no n-grams" >&2; exit 1; }; done_step
 mkdir -p eval/$l; [ -s eval/$l/typos.tsv ] || { python3 -I pipeline/make_replay_lists.py $l $d/ours_dump.tsv eval/$l | head -1; cut -f1 eval/$l/typos.tsv > eval/$l/typos_in.txt; cat eval/$l/typos_in.txt eval/$l/rare.txt eval/$l/names.txt > eval/$l/all_in.txt; }
 echo "TIMINGS $l: $(awk -F'\t' '{printf "%s=%ss ", $1, $2}' $d/timings.tsv)"; # cleanup only after the whole language succeeded, so a resume never lacks inputs; keeps counts3 (vocab, ng2, ng3, ctx2, ctx3), caps, cased contexts and ours_dump to redo overlays

@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from words impor
 cdir, odir, N, budget, V = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
 LIFT = float(sys.argv[6]) if len(sys.argv) > 6 else 1.5
 TAIL = float(sys.argv[7]) if len(sys.argv) > 7 else 0.05
-HOST = os.path.expanduser("~/extra/Projects/leantype-dictionaries/host/build/ldict_build")
+HOST = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "host", "build", "ldict_build")
 D = 0.75
 LANG = os.environ.get("LANG_CODE", "en"); MAXLEN = int(os.environ.get("MAXLEN", "24"))
 os.makedirs(odir, exist_ok=True)
