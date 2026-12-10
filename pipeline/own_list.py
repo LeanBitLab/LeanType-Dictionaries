@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Build a word list without a third-party list: words seen both in C4 (>=5) and in Wikipedia (>=3), one script only,
+minus leaked English and accent-less typos; words in the offensive file get possibly_offensive=true.
+Usage: own_list.py LANG OUT.combined [OFFENSIVE.txt]
+       own_list.py LANG LIST.combined --fill   (gap fill: append to an existing list the frequent words it lacks, stricter rules)"""
+import collections, math, os, re, sys, time, unicodedata
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from words import lower
+D = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); l, out = sys.argv[1], sys.argv[2]
+def load(p): return {w: int(n) for w, n in (x.rstrip("\n").split("\t") for x in open(p, encoding="utf-8"))}
+c4, wiki = load(f"{D}/data/{l}/counts3/vocab.tsv"), load(f"{D}/data/{l}/wiki/vocab.tsv")
+fill = "--fill" in sys.argv
+if fill: sys.argv.remove("--fill")
+bad = {x.strip().lower() for x in open(sys.argv[3], encoding="utf-8")} if len(sys.argv) > 3 and os.path.exists(sys.argv[3]) else set()
+chars = collections.Counter()
+for w, n in c4.items():
+    for ch in w: chars[ch] += n
+tot = sum(c4.values())
+script = lambda ch: unicodedata.name(ch, "?").split()[0]
+scripts = collections.Counter()
+for ch, n in chars.items():
+    if unicodedata.category(ch)[0] == "L": scripts[script(ch)] += n
+main = scripts.most_common(1)[0][0]
+joiners = set("'-\u200c\u200d") | ({"\u00b7"} if main == "LATIN" else set()) | ({'"'} if main == "HEBREW" else set())
+alpha = joiners | {c for c, n in chars.items() if n / tot >= 1e-4 and (unicodedata.category(c)[0] == "M" or (unicodedata.category(c)[0] == "L" and script(c) == main))}
+en = {}
+if main == "LATIN" and l != "en":
+    for x in open(f"{D}/arms/en_mainfull/ours.combined", encoding="utf-8"):
+        m = re.match(r"\s*word=([^,]+),\s*f=(\d+)", x)
+        if m: en[m.group(1).lower()] = 2 ** ((int(m.group(2)) - 255) / 8.589237)
+def plain(w): return "".join(c for c in unicodedata.normalize("NFD", w.replace("ł", "l").replace("ø", "o").replace("đ", "d")) if unicodedata.category(c) != "Mn")
+best = collections.Counter()
+if main == "LATIN":
+    for w, n in wiki.items():
+        k = plain(w)
+        if k != w: best[k] = max(best[k], n)
+# gap fill adds to a curated list, so it asks for more evidence; single letters are mostly initials unless very frequent (sk a, v, s; ne र)
+min_c4, min_wiki, en_ratio = (max(10, 3e-6 * tot), 20, 5) if fill else (5, 3, 20)
+words = {w: n for w, n in c4.items() if n >= min_c4 and wiki.get(w, 0) >= min_wiki and len(w) <= 30 and set(w) <= alpha
+         and not en.get(w, 0) > en_ratio * n / tot and not best[w] >= 20 * wiki[w] and not (fill and len(w) == 1 and n < 1e-3 * tot)}
+# cased languages: capitalise words that are nearly always capitalised mid-sentence (names, German nouns)
+caps_file = f"{D}/data/{l}/tok/caps.tsv"
+upper = {w for w, n, c in (x.rstrip("\n").split("\t") for x in open(caps_file, encoding="utf-8")) if int(n) >= 5 and int(c) >= 0.8 * int(n)} if os.path.exists(caps_file) else set()
+byte = lambda p: max(1, min(254, round(255 + 8.589237 * math.log2(p))))
+if fill:
+    have = {lower(m.group(1), l) for m in (re.match(r"\s*word=([^,]+),", x) for x in open(out, encoding="utf-8")) if m}
+    add = sorted(((w, n) for w, n in words.items() if w not in have), key=lambda t: -t[1])
+    with open(out, "a", encoding="utf-8") as o:
+        o.writelines(f" word={w[0].upper() + w[1:] if w in upper else w},f={byte(n / tot)}\n" for w, n in add)
+    print(f"gap fill {l}: added {len(add)} words to {len(have)}; most frequent:", " ".join(w for w, _ in add[:15])); sys.exit()
+with open(out + ".part", "w", encoding="utf-8") as o:
+    o.write(f"dictionary=main:{l},locale={l},description=LeanType own wordlist {l},date={int(time.time())},version=1\n")
+    for w, n in sorted(words.items(), key=lambda t: -t[1]):
+        o.write(f" word={w[0].upper() + w[1:] if w in upper else w},f={byte(n / tot)}" + (",possibly_offensive=true" if w in bad else "") + "\n")
+os.replace(out + ".part", out)
+print(f"own list {l}: words {len(words)} script {main} offensive {sum(w in bad for w in words)} (offensive file entries {len(bad)})")

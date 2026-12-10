@@ -1,0 +1,55 @@
+"""One word pattern for every corpus step: a letter followed by letters, combining marks (Bengali/Devanagari vowel signs,
+Arabic harakat, decomposed Vietnamese) and zero-width (non-)joiners (Persian). Text must be NFC-normalized first."""
+import collections, os, re, sys, unicodedata
+_M = "".join(chr(c) for c in range(sys.maxunicode + 1) if unicodedata.category(chr(c))[0] == "M")
+_PART = rf"[^\W\d_](?:[^\W\d_]|[{_M}‌‍])*"
+# punctuation that is part of a word: apostrophe, Catalan middle dot (col·legi), quote marks inside Hebrew abbreviations (צה"ל)
+_JOIN = r"""(?:'|(?<=[lL])·(?=[lL])|(?<=[א-ת])["'](?=[א-ת]))"""
+WORD = rf"{_PART}(?:{_JOIN}{_PART})*"
+# NFC splits the Bengali letters ড় ঢ় য় (composition exclusions); word lists and keyboards use the single characters
+_BN = (("\u09a1\u09bc", "\u09dc"), ("\u09a2\u09bc", "\u09dd"), ("\u09af\u09bc", "\u09df"))
+def nfc(s):
+    s = unicodedata.normalize("NFC", s)
+    for pair, one in _BN: s = s.replace(pair, one)
+    s = s.replace("\u05f4", '"').replace("\u05f3", "'")   # Hebrew gershayim/geresh as typed on keyboards
+    return s
+def lower(w, lang=os.environ.get("LDICT_LANG", "")):
+    """str.lower(), except that Turkish dotted and dotless i keep their own lower case."""
+    if lang in ("tr", "az"): w = w.replace("\u0130", "i").replace("I", "\u0131")
+    return w.lower()
+def lower_twins(words, caps_file, lang):
+    """(Capital, lower) for words the list only has capitalised although the web mostly writes them in lower case mid-sentence."""
+    limit = 0.2 if lang == "de" else 0.5   # German nouns are written with a capital
+    forms = collections.Counter(lower(w, lang) for w in words); stats = {}
+    for line in open(caps_file, encoding="utf-8"):
+        w, n, c = line.rstrip("\n").split("\t"); stats[w] = (int(n), int(c))
+    out = []
+    for w in words:
+        lw = lower(w, lang); n, c = stats.get(lw, (0, 0))
+        # only a plain leading capital: apostrophe words (L'Europe) and inner capitals (iPad) stay as listed
+        if len(w) > 1 and w.isalpha() and w != lw and w[1:] == lower(w[1:], lang) and forms[lw] == 1 and n >= 10 and c / n < limit:
+            out.append((w, lw))
+    return out
+# Tatoeba code per dictionary language
+TAT = dict(x.split(":") for x in "af:afr ar:ara bg:bul bn:ben ca:cat ceb:ceb cs:ces da:dan de:deu en:eng eo:epo es:spa et:est fa:pes fi:fin fr:fra ga:gle gl:glg hi:hin hu:hun id:ind is:isl it:ita iw:heb kk:kaz lt:lit lv:lvs mg:mlg ne:npi nl:nld pl:pol pt:por ro:ron ru:rus sk:slk sl:slv sv:swe tr:tur uk:ukr vi:vie".split())
+def tatoeba(lang, limit=100000):
+    """Sentences of the language, streamed from Tatoeba (human-written, clean); nothing is stored."""
+    import bz2, urllib.request
+    t = TAT[lang]
+    with urllib.request.urlopen(f"https://downloads.tatoeba.org/exports/per_language/{t}/{t}_sentences.tsv.bz2", timeout=120) as r:
+        for i, line in enumerate(bz2.open(r, "rt", encoding="utf-8")):
+            if i == limit: return
+            yield [lower(w, lang) for w in re.findall(WORD, nfc(line.rstrip("\n").split("\t")[-1]).replace("\u2019", "'"))]
+
+if __name__ == "__main__":
+    assert lower("I\u0130S", "tr") == "\u0131is" and lower("IS", "en") == "is"
+    import tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".tsv") as t:
+        t.write("page\t100\t20\nparis\t100\t90\nipad\t100\t10\n"); t.flush()
+        assert lower_twins(["Page", "Paris", "iPad"], t.name, "ga") == [("Page", "page")] and lower_twins(["Page"], t.name, "de") == []
+    for s in ["বাংলা ভাষা", "नेपाली भाषा", "می‌شود", "tiếng Viẹt", "don't stop"]:
+        assert re.findall(WORD, nfc(s)) == nfc(s).split(" "), s
+    assert nfc("\u09b9\u09df") == nfc("\u09b9\u09af\u09bc") == "\u09b9\u09df"
+    for text, want in [('צה"ל ו"שלום" בע״מ', ['צה"ל', 'ו"שלום', 'בע"מ']), ('"שלום" col·legi a · b say "hi"', ['שלום', 'col·legi', 'a', 'b', 'say', 'hi'])]:
+        assert re.findall(WORD, nfc(text)) == want, (text, re.findall(WORD, nfc(text)))
+    assert re.findall(WORD, "abc123_def") == ["abc", "def"]; print("ok")

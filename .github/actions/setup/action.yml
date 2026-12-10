@@ -1,0 +1,19 @@
+name: Setup build tools
+description: Java, hunspell and the keyboard's native code for the scorer
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '21'
+    - uses: actions/checkout@v4
+      with:
+        repository: LeanBitLab/LeanType
+        path: leantype
+        sparse-checkout: app/src/main/jni
+    - shell: bash
+      run: |
+        sudo apt-get update -qq && sudo apt-get install -y -qq hunspell >/dev/null
+        echo "JNI=$GITHUB_WORKSPACE/leantype/app/src/main/jni" >> "$GITHUB_ENV"
+        echo "JDK=$JAVA_HOME" >> "$GITHUB_ENV"

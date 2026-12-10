@@ -1,0 +1,32 @@
+# build outputs and downloaded data (rebuilt by the pipeline; data/<lang> are links outside the repo)
+/arms/
+/data/
+/dist/
+/eval/
+/host/build/
+__pycache__/
+*.part
+*.new
+
+# third-party binary: downloaded at build time
+/tools/*.jar
+
+# internal notes and logs
+/docs/research/
+/docs/ENGINE_NOTES.md
+/docs/PLAN.md
+/docs/P0_RESULTS.md
+/docs/P1_RESULTS.md
+/docs/LICENSE_AUDIT.md
+/docs/*.tsv
+/docs/*.txt
+
+# never commit secrets
+.env*
+*.jks
+*.pem
+
+# local helper owned by root, not readable
+/host/install_pack.sh
+/docs/old_scripts/
+/docs/REPO_LAYOUT.md

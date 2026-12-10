@@ -1,0 +1,147 @@
+#!/bin/bash
+# Build everything for one language: compact main dictionary + overlay tiers + replay lists.
+# Usage: build_lang.sh fetch LANG TATOEBA3     (network only, safe to run for several languages in parallel)
+#        build_lang.sh build LANG              (CPU: tokenize, count, main dictionary, overlays; run one at a time, 7.5 GB RAM)
+#        build_lang.sh redo LANG               (delete what a build made, so the next fetch/build starts over; use after a pipeline fix)
+# REF=own-<wikipedia code> builds our own word list from C4 + Wikipedia (languages without a licensed list), e.g. REF=own-he fetch iw heb
+#        build_lang.sh refilter LANG           (drop only what depends on the word list, keep corpus counts; then fetch/build again)
+# REF=gaps-<wikipedia code> takes the normal list and adds the frequent words it lacks (found in both C4 and Wikipedia)
+# Steps whose output exists are skipped. Timings per step go to data/LANG/timings.tsv (read them before optimising the next language).
+set -e
+mode=$1; l=$2; t3=$3
+export LDICT_LANG=${2:-}   # lower-casing rules (Turkish i)
+[ "$l" != en ] || export LOCALE_TAG=en_US REF=${REF:-main_en_US__experimental}
+D=$(cd "$(dirname "$0")/.." && pwd); R=${LDICT_DATA:-$HOME/ldict-data}; export LDICT_DATA=$R; B=https://codeberg.org/Helium314/aosp-dictionaries/raw/branch/main/wordlists
+cd $D; mkdir -p $R/$l $R/ref data arms eval; [ -e data/$l ] || ln -s $R/$l data/$l
+d=data/$l
+step() { echo "PROGRESS $l $1"; STEP=$1; T0=$(date +%s); }
+done_step() { echo -e "$STEP\t$(( $(date +%s) - T0 ))" >> $d/timings.tsv; }
+
+c4_file() {  # $1 = shard number, $2 = shard count (5 digits); English C4 is outside the multilingual set
+  if [ $l = en ]; then printf 'en/c4-train.%05d-of-%s.json.gz' $1 $2; else printf 'multilingual/c4-%s.tfrecord-%05d-of-%s.json.gz' $l $1 $2; fi
+}
+fetch_c4() {  # shard count differs per language: probe the candidates once and cache it; small languages need several shards for 150k docs
+  [ -s $d/tok/caps.tsv ] && return 0
+  [ "$(wc -l < $d/c4.jsonl 2>/dev/null || echo 0)" -ge 150000 ] && return 0
+  n=$(cat $d/shards 2>/dev/null || true)
+  if [ -z "$n" ]; then for c in 00001 00002 00004 00008 00016 00032 00064 00128 00256 00512 01024 02048 04096 08192; do
+    code=$(curl -s -m 30 -o /dev/null -w "%{http_code}" -r 0-10 "https://huggingface.co/datasets/allenai/c4/resolve/main/$(c4_file 0 $c)"); if [ "$code" = 302 ] || [ "$code" = 206 ]; then n=$c; break; fi; done; echo $n > $d/shards; fi
+  [ -n "$n" ] || { echo "no C4 shard for $l" >&2; return 1; }
+  : > $d/c4.jsonl; i=0
+  CAP=1200000000   # bytes: Cyrillic/Arabic crawls reach 2.4 GB for 150k documents and fill the disk
+  while [ "$(wc -l < $d/c4.jsonl)" -lt 150000 ] && [ "$(stat -c %s $d/c4.jsonl)" -lt $CAP ] && [ $i -lt 40 ]; do
+    need=$(( 150000 - $(wc -l < $d/c4.jsonl) )); room=$(( CAP - $(stat -c %s $d/c4.jsonl) ))
+    curl -sL --fail --retry 3 "https://huggingface.co/datasets/allenai/c4/resolve/main/$(c4_file $i $n)" | gunzip -c 2>/dev/null | head -n $need | head -c $room >> $d/c4.jsonl || true
+    i=$((i+1)); done
+  [ "$(tail -c1 $d/c4.jsonl | wc -l)" = 1 ] || sed -i '$d' $d/c4.jsonl   # drop a line cut by the byte cap
+}
+fetch_wiki() {  # $1 = wikipedia code; word counts into data/LANG/wiki/vocab.tsv
+  [ -s $d/wiki/vocab.tsv ] && return 0
+  mkdir -p $d/wiki
+  # the Swedish Wikimedia mirror was 20x faster than dumps.wikimedia.org (3.1 vs 0.13 MB/s, 2026-12-10); newest finished dump there, else the main site
+  M=https://mirror.accum.se/mirror/wikimedia.org/dumps; url=https://dumps.wikimedia.org/${1}wiki/latest/${1}wiki-latest-pages-articles.xml.bz2
+  for day in $(curl -s -m 30 $M/${1}wiki/ | grep -oE 'href="20[0-9]{6}/"' | grep -oE '20[0-9]{6}' | sort -r); do
+    u=$M/${1}wiki/$day/${1}wiki-$day-pages-articles.xml.bz2
+    [ "$(curl -s -m 30 -o /dev/null -w '%{http_code}' -I $u)" = 200 ] && { url=$u; break; }
+  done
+  echo "wikipedia source: $url" >&2
+  curl -sL -m 900 $url | bunzip2 -c 2>/dev/null | head -c 1500000000 | python3 -I pipeline/wiki_count.py $d/wiki/vocab.tsv > $d/wiki.log 2>&1
+  [ "$(wc -l < $d/wiki/vocab.tsv)" -gt 1000 ] || { echo "Wikipedia count for $l is empty, see $d/wiki.log" >&2; rm -f $d/wiki/vocab.tsv; return 1; }
+}
+fetch_ref() {  # prefer the experimental list when its source file states CC BY 4.0, else the standard one (REF overrides, e.g. main_pt_PT__experimental); stop if none does
+  [ -s $R/ref/$l.name ] && return 0
+  rm -f $R/ref/$l.gaps
+  case $REF in gaps-*) fetch_wiki ${REF#gaps-} || return 1; echo ${REF#gaps-} > $R/ref/$l.gaps; REF=;;
+  own-*)
+    fetch_wiki ${REF#own-} || return 1
+    # optional list of vulgar words (CC BY 4.0), marked possibly_offensive in the dictionary
+    curl -sfL -m 60 https://raw.githubusercontent.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words/master/$l -o $R/ref/$l.offensive || { rm -f $R/ref/$l.offensive; echo "no offensive-word list for $l" >&2; }
+    rm -f $R/ref/$l.combined; echo $REF > $R/ref/$l.name; return 0;;
+  esac
+  for v in ${REF:-main_${l}__experimental main_$l}; do
+    if curl -sL --retry 3 -m 60 $B/$v.source | grep -q "CC BY 4.0\|by/4.0"; then
+      curl -sfL --retry 3 -m 280 $B/$v.combined -o $R/ref/$l.combined.part && mv $R/ref/$l.combined.part $R/ref/$l.combined && echo $v > $R/ref/$l.name && return 0
+    fi
+  done; echo "word list for $l failed: no CC BY 4.0 statement, or the download failed (disk full? $(df -h /home | tail -1 | awk '{print $4}') free)" >&2; return 1
+}
+fetch_tat() {  # Tatoeba is optional: without it the corpus test text and no real-word list are used
+  [ -e $d/$t3.tsv ] && return 0
+  curl -sfL --retry 3 -m 200 "https://downloads.tatoeba.org/exports/per_language/$t3/${t3}_sentences.tsv.bz2" | bunzip2 -c > $d/$t3.tsv.part 2>/dev/null && mv $d/$t3.tsv.part $d/$t3.tsv || { : > $d/$t3.tsv; rm -f $d/$t3.tsv.part; echo "no tatoeba for $l: empty file, corpus test text will be used" >&2; }
+}
+
+if [ $mode = redo ]; then
+  rm -rf $d/tok $d/counts3 $d/wiki $d/real_tatoeba.txt $d/tatoeba.txt $d/ctx_* $d/ours_dump.tsv $d/timings.tsv arms/${l}_mainfull arms/${l}35 arms/${l}60 arms/${l}35.* arms/${l}60.* arms/summary_$l.txt eval/$l
+  rm -f $R/ref/$l.name; echo "cleared $l"; exit 0
+fi
+
+# tools that are not in git: the AOSP dictionary compiler (pinned by hash) and our n-gram counter (compiled)
+if [ $mode = build1 ] || [ $mode = build ]; then
+  if [ ! -s tools/dicttool_aosp.jar ]; then mkdir -p tools
+    curl -sfL --retry 3 -m 300 https://codeberg.org/Helium314/aosp-dictionaries/raw/branch/main/dicttool_aosp.jar -o tools/dicttool_aosp.jar.part
+    echo "a8c5bd21f631ed0a92235d42d2fe83af5d70216172bf7e22781a9a946858237e  tools/dicttool_aosp.jar.part" | sha256sum -c --quiet && mv tools/dicttool_aosp.jar.part tools/dicttool_aosp.jar
+  fi
+  [ -x data/ngram_count ] || { mkdir -p data; g++ -O3 -std=c++17 -pthread pipeline/ngram_count.cpp -o data/ngram_count; }
+  [ -x host/build/ldict_build ] || host/build.sh
+fi
+
+if [ $mode = refilter ]; then
+  rm -rf arms/${l}_mainfull arms/${l}35 arms/${l}60 arms/${l}35.* arms/${l}60.* arms/summary_$l.txt eval/$l $d/ours_dump.tsv $d/ctx_dev_cased.tsv $d/ctx_tat_cased.tsv
+  echo "cleared word-list outputs of $l"; exit 0
+fi
+
+if [ $mode = fetch ]; then
+  step fetch; fetch_c4 & p1=$!; fetch_ref & p2=$!; fetch_tat & p3=$!; rc=0; wait $p1 || rc=1; wait $p2 || rc=1; wait $p3 || rc=1; done_step; [ $rc = 0 ] || { echo "FETCH FAILED $l" >&2; exit 1; }
+  echo "fetched $l: c4 $(wc -l < $d/c4.jsonl 2>/dev/null) docs, ref $(cat $R/ref/$l.name 2>/dev/null), tatoeba $(wc -l < $d/$t3.tsv) sentences"; exit 0
+fi
+
+# ---- build stage 1 (single core: tokenize, count, main dictionary, contexts) ----
+build1() {
+export VALID_UNICODE=1
+[ $l = en ] || [ -s arms/en_mainfull/ours.combined ] || { echo "build English first (en:eng): english.py compares each list with it" >&2; exit 1; }
+if [ ! -s $d/tok/caps.tsv ]; then step tokenize; python3 -I pipeline/tokenize_xx.py $d/c4.jsonl $d/tok 150000 > $d/tok.log 2>&1; done_step; fi
+if [ ! -e $d/real_tatoeba.txt ]; then step tatoeba; t3=$(ls $d/*.tsv | head -1)
+  if [ -s $t3 ]; then python3 -I pipeline/prep_tatoeba.py $t3 $d/tatoeba.txt $d/real_tatoeba.txt; else : > $d/real_tatoeba.txt; cp $d/tok/test.txt $d/tatoeba.txt; fi; done_step; fi
+if [ ! -s $d/counts3/vocab.tsv ]; then step count; mkdir -p $d/counts3; data/ngram_count $d/tok/train.txt $d/counts3 3 3 > $d/counts3.log 2>&1; done_step; fi
+rm -f $d/c4.jsonl $d/tok/train.txt $d/counts3/ng4.tsv $d/counts3/ctx4.tsv   # regenerable; order 4 is never used (overlays are trigram)
+case $(cat $R/ref/$l.name 2>/dev/null) in own-*)
+  if [ ! -s $R/ref/$l.combined ]; then step own_list; python3 -I pipeline/own_list.py $l $R/ref/$l.combined $R/ref/$l.offensive; done_step; fi;; esac
+if [ -s $R/ref/$l.gaps ] && [ ! -s arms/${l}_mainfull/main_$l.dict ]; then step gaps; python3 -I pipeline/own_list.py $l $R/ref/$l.combined --fill; done_step; fi
+if [ ! -s arms/${l}_mainfull/main_$l.dict ]; then step main_dict; mkdir -p arms/${l}_mainfull
+  python3 -I pipeline/make_combined.py $l $R/ref/$l.combined arms/${l}_mainfull/ours.combined 5000000 | head -1
+  [ "$(wc -l < arms/${l}_mainfull/ours.combined)" -gt 1000 ] || { echo "ERROR $l: word list parsed to almost nothing" >&2; exit 1; }
+  java -Xmx3g -jar tools/dicttool_aosp.jar makedict -s arms/${l}_mainfull/ours.combined -d arms/${l}_mainfull/main_$l.dict -2 >/dev/null 2>&1; done_step; fi
+echo "main dict $l: $(stat -c %s arms/${l}_mainfull/main_$l.dict) bytes"
+host/build/ldict_build dump arms/${l}_mainfull/main_$l.dict > $d/ours_dump.tsv 2>/dev/null
+if [ ! -s $d/ctx_dev_cased.tsv ]; then step contexts
+  [ -s $d/ctx_dev.tsv ] || python3 -I pipeline/make_contexts.py $d/tok/dev.txt $d/ctx_dev.tsv 100000 1 >/dev/null 2>&1
+  [ -s $d/ctx_tat.tsv ] || { [ ! -s $d/tatoeba.txt ] || python3 -I pipeline/make_contexts.py $d/tatoeba.txt $d/ctx_tat.tsv 60000 1 >/dev/null 2>&1; }
+  touch $d/ctx_tat.tsv
+  python3 -I pipeline/make_ctx_cased.py $d/ours_dump.tsv $d/ctx_dev.tsv $d/ctx_dev_cased.tsv; python3 -I pipeline/make_ctx_cased.py $d/ours_dump.tsv $d/ctx_tat.tsv $d/ctx_tat_cased.tsv; done_step; fi
+}
+# ---- build stage 2 (overlay tiers run in parallel, then replay lists) ----
+build2() {
+export VALID_UNICODE=1
+# accented letters of the language, derived from the corpus (letters outside a-z with a share of at least 1e-4 of tokens)
+eval "$(python3 -I - $d <<'PY'
+import sys, unicodedata, collections
+d = sys.argv[1]; tot = 0; c = collections.Counter()
+for l in open(f"{d}/counts3/vocab.tsv", encoding="utf-8"):
+    w, n = l.rstrip("\n").split("\t"); n = int(n); tot += n
+    for ch in w:
+        if unicodedata.category(ch)[0] in "LM" and not ch.isascii(): c[ch] += n
+ex = "".join(ch for ch, n in c.most_common() if n / tot >= 1e-4)
+print(f'EXTRA_ALPHA="{ex}"; EXTRA_VOWELS="' + "".join(ch for ch in ex if unicodedata.normalize("NFD", ch)[0] in "aeiou") + '"')
+PY
+)"
+export LANG_CODE=$l BUILDER=build_xx.py COUNTS=$d/counts3 CAPS_FILE=$d/tok/caps.tsv MAXLEN=30 EXTRA_ALPHA EXTRA_VOWELS HB_DUMP=$D/$d/ours_dump.tsv DICT_TYPE=ngram CTX_DEV=$d/ctx_dev_cased.tsv CTX_OASST=$d/ctx_tat_cased.tsv REAL_WORDS=$d/real_tatoeba.txt
+step overlays
+for c in "${l}35 3500000 70000" "${l}60 6000000 90000"; do set -- $c
+  [ -d arms/$1/main_$l ] || { pipeline/sweep.sh $1 3 $2 $3 | cut -c1-200 > arms/$1.result & }
+done; wait
+cat arms/${l}35.result arms/${l}60.result 2>/dev/null | tee -a arms/summary_$l.txt || true; grep -q "{'2': 0, '3': 0}" arms/${l}35.result 2>/dev/null && { echo "ERROR $l: overlay has no n-grams" >&2; exit 1; }; done_step
+mkdir -p eval/$l; [ -s eval/$l/typos.tsv ] || { python3 -I pipeline/make_replay_lists.py $l $d/ours_dump.tsv eval/$l | head -1; cut -f1 eval/$l/typos.tsv > eval/$l/typos_in.txt; cat eval/$l/typos_in.txt eval/$l/rare.txt eval/$l/names.txt > eval/$l/all_in.txt; }
+echo "TIMINGS $l: $(awk -F'\t' '{printf "%s=%ss ", $1, $2}' $d/timings.tsv)"; # cleanup only after the whole language succeeded, so a resume never lacks inputs; keeps counts3 (vocab, ng2, ng3, ctx2, ctx3), caps, cased contexts and ours_dump to redo overlays
+rm -rf $d/c4.jsonl $d/tok/train.txt $d/tok/dev.txt $d/tok/test.txt $d/tatoeba.txt $d/*.tsv.part $d/counts3/ng4.tsv $d/counts3/ctx4.tsv; find $d -maxdepth 1 -name "*.tsv" -size +5M ! -name ours_dump.tsv ! -name "ctx_*" -delete
+echo "DONE $l"
+}
+case $mode in build1) build1;; build2) build2;; build) build1; build2;; esac

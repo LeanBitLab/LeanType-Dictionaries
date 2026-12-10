@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Write LICENSES/<lang>.md (sources and licences of each built dictionary) from what the build recorded. Facts only."""
+import glob, os
+D = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.environ.get("LDICT_DATA") or os.path.expanduser("~/ldict-data")
+REPO = "https://codeberg.org/Helium314/aosp-dictionaries/src/branch/main/wordlists"
+def read(p): return open(p, encoding="utf-8").read().strip() if os.path.exists(p) else ""
+langs = sorted(os.path.basename(p)[:-9] for p in glob.glob(f"{D}/arms/*_mainfull"))
+missing = []
+for l in langs:
+    name, gaps = read(f"{R}/ref/{l}.name"), read(f"{R}/ref/{l}.gaps")
+    wiki = "| Wikipedia (word counts only, no text) | {} | CC BY-SA 4.0 |\n"
+    rows = ["| C4 (allenai/c4), web text | word frequencies and word pairs | ODC-BY 1.0, Common Crawl terms of use |\n",
+            "| Tatoeba sentences | testing, list of words in real use | CC BY 2.0 FR |\n"]
+    if name.startswith("own-"):
+        rows.insert(0, wiki.format("the word list (words seen in both C4 and Wikipedia)"))
+        base = "No third-party word list."
+        if os.path.exists(f"{R}/ref/{l}.offensive"): rows.append("| LDNOOBW word list | marks offensive words | CC BY 4.0 |\n")
+    elif name:
+        base = f"Word list: [{name}]({REPO}/{name}.source) from Helium314/aosp-dictionaries, source lists stated as CC BY 4.0."
+    else:
+        base = "Word list: TO CHECK (the build did not record which list was used)."; missing.append(l)
+    if gaps: rows.append(wiki.format("extra frequent words the list lacked"))
+    if os.path.exists(f"{R}/hunspell/{l}.dic"): rows.append("| Hunspell dictionary (wooorm/dictionaries) | yes/no check when removing English words; no words copied | see that repository, per language |\n")
+    open(f"{D}/LICENSES/{l}.md", "w", encoding="utf-8").write(
+        f"# {l}: sources and licences\n\n{base}\n\n| source | used for | licence |\n|---|---|---|\n" + "".join(rows) +
+        "\nThe scripts in this repository are GPL-3.0. The dictionary files keep the terms of the sources above, which require attribution. Not legal advice.\n")
+print(len(langs), "files written; word list not recorded for:", " ".join(missing) or "none")

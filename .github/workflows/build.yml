@@ -1,0 +1,137 @@
+name: Build dictionaries
+# Builds the chosen languages and prepares a DRAFT release. Nothing is public until that draft is published.
+on:
+  workflow_dispatch:
+    inputs:
+      languages:
+        description: 'Language codes from languages.tsv separated by spaces, or "all"'
+        required: true
+        default: all
+
+permissions:
+  contents: read
+
+concurrency: build
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      english: ${{ steps.p.outputs.english }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          WANT: ${{ inputs.languages }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          rows = [x.rstrip("\n").split("\t") for x in open("languages.tsv")]
+          want = os.environ["WANT"].split()
+          want = [r[0] for r in rows] if want == ["all"] else want
+          unknown = set(want) - {r[0] for r in rows}
+          if unknown or not want: sys.exit(f"unknown or empty language list: {sorted(unknown)}")
+          m = [{"lang": r[0], "ref": r[2]} for r in rows if r[0] in want and r[0] != "en"]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as o:
+              o.write(f"matrix={json.dumps(m)}\nenglish={'true' if 'en' in want else 'false'}\n")
+          PY
+
+  english:
+    # first: the other Latin-script lists are compared with the English one
+    needs: plan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Build English
+        env:
+          RELEASE: ${{ needs.plan.outputs.english }}
+        run: |
+          bash pipeline/build_lang.sh fetch en eng
+          if [ "$RELEASE" = true ]; then bash pipeline/build_lang.sh build en eng; else bash pipeline/build_lang.sh build1 en eng; fi
+      - name: Quality gate
+        if: needs.plan.outputs.english == 'true'
+        run: pipeline/ci_gate.sh en
+      - uses: actions/upload-artifact@v4
+        with:
+          name: english
+          path: arms/en_mainfull/ours.combined
+          retention-days: 5
+      - uses: actions/upload-artifact@v4
+        if: needs.plan.outputs.english == 'true'
+        with:
+          name: arms-en
+          path: |
+            arms/en_mainfull/main_en.dict
+            arms/en_mainfull/ours.combined
+            arms/en35/main_en
+            arms/en60/main_en
+            arms/en.status
+          retention-days: 5
+
+  build:
+    needs: [plan, english]
+    if: needs.plan.outputs.matrix != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 10   # the sources are free public services
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@v4
+        with:
+          name: english
+          path: arms/en_mainfull
+      - name: Build ${{ matrix.lang }}
+        env:
+          LANG_ID: ${{ matrix.lang }}
+          REF: ${{ matrix.ref }}
+        run: |
+          t3=$(python3 -c 'import os,sys; sys.path.insert(0,"pipeline"); from words import TAT; print(TAT[os.environ["LANG_ID"]])')
+          bash pipeline/build_lang.sh fetch "$LANG_ID" "$t3"
+          bash pipeline/build_lang.sh build "$LANG_ID" "$t3"
+      - name: Quality gate
+        run: pipeline/ci_gate.sh ${{ matrix.lang }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arms-${{ matrix.lang }}
+          path: |
+            arms/${{ matrix.lang }}_mainfull/main_${{ matrix.lang }}.dict
+            arms/${{ matrix.lang }}_mainfull/ours.combined
+            arms/${{ matrix.lang }}35/main_${{ matrix.lang }}
+            arms/${{ matrix.lang }}60/main_${{ matrix.lang }}
+            arms/${{ matrix.lang }}.status
+          retention-days: 5
+
+  release:
+    # only when every build succeeded; a language held back by the quality gate is not a failure
+    needs: [plan, english, build]
+    if: ${{ !cancelled() && needs.english.result == 'success' && needs.build.result != 'failure' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: arms-*
+          merge-multiple: true
+          path: arms
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ready=; held=
+          for f in arms/*.status; do
+            l=$(basename "$f" .status)
+            if [ "$(cat "$f")" = HOLD ]; then held="$held $l"; else ready="$ready $l"; fi
+          done
+          python3 pipeline/make_release.py $ready --repo "$GITHUB_REPOSITORY" --skipped "$held" --check-links
+          n=$(python3 -c 'import json; print(json.load(open("dist/manifest.json"))["release"])')
+          if gh release view "v$n" >/dev/null 2>&1; then echo "::error::v$n already exists (an unpublished draft?). Publish or delete it first."; exit 1; fi
+          gh release create "v$n" --draft --target "$GITHUB_SHA" --title "LeanType Dictionaries v$n" --notes-file dist/notes.md dist/*.dict dist/*.zip dist/manifest.json
