@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from words impor
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def one(l):
     have = {lower(nfc(m.group(1)), l) for m in (re.match(r"\s*word=([^,]+),", x) for x in open(f"{D}/arms/{l}_mainfull/ours.combined", encoding="utf-8")) if m}
-    t = TAT[l]; c = collections.Counter()
+    t = TAT[l.split("_")[0]]; c = collections.Counter()
     try:
         with urllib.request.urlopen(f"https://downloads.tatoeba.org/exports/per_language/{t}/{t}_sentences.tsv.bz2", timeout=120) as r:
             for i, line in enumerate(bz2.open(r, "rt", encoding="utf-8")):
@@ -18,7 +18,7 @@ def one(l):
     return l, len(have), 100 * (1 - sum(n for n, _ in miss) / tot), tot, " ".join(w for _, w in sorted(miss, reverse=True)[:8])
 def main():
     langs = sys.argv[1:] or sorted(os.path.basename(p)[:-9] for p in glob.glob(f"{D}/arms/*_mainfull") if os.path.exists(p + "/ours.combined"))
-    with concurrent.futures.ProcessPoolExecutor(3) as ex: rows = list(ex.map(one, [l for l in langs if l in TAT]))
+    with concurrent.futures.ProcessPoolExecutor(3) as ex: rows = list(ex.map(one, [l for l in langs if l.split("_")[0] in TAT]))
     if os.path.exists(f"{D}/docs/COVERAGE.tsv"):   # languages not checked in this run keep their row
         new = {r[0] for r in rows}
         for f in (x.split("\t") for x in open(f"{D}/docs/COVERAGE.tsv", encoding="utf-8").read().splitlines()[1:]):

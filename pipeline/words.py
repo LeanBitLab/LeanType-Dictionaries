@@ -19,7 +19,7 @@ def lower(w, lang=os.environ.get("LDICT_LANG", "")):
     return w.lower()
 def lower_twins(words, caps_file, lang):
     """(Capital, lower) for words the list only has capitalised although the web mostly writes them in lower case mid-sentence."""
-    limit = 0.2 if lang == "de" else 0.5   # German nouns are written with a capital
+    limit = 0.2 if lang.split("_")[0] == "de" else 0.5   # German nouns are written with a capital
     forms = collections.Counter(lower(w, lang) for w in words); stats = {}
     for line in open(caps_file, encoding="utf-8"):
         w, n, c = line.rstrip("\n").split("\t"); stats[w] = (int(n), int(c))

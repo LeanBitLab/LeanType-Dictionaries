@@ -28,7 +28,7 @@ def release(langs, old, repo, out, src, skipped=()):
                 for ext in ("header", "body"): z.write(f"{src}/{l}{arm}/main_{l}/main_{l}/main_{l}.{ext}", f"ngram.dict.{ext}")
             files[tier] = entry(path)
         st = f"{src}/{l}.status"
-        entries[l] = {"name": names[l], "locale": APP_LOCALE.get(l, l), "version": v, "release": n,
+        entries[l] = {"name": names[l], "locale": APP_LOCALE.get(l, l.replace("_", "-")), "version": v, "release": n,
                       "status": open(st).read().strip().lower() if os.path.exists(st) else "beta",
                       "words": sum(x.startswith(" word=") for x in open(f"{src}/{l}_mainfull/ours.combined", encoding="utf-8")),
                       "license": f"https://github.com/{repo}/blob/main/LICENSES/{l}.md", "files": files}
