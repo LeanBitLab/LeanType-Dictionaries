@@ -33,11 +33,12 @@ fetch_c4() {  # shard count differs per language: probe the candidates once and 
   if [ -z "$n" ]; then for c in 00001 00002 00004 00008 00016 00032 00064 00128 00256 00512 01024 02048 04096 08192; do
     code=$(curl -s -m 30 -o /dev/null -w "%{http_code}" -r 0-10 "https://huggingface.co/datasets/allenai/c4/resolve/main/$(c4_file 0 $c)"); if [ "$code" = 302 ] || [ "$code" = 206 ]; then n=$c; break; fi; done; echo $n > $d/shards; fi
   [ -n "$n" ] || { echo "no C4 shard for $l" >&2; return 1; }
+  # jq keeps the text alone, as plain UTF-8: the raw \uXXXX escapes made non-Latin pages hit the byte cap at 60-100k documents
   : > $d/c4.jsonl; i=0
   CAP=1200000000   # bytes: Cyrillic/Arabic crawls reach 2.4 GB for 150k documents and fill the disk
   while [ "$(wc -l < $d/c4.jsonl)" -lt 150000 ] && [ "$(stat -c %s $d/c4.jsonl)" -lt $CAP ] && [ $i -lt 40 ]; do
     need=$(( 150000 - $(wc -l < $d/c4.jsonl) )); room=$(( CAP - $(stat -c %s $d/c4.jsonl) ))
-    curl -sL --fail --retry 3 "https://huggingface.co/datasets/allenai/c4/resolve/main/$(c4_file $i $n)" | gunzip -c 2>/dev/null | of_country | head -n $need | head -c $room >> $d/c4.jsonl || true
+    curl -sL --fail --retry 3 "https://huggingface.co/datasets/allenai/c4/resolve/main/$(c4_file $i $n)" | gunzip -c 2>/dev/null | of_country | jq -c '{text}' | head -n $need | head -c $room >> $d/c4.jsonl || true
     i=$((i+1)); done
   [ "$(tail -c1 $d/c4.jsonl | wc -l)" = 1 ] || sed -i '$d' $d/c4.jsonl   # drop a line cut by the byte cap
 }
