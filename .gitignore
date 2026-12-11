@@ -19,6 +19,8 @@ __pycache__/
 /docs/P1_RESULTS.md
 /docs/LICENSE_AUDIT.md
 /docs/*.tsv
+# the README table is built from this one on GitHub
+!/docs/COVERAGE.tsv
 /docs/*.txt
 
 # never commit secrets
