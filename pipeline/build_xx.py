@@ -32,7 +32,7 @@ if HB:
     hbmap = {}
     for l in open(HB, encoding="utf-8", errors="ignore"):
         f = l.rstrip("\n").split("\t")
-        if len(f) < 2: continue
+        if len(f) < 2 or int(f[1]) < 0: continue  # -1: the base list marks it as not a word (a known typo)
         low = lower(f[0])
         if low not in hbmap or int(f[1]) > hbmap[low][1]: hbmap[low] = (f[0], int(f[1]))
     vocab = [(w, c) for w, c in vocab if w in hbmap]
@@ -189,7 +189,8 @@ elif os.environ.get("CASE", "1") == "1":
 def form(w): return CAPS.get(w, w)
 # vocabulary closure: valid words from the real-word list that the corpus did not give us stay valid at a low fixed probability
 EXTRA = []
-if os.environ.get("SCOWL_FLOOR", "1") == "1":
+# not in overlay mode: whatever this adds counts as a word on the keyboard, and example sentences contain typos
+if os.environ.get("SCOWL_FLOOR", "1") == "1" and not HB:
     import re as _re
     EXTRA = sorted(w for w in REAL if w not in vset and len(w) >= 2 and _re.fullmatch(r"[a-z]+(?:'[a-z]+)*", w) and not w.endswith("'s"))
     log(f"extra real words {len(EXTRA)}")
