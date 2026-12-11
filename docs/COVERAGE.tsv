@@ -1,0 +1,43 @@
+lang	covered_%	list_words	test_tokens	most_frequent_missing
+ceb	83.7	23429	11144	
+ne	90.0	597233	23189	टमले टमलाई ऊ टमको मेरीलाई खान्छु चाहन्न मेरीले
+kk	90.4	1192742	28288	томның н мэри л барғым көрмеймін ұнатпаймын магатэ
+mg	91.3	13777	287	
+bn	93.5	147920	104525	ঐ দিদির কটার উচিৎ মেরিকে ব্যাথা বস্টনে ট্রেনটা
+fi	93.6	321381	503850	
+et	94.0	724100	30914	
+tr	95.1	1382925	502521	tom tom'un mary'nin mary'ye mary'yi mary'den tom'a tom'u
+id	95.2	198404	156464	
+ar	95.3	470783	307919	ياني ان يانّي انا الى سكورا تتويبا دافيد
+fa	96.5	1520799	228523	ها ام اش تان اند ی ترین اوست
+iw	97.3	187879	524618	
+is	97.8	288349	83845	
+it	97.8	198729	616474	
+hu	97.8	1049615	533316	
+es	97.9	693712	729259	
+eo	97.9	247496	665325	
+uk	98.0	1347060	497420	
+af	98.1	215197	29812	
+vi	98.1	11746	285332	
+hi	98.1	68519	98456	
+gl	98.2	165125	64719	
+lt	98.2	438272	464060	
+sl	98.3	1173974	17504	
+lv	98.4	342058	109149	
+ca	98.6	231337	80199	
+sk	98.8	741952	154947	
+bg	98.8	896932	149449	
+ga	98.9	705747	17217	m'athair d'éirigh d'aois d'ith m'iníon d'fhéach d'fhág muiriel
+de	99.1	1322263	751843	tatoeba jane tokyo toms smith mike geht's tony
+pt	99.2	1178653	698258	
+nl	99.4	523728	660667	
+cs	99.5	3134248	462443	
+da	99.5	1373832	420208	
+sv	99.5	1111038	319997	
+ro	99.5	2431428	289597	
+ru	99.5	1539381	609882	
+pt_BR	99.6	517187	698258	tatoeba ken h d'água c r b havaí
+pl	99.6	2553352	541322	tatoeba tom'a tom'owi sie mayuko tom'em muiriel layli
+en_GB	99.6	269446	804066	behavior favor rumor color favorite theater th center
+fr	99.7	604802	819819	tatoeba week keiko mayuko trang muiriel white pharamp
+en	99.8	270971	804066	th mayuko yamada judgement narita jiro hanako sadako
