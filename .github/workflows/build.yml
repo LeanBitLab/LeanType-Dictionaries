@@ -122,6 +122,7 @@ jobs:
             arms/${{ matrix.lang }}35/main_${{ matrix.lang }}
             arms/${{ matrix.lang }}60/main_${{ matrix.lang }}
             arms/${{ matrix.lang }}.status
+            arms/${{ matrix.lang }}.coverage
           retention-days: 5
 
   release:

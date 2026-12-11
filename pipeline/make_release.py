@@ -30,8 +30,10 @@ def release(langs, old, repo, out, src, skipped=()):
                 for ext in ("header", "body"): z.write(f"{src}/{l}{arm}/main_{l}/main_{l}/main_{l}.{ext}", f"ngram.dict.{ext}")
             files[tier] = entry(path)
         st = f"{src}/{l}.status"
+        cov = open(f"{src}/{l}.coverage").read().strip() if os.path.exists(f"{src}/{l}.coverage") else ""
         entries[l] = {"name": names[l], "locale": APP_LOCALE.get(l, l.replace("_", "-")), "version": v, "release": n,
                       "status": open(st).read().strip().lower() if os.path.exists(st) else "beta",
+                      **({"coverage": float(cov)} if cov else {}),
                       "words": sum(x.startswith(" word=") for x in open(f"{src}/{l}_mainfull/ours.combined", encoding="utf-8")),
                       "license": f"https://github.com/{repo}/blob/main/LICENSES/{l}.md", "files": files}
     manifest = {"schema": 1, "release": n, "languages": dict(sorted(entries.items()))}

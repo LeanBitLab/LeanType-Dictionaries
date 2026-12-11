@@ -20,7 +20,8 @@ def table():
         entry = published.get(name)
         status = entry["status"] if entry else "held"
         counts[status] += 1
-        covered = f"{coverage[code]}%" if code in coverage else "-"
+        percent = entry.get("coverage") if entry else None   # the manifest of a release is newer than COVERAGE.tsv
+        covered = f"{percent}%" if percent is not None else f"{coverage[code]}%" if code in coverage else "-"
         words = f"{entry['words']:,}" if entry else "-"
         version = f"v{entry['version']}" if entry else "-"
         out.append(f"| {name} | {ICONS.get(status, '⏳ not released yet')} | {version} | {words} | {covered} |")
