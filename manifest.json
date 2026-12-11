@@ -1,865 +1,865 @@
 {
  "schema": 1,
- "release": 2,
+ "release": 3,
  "languages": {
   "af": {
    "name": "Afrikaans",
    "locale": "af",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 215276,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/af.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/af-lite-v1.zip",
-     "sha256": "83b5d6cca412086bfc279a545c4069fc70e7021eef68d5687e7a75ae48e6ccea",
-     "bytes": 2584904
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/af-lite-v2.zip",
+     "sha256": "8dc8fc19586f7d734d293772cfe1b8f7e6ed08fecab9c09d6d7542c3dd396057",
+     "bytes": 2680224
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/af-full-v1.zip",
-     "sha256": "98b3d1bd60474fa6c2df38619c5ea293597f7322ef93b9feb8aff8324b310e96",
-     "bytes": 3707097
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/af-full-v2.zip",
+     "sha256": "55f872cc9de50c459bf55467754ecd0c64d3d02c99c23ec245101a8eb464bf62",
+     "bytes": 3802099
     }
    }
   },
   "ar": {
    "name": "Arabic",
    "locale": "ar",
-   "version": 1,
-   "release": 2,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 470783,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/ar.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v2/ar-lite-v1.zip",
-     "sha256": "25a8b13b0ba7439abaef31755ce467a145abfe57aa29d82d3499d50e7b066334",
-     "bytes": 3189253
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/ar-lite-v2.zip",
+     "sha256": "8c12d24e9df1b29939cceb5fed7cba0915b0a0e293cff8bdcd769ef4dce04c1c",
+     "bytes": 3310866
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v2/ar-full-v1.zip",
-     "sha256": "6629ba2d77dcb30b8b259b89dfbb1718b2a5373728f09197f42045848891bb93",
-     "bytes": 4373585
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/ar-full-v2.zip",
+     "sha256": "9bc93e3bf60eec4a2e3b0270869854d6549866bf429257f6efa46ceb01367003",
+     "bytes": 4495368
     }
    }
   },
   "bg": {
    "name": "Bulgarian",
    "locale": "bg",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
-   "words": 898095,
+   "words": 898113,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/bg.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/bg-lite-v1.zip",
-     "sha256": "877ad83e8bc8237ad4cba3b94e4e13c0f9b4fbbad43859d5a5a625a21d882d22",
-     "bytes": 2719290
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/bg-lite-v2.zip",
+     "sha256": "8e5a2f717654814fb86fa91fd371a48afd9693f5cd5249c8ce8bc86c01e0ce93",
+     "bytes": 2857386
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/bg-full-v1.zip",
-     "sha256": "575a27c233b8f000bc3246920e0592f074fad731e74fd73c09214d47fa2a335f",
-     "bytes": 3837346
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/bg-full-v2.zip",
+     "sha256": "21d7f0adb932b6d627d1881fa4dceb2f59f65bfdd2beb526449c326fb595f7da",
+     "bytes": 3976976
     }
    }
   },
   "bn": {
    "name": "Bangla",
    "locale": "bn",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "beta",
    "words": 147920,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/bn.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/bn-lite-v1.zip",
-     "sha256": "3fe96999deed5f72fa17c9265ef4bd5f2a31b235c95093cc678151e60057c854",
-     "bytes": 2121227
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/bn-lite-v2.zip",
+     "sha256": "4dde3abac7da46794c01b8fa289852ddf79d001b6b78d58bddaf43e79d4892e7",
+     "bytes": 2225431
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/bn-full-v1.zip",
-     "sha256": "d88f63cfd8271c0bb0a48d03f6845b618223dee0a23ac8324c1f5ea85ecc46fb",
-     "bytes": 3280521
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/bn-full-v2.zip",
+     "sha256": "75f9c98cd4153ff41c90cd65ef9e49e9a02f0c76ed7df93710fb2dd64e9c4a00",
+     "bytes": 3386889
     }
    }
   },
   "ca": {
    "name": "Catalan",
    "locale": "ca",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 238973,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/ca.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/ca-lite-v1.zip",
-     "sha256": "7ce9cb5c48ec5deff8c9cefdb615bba87784eea7cc9df850f043e8c597f93c20",
-     "bytes": 2554505
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/ca-lite-v2.zip",
+     "sha256": "748a2acb001d0a58860cc1b2925df9deff30d9369f5039dffddea813d361f962",
+     "bytes": 2644357
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/ca-full-v1.zip",
-     "sha256": "f2bcd5cb830e32e44b532484b4caf2ec7f6156cf9183bf33ede28c6394573c20",
-     "bytes": 3670848
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/ca-full-v2.zip",
+     "sha256": "8bbcc0ea50043c0d9d928e2a38ac04050fea0a519f6e7a3517fa0a6f97f9d4a4",
+     "bytes": 3759956
     }
    }
   },
   "cs": {
    "name": "Czech",
    "locale": "cs",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 3154966,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/cs.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/cs-lite-v1.zip",
-     "sha256": "6693c19d53bf83cc0afd687af04f74f46bf303b72890cb4c673d993ad9b0487c",
-     "bytes": 4602276
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/cs-lite-v2.zip",
+     "sha256": "cdd3b7a19ff459ba5ce804384c0e0dbf435468b275c5dc4417b791bff01a19d9",
+     "bytes": 4725233
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/cs-full-v1.zip",
-     "sha256": "ec6ca380af028664293dafdfbe3109039d02581762551e5062370a4e943ba3df",
-     "bytes": 5786441
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/cs-full-v2.zip",
+     "sha256": "92e08a7f74d71b45af0cc0b5b913b097c51ab1bccd47608d1d4bad436b27d123",
+     "bytes": 5908715
     }
    }
   },
   "da": {
    "name": "Danish",
    "locale": "da",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 1383572,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/da.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/da-lite-v1.zip",
-     "sha256": "b4f465b7fe945bc64aa23f75b91ba350f900b2606ddb6b30196b8434f1ce4a45",
-     "bytes": 5506071
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/da-lite-v2.zip",
+     "sha256": "60f69607db13c1c0c7d9304034236d2394a634cdddc5b63d46b3b0a3ae458962",
+     "bytes": 5583612
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/da-full-v1.zip",
-     "sha256": "044592ff2bfb19d51ccb193cb968a24b5262a4770179bd954a18b59e6101a832",
-     "bytes": 6696450
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/da-full-v2.zip",
+     "sha256": "cb9c5af13ea6c9c7b861e2064ab5157f0fdcdf588f052b70b98820e6172ec950",
+     "bytes": 6774118
     }
    }
   },
   "de": {
    "name": "German",
    "locale": "de",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 1343006,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/de.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/de-lite-v1.zip",
-     "sha256": "7159cfe35a7dc2ffd738630aa93c6e7d476c7caa45ecf0bf87250de2d0d2d17d",
-     "bytes": 6390372
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/de-lite-v2.zip",
+     "sha256": "b85d3ffa71224885ecd8f62650c4db6ebfd3f014f21386d13184a5c3b8ba139d",
+     "bytes": 6456175
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/de-full-v1.zip",
-     "sha256": "120e0b281f38959c9e9da31a58e7669dcb41490ed949805a5d4b978a1c192617",
-     "bytes": 7563580
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/de-full-v2.zip",
+     "sha256": "7face4442f69cf3163222e8ab1112114b117d7f63a5cff223c3adad7dea2ca42",
+     "bytes": 7615980
     }
    }
   },
   "en": {
    "name": "English",
    "locale": "en-US",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 280155,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/en.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/en-lite-v1.zip",
-     "sha256": "3a8158ff2058a4d9716634561a3fc5e634101b5822defe7f94673597528ff484",
-     "bytes": 2783376
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/en-lite-v2.zip",
+     "sha256": "d9b5405e04dad4008fcbc96d6022489e491d8212e4b7a828cf75197e79eae476",
+     "bytes": 2828080
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/en-full-v1.zip",
-     "sha256": "d0b9e9797e4530258234780c65f7244b6e1c76e56285db98139e857e276ee75a",
-     "bytes": 3903362
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/en-full-v2.zip",
+     "sha256": "eb046928b9dd5f8855fea5cedf9e2d3fd9a2b809018fa210479a80291b1d9609",
+     "bytes": 3937343
     }
    }
   },
   "en_GB": {
    "name": "English (UK)",
    "locale": "en-GB",
-   "version": 1,
-   "release": 2,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 278539,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/en_GB.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v2/en_GB-lite-v1.zip",
-     "sha256": "98377ce63bb00ca00e96820fe717f3c12e88649f90b92722b7ab8e2c2624a1a7",
-     "bytes": 2770683
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/en_GB-lite-v2.zip",
+     "sha256": "df4e9bfc86b78c0435d7b1e89905b82f6e77d3de76cd36a57e9c50aeaebd30a2",
+     "bytes": 2813220
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v2/en_GB-full-v1.zip",
-     "sha256": "25a7952ddfbd34b09b5e3294f7b7a063fe68d67fc8ba0db5a4b02a3885a2ad50",
-     "bytes": 3872302
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/en_GB-full-v2.zip",
+     "sha256": "0380b45e4c98eb83521f831712068907abaecf74df2d3cef4f95c2dcdba35141",
+     "bytes": 3907033
     }
    }
   },
   "eo": {
    "name": "Esperanto",
    "locale": "eo",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 249832,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/eo.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/eo-lite-v1.zip",
-     "sha256": "9d76f8348fd152454adac2ee4dd8352db80f495f9a23795157701793f8bf8d59",
-     "bytes": 2466269
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/eo-lite-v2.zip",
+     "sha256": "f98369e39836d9435f6f460269f3be25e41fd7edd05b51cb29349a4653371c45",
+     "bytes": 2399923
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/eo-full-v1.zip",
-     "sha256": "9409ba48f09657926e6557ace2e10d8a1e89c86bb4c04c139747bea81d093192",
-     "bytes": 3555859
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/eo-full-v2.zip",
+     "sha256": "e98fa16ba98fe19c1fd08b57626fc020364a21a66bf9ba7a426ebacdbdef40db",
+     "bytes": 3491770
     }
    }
   },
   "es": {
    "name": "Spanish",
    "locale": "es",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 698725,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/es.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/es-lite-v1.zip",
-     "sha256": "f20dfdeae4b37af07e91c20273872dd8916125d38ee89d6ba72d80316df93dd5",
-     "bytes": 2722129
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/es-lite-v2.zip",
+     "sha256": "51b47c46b48e1bcda0845bb415b13003d7e761e136835c42f290b5ba2e8e49b6",
+     "bytes": 2769688
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/es-full-v1.zip",
-     "sha256": "be564ae4e291ed9df2cccec1161f52142a0361b065014891fcc3420bb8284e7b",
-     "bytes": 3785357
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/es-full-v2.zip",
+     "sha256": "1c9881a025bba2f04d3b74fed5615102dab3e15f123ce98c702d627ce9987cd7",
+     "bytes": 3826820
     }
    }
   },
   "et": {
    "name": "Estonian",
    "locale": "et",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "beta",
    "words": 724290,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/et.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/et-lite-v1.zip",
-     "sha256": "13f3a74b498d2d2acf1bd85d59a0f5e1bb8c1a7656e5ef70490b962f77952610",
-     "bytes": 4429559
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/et-lite-v2.zip",
+     "sha256": "759286edad6beee3b29dfd3c91f67943d6a971d4fa516177b75e87a96a3aac1a",
+     "bytes": 4519075
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/et-full-v1.zip",
-     "sha256": "01607001f1dd779c2bfddee5b920e7624d97bc6efb6cfa02f0e7cf4efa2d0f1f",
-     "bytes": 5609317
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/et-full-v2.zip",
+     "sha256": "99472767893f815a0e271071ca0f107ad1c45a1acf350936d16be211e2fee462",
+     "bytes": 5699328
     }
    }
   },
   "fa": {
    "name": "Persian",
    "locale": "fa",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 1520799,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/fa.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/fa-lite-v1.zip",
-     "sha256": "c4966bbd753cceebea818ca5e51ddfc882e0e7a1c37b2bd4a9347420286f35fd",
-     "bytes": 2632211
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/fa-lite-v2.zip",
+     "sha256": "b7b61ec713a3275176dd981cd534bad1de2292ded2b9f3756fffdff6c02d67d5",
+     "bytes": 2735109
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/fa-full-v1.zip",
-     "sha256": "cd5a415dacc25deb23f1bf4227d9f53a201abe6ddce923a471747ced1ccc1134",
-     "bytes": 3743832
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/fa-full-v2.zip",
+     "sha256": "d77443be3dd6ec1e5ca7481fd91eb573f598cac3f4c8dd963e562eb3645a3487",
+     "bytes": 3845363
     }
    }
   },
   "fi": {
    "name": "Finnish",
    "locale": "fi",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "beta",
    "words": 322934,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/fi.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/fi-lite-v1.zip",
-     "sha256": "17a1d82cf24cfef47462d735f09f294fec587d759f465562bba1b56c24bd77ad",
-     "bytes": 2998826
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/fi-lite-v2.zip",
+     "sha256": "6a2599ed9c452c15c96fde2b5c07c8e3c2de30a01b5bfee1ed01adea5d2bf300",
+     "bytes": 3075108
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/fi-full-v1.zip",
-     "sha256": "5b98e41d390064301bb460254e55f95e82dd58fcfb79bcbc54cbbcfa2bad414b",
-     "bytes": 4175979
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/fi-full-v2.zip",
+     "sha256": "ef7b32be2e75b67bdcf095e455ba30dbee49f9702ca80bee8f86e8592396ba0c",
+     "bytes": 4249019
     }
    }
   },
   "fr": {
    "name": "French",
    "locale": "fr",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 670973,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/fr.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/fr-lite-v1.zip",
-     "sha256": "3f5fed7e9cf4e31f5e16e2dcc79d1b31e283b08eec39bd87da100f27b8f8fc14",
-     "bytes": 3514987
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/fr-lite-v2.zip",
+     "sha256": "d623327fec67818ac37532e3e845ef2c6907e767605d7f0d21e4517d6a4eeb70",
+     "bytes": 3585041
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/fr-full-v1.zip",
-     "sha256": "90a193ccbb021de0d311aef2482b32c5690505d2ce5dcd794c9b27b3822c0477",
-     "bytes": 4668442
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/fr-full-v2.zip",
+     "sha256": "e42597c6d8f924ee58eef9aa5d006bd2fd9fe216f87dea3347485adeab0876c2",
+     "bytes": 4733437
     }
    }
   },
   "ga": {
    "name": "Irish",
    "locale": "ga",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 842763,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/ga.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/ga-lite-v1.zip",
-     "sha256": "9a87436ee800b570eb24ca4c1354acbaa05aefd64eedaecf1dc7c2892a0ceb3a",
-     "bytes": 5181404
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/ga-lite-v2.zip",
+     "sha256": "f3608e1c6257007e3e1d0f92f71ec63a605aa13ccd3ae38ca156285429ada543",
+     "bytes": 5280057
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/ga-full-v1.zip",
-     "sha256": "f2cc34fc59a83c3399f67142b4b0c1c40f3ae11ae2a666c60dd9977d9646c3a8",
-     "bytes": 6282710
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/ga-full-v2.zip",
+     "sha256": "86d4faf50090bb633366e7f8d1751b0062f367660072c8a8773bc6f3a0060725",
+     "bytes": 6380877
     }
    }
   },
   "gl": {
    "name": "Galician",
    "locale": "gl",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 171045,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/gl.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/gl-lite-v1.zip",
-     "sha256": "02baaeefcdda0431be7096b7606c80d691a4b0490594be9dfecddeaa2850fd3c",
-     "bytes": 2254734
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/gl-lite-v2.zip",
+     "sha256": "062bbfec101e0e8fb6b14d2655378569204a59193ce6262895207a146a563340",
+     "bytes": 2339615
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/gl-full-v1.zip",
-     "sha256": "84523d204286f9acb1c69c6b18c7b2953173ea65ddb0d63529650d1416fc1b77",
-     "bytes": 3368133
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/gl-full-v2.zip",
+     "sha256": "e17dee807dd46edd2b07bb3f84301fc831875a358f0ff0ca88f697df867b4d8b",
+     "bytes": 3451927
     }
    }
   },
   "hi": {
    "name": "Hindi",
    "locale": "hi",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
-   "words": 68519,
+   "words": 84953,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/hi.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/hi-lite-v1.zip",
-     "sha256": "aecdcc047a690163dc37c25185db3175516b56709bc5fca0403e0c0d661730c0",
-     "bytes": 1909255
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/hi-lite-v2.zip",
+     "sha256": "0d349c84f0e3d1acd54dbccd2c232cc0565651a53c279dbd9c1422b68489eb92",
+     "bytes": 2079006
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/hi-full-v1.zip",
-     "sha256": "94a616ac6f4b67648bd8e2921641045da64f5b65974ade20fef85139af67d8a9",
-     "bytes": 3001648
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/hi-full-v2.zip",
+     "sha256": "1cc73cf2bbfaf7a7f562f7849753b8fac21d1f6c7c024010a7f8e1a928d0e5e2",
+     "bytes": 3170702
     }
    }
   },
   "hu": {
    "name": "Hungarian",
    "locale": "hu",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 1058127,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/hu.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/hu-lite-v1.zip",
-     "sha256": "9c467d580dbbf8fddecc6fa2e5d655f10efae5c8b9e8e49dbbce06d9bdf05771",
-     "bytes": 5770157
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/hu-lite-v2.zip",
+     "sha256": "bb30ad71197bf4c0815c61e126ce9b5568988e0ea968ffd5bdb6060899d9909b",
+     "bytes": 5845743
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/hu-full-v1.zip",
-     "sha256": "f1f93bc85c3c1245ade695e4fdd6ad9537687564ea66f0d0a6b66dbabb29e24c",
-     "bytes": 6927937
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/hu-full-v2.zip",
+     "sha256": "5df16b4262e88fa74189b57b4893cae5883094b5ebe58f49a034d2cdf679f80d",
+     "bytes": 7003345
     }
    }
   },
   "id": {
    "name": "Indonesian",
    "locale": "id",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 229430,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/id.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/id-lite-v1.zip",
-     "sha256": "eca9b7d950a519c6385d571cf783c20da3bdda7adf6c6cedd1bac268dd19edb6",
-     "bytes": 1998592
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/id-lite-v2.zip",
+     "sha256": "9bb8ce37187e541e3d01ad9e26037be60463d784b580be74bb66cff01ca51eff",
+     "bytes": 2071202
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/id-full-v1.zip",
-     "sha256": "6c6e7b308e04162417963bbb858489fae437151d605084c4f246bca22c11b43c",
-     "bytes": 3127967
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/id-full-v2.zip",
+     "sha256": "c3167d7566c04400a3eb0c566e2403bd07fbd9fce9150b69772c3c07db3481e8",
+     "bytes": 3201271
     }
    }
   },
   "is": {
    "name": "Icelandic",
    "locale": "is",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 289228,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/is.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/is-lite-v1.zip",
-     "sha256": "1140678dd902efb52807796af7e390b8776ef9439b0505017cf128b2ccca8814",
-     "bytes": 2642309
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/is-lite-v2.zip",
+     "sha256": "942f0ac4a2f3c57db203c1206e088eea430cc2b793bf6629af41ba591c7d60aa",
+     "bytes": 2713554
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/is-full-v1.zip",
-     "sha256": "62c915ec5b115e325ac970db30bb7317be96ce37dd2d2e0bc256d00abff88f1d",
-     "bytes": 3802900
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/is-full-v2.zip",
+     "sha256": "22190d27bf86ba0bb8359bbacd33297836268c9cb958faede34cbdf959b049be",
+     "bytes": 3874780
     }
    }
   },
   "it": {
    "name": "Italian",
    "locale": "it",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 202606,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/it.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/it-lite-v1.zip",
-     "sha256": "982ba1a45f6c0601b32cc1f1f599bbdd3b77d72f3ab5bb4e966480f462ecc76a",
-     "bytes": 2432361
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/it-lite-v2.zip",
+     "sha256": "8de155172c406db16d31cd9a0f7cb0659f0641f52306b7f75a1546883d0dd391",
+     "bytes": 2499361
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/it-full-v1.zip",
-     "sha256": "e9a11ab97905fe3aa448477353d0da3f290183b2e48c1ccc4a8a556837701775",
-     "bytes": 3552174
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/it-full-v2.zip",
+     "sha256": "ffec17e8db422bc8b415bcfa0adc6678c0a2646c9234ec7a14e867e4a815da6e",
+     "bytes": 3605843
     }
    }
   },
   "iw": {
    "name": "Hebrew",
    "locale": "he",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
-   "words": 193909,
+   "words": 246888,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/iw.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/iw-lite-v1.zip",
-     "sha256": "ce046f543a7e41017089725d834ff9bec858a1ef002c6cdcf8233acf74b255cf",
-     "bytes": 2423518
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/iw-lite-v2.zip",
+     "sha256": "978fc3e34df64d2e51cf8f00d70834c170354c0e6dc8e4314f79fdecac4dba16",
+     "bytes": 2703409
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/iw-full-v1.zip",
-     "sha256": "7efa1fb6d3815b7cf4b1ed1358a7ed3f79aaf3dedc8d6cd32c422e61892e0ebc",
-     "bytes": 3619708
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/iw-full-v2.zip",
+     "sha256": "4735cc13e01ad73f5d03c063409afadadc06df06ac0fe9acbb27d833f7070eab",
+     "bytes": 3908121
     }
    }
   },
   "kk": {
    "name": "Kazakh",
    "locale": "kk",
-   "version": 1,
-   "release": 2,
+   "version": 2,
+   "release": 3,
    "status": "beta",
    "words": 1194818,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/kk.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v2/kk-lite-v1.zip",
-     "sha256": "1f3e366c7a60bdc021328df573b18611d0ee012ea92aab753da913378e1f9ad8",
-     "bytes": 2882470
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/kk-lite-v2.zip",
+     "sha256": "664c1103abcf538eb5ad32b5445393336b5125358b7899198f99077c2e0d0e48",
+     "bytes": 2980956
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v2/kk-full-v1.zip",
-     "sha256": "a191cb1053c6160c278d711baa220a851b6d6e08f3e83c905fdd918d0aad538c",
-     "bytes": 4047672
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/kk-full-v2.zip",
+     "sha256": "144455c3daa069742132af60cc4b8b16be1cb124d1dbc4f080048920cb35d3a3",
+     "bytes": 4145697
     }
    }
   },
   "lt": {
    "name": "Lithuanian",
    "locale": "lt",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 442632,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/lt.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/lt-lite-v1.zip",
-     "sha256": "a72a90e1e5bef2ff8db7b4645325adfc063301b9fc25f3eca0f7652e9e4a594e",
-     "bytes": 3183157
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/lt-lite-v2.zip",
+     "sha256": "fb6e71fe922721cea0caf0140b24bb1df98cecb92eb6e0ec18ee28cf577026f8",
+     "bytes": 3273633
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/lt-full-v1.zip",
-     "sha256": "0a7170f173034af0302950797b1a9629d0d1089914c45a4a0ce7296694aa31f8",
-     "bytes": 4381508
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/lt-full-v2.zip",
+     "sha256": "3bf584afb8b4e9e3a33dd29bc950573ae67041877220a1fac06cc7a5fcb6a4aa",
+     "bytes": 4468282
     }
    }
   },
   "lv": {
    "name": "Latvian",
    "locale": "lv",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 346832,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/lv.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/lv-lite-v1.zip",
-     "sha256": "e78b9a63e18dc0ecb501886519464a5bf1c92b87479383057426ab9923a50460",
-     "bytes": 2904838
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/lv-lite-v2.zip",
+     "sha256": "38f5676329b2eb2aa3b7c1c649aee4c6a648b9403e8e8dc0690a68e2c730fc64",
+     "bytes": 3001763
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/lv-full-v1.zip",
-     "sha256": "b534ddb904b1b5e5f24e7361857b72d680a6287e2a5797ba31784ae2b82fee92",
-     "bytes": 4087544
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/lv-full-v2.zip",
+     "sha256": "27ecff68b6017c310ba99a5a74e6394dee7241851960ffa97ac52385c3b1da40",
+     "bytes": 4184671
     }
    }
   },
   "mg": {
    "name": "Malagasy",
    "locale": "mg",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "beta",
    "words": 14485,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/mg.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/mg-lite-v1.zip",
-     "sha256": "d420472951f82e3a6321d1decbb801e8731dce76d15fbb47a82e877dd9b05b18",
-     "bytes": 1624103
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/mg-lite-v2.zip",
+     "sha256": "7cc7935b3c08ec1035eb04d9738a8276ce673b3ef35e42aee5b190d15ffc7a2e",
+     "bytes": 1624152
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/mg-full-v1.zip",
-     "sha256": "ef2f09910535a587cf8270142166bf2af848542b99a482da7f701eb273733a88",
-     "bytes": 2724801
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/mg-full-v2.zip",
+     "sha256": "e4d1b9f87f1c7343e6c5ef57e89556a46d0745917762508af44ff31581404904",
+     "bytes": 2724839
     }
    }
   },
   "ne": {
    "name": "Nepali",
    "locale": "ne",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "beta",
-   "words": 597225,
+   "words": 597233,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/ne.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/ne-lite-v1.zip",
-     "sha256": "28c94cd214f33fca667dcd7f6d030513ee5fddeb3fdd1a5af468af5bd8764cc5",
-     "bytes": 2184467
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/ne-lite-v2.zip",
+     "sha256": "4a0785132ec806fbad2d31958fbe9b062f8576e1c7b8dd3ea51ad0c1b4dde290",
+     "bytes": 2286708
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/ne-full-v1.zip",
-     "sha256": "41c6122cf83fed9a0b6647bacbd66454f3d1487ab7e5be5682f3a5d6a52dcd9a",
-     "bytes": 3338659
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/ne-full-v2.zip",
+     "sha256": "e3dc1a3bdb065f11d9ab091bf483cd51b17eb2d1fb828221cf7a684d83acbd5e",
+     "bytes": 3411237
     }
    }
   },
   "nl": {
    "name": "Dutch",
    "locale": "nl",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 529765,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/nl.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/nl-lite-v1.zip",
-     "sha256": "1263fc49e9d20ba5d4b783326a252b41bbb4742d15bc488d6f9ccd83796bf674",
-     "bytes": 3897800
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/nl-lite-v2.zip",
+     "sha256": "8c190663909bb4c03a51aa0de6413a19b5dca9f5d142e71a06d0f216fdf0642b",
+     "bytes": 3979193
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/nl-full-v1.zip",
-     "sha256": "826d946353d1c955fddb93618f4837ad3d7e27d491cc520e70cce80d3fa0270b",
-     "bytes": 5044784
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/nl-full-v2.zip",
+     "sha256": "d347aeb177eb71506cfcc1929738a57fb9ac586cb1fbbe9c7eda2cf5ff4ba938",
+     "bytes": 5125232
     }
    }
   },
   "pl": {
    "name": "Polish",
    "locale": "pl",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 2599598,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/pl.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/pl-lite-v1.zip",
-     "sha256": "56cfb47c15b82370078da00264cf882f44601ab5edfc1da49b741215989b3502",
-     "bytes": 5035130
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/pl-lite-v2.zip",
+     "sha256": "dd1804ad9cef2ed7e661724bf8484d0fb385c3e3f81d11ef71e0bfefb3988ec8",
+     "bytes": 5137184
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/pl-full-v1.zip",
-     "sha256": "f922f4cd1e68f0193dd891f171bfe392480d52315fc87a01010d867a0215dfa6",
-     "bytes": 6219959
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/pl-full-v2.zip",
+     "sha256": "57095fc8d2fe215ebb6c3a172ceb5512ebfbade6c882d7d5520f1400e36d55c2",
+     "bytes": 6321427
     }
    }
   },
   "pt": {
    "name": "Portuguese",
    "locale": "pt",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 1182526,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/pt.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/pt-lite-v1.zip",
-     "sha256": "0f861533c9e3a51dc7331ac716036a59f992f4ae86c9646d556bd587abbbefea",
-     "bytes": 3000316
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/pt-lite-v2.zip",
+     "sha256": "3daee899f7194d3b6a8743537abc77b96fea5ff64b906a917051dfe984471f69",
+     "bytes": 3075065
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/pt-full-v1.zip",
-     "sha256": "d9e9a0ee4bf10559f3c1b2c770d0187e8591ab94bfcce897d2af67c16dda95ae",
-     "bytes": 4113208
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/pt-full-v2.zip",
+     "sha256": "58eaa44c50d39b8d3a40aee65e5bcf789510bd1519bdb969699310f214dc8b4e",
+     "bytes": 4186858
     }
    }
   },
   "pt_BR": {
    "name": "Portuguese (Brazil)",
    "locale": "pt-BR",
-   "version": 1,
-   "release": 2,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 520798,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/pt_BR.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v2/pt_BR-lite-v1.zip",
-     "sha256": "3714fc7f03f804923cdacd595c4d66186651bae3d896676cd698fde00733fb47",
-     "bytes": 2697856
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/pt_BR-lite-v2.zip",
+     "sha256": "ab97d18b2180103f1a6b9f0ea64efaed895656f40e3149c18f618916250c7ec0",
+     "bytes": 2775597
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v2/pt_BR-full-v1.zip",
-     "sha256": "95ee7dc296c549257d55bf111306291f7b939be2a15c5b0fd1aeb76ef9b3d26c",
-     "bytes": 3804692
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/pt_BR-full-v2.zip",
+     "sha256": "a18f79c23234aab4df32f43903340a49f273de063041fc005df5bdd4955d876f",
+     "bytes": 3874498
     }
    }
   },
   "ro": {
    "name": "Romanian",
    "locale": "ro",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 2438595,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/ro.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/ro-lite-v1.zip",
-     "sha256": "ff26f54d73db92efc622b8bf3ac3266403118223aca86dcf081606949347b4bc",
-     "bytes": 4236942
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/ro-lite-v2.zip",
+     "sha256": "49af30f4741ef4d0f008f21fb61508a0130b1120dd8425395731472f255cd0e6",
+     "bytes": 4339545
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/ro-full-v1.zip",
-     "sha256": "f14f0e2ab14b86e1e3d15852dcf787e73d0d3d4eda52a82355ce3b02d2886f3e",
-     "bytes": 5383134
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/ro-full-v2.zip",
+     "sha256": "94acf2129c5beea90613cbf3bf97ea9b1942a0ab9585683d88f373b7194236ca",
+     "bytes": 5485430
     }
    }
   },
   "ru": {
    "name": "Russian",
    "locale": "ru",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
-   "words": 1541966,
+   "words": 1542011,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/ru.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/ru-lite-v1.zip",
-     "sha256": "80ddccfa77ba489e78d789aaaeed6482c03bc10488db6114939ca120e0d41fd7",
-     "bytes": 4356046
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/ru-lite-v2.zip",
+     "sha256": "0ddf3055046108135a5f94e3767ad10b6066659c40ac4c450b703aae12b4dab3",
+     "bytes": 4564855
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/ru-full-v1.zip",
-     "sha256": "93395f45082ab26ba3949f403ec4b819cfb60df0ceeac4a0ba7681780d3ece02",
-     "bytes": 5536559
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/ru-full-v2.zip",
+     "sha256": "5e90eee55a02ef29626172bee76e20230808ff259c51f772cb3ce3d4251ca1fe",
+     "bytes": 5732100
     }
    }
   },
   "sk": {
    "name": "Slovak",
    "locale": "sk",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 741971,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/sk.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/sk-lite-v1.zip",
-     "sha256": "cde76414a34d7bb5dab40480ac5eae9ee1a01e9249832e267e6a5a0500d2bda6",
-     "bytes": 4194062
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/sk-lite-v2.zip",
+     "sha256": "12d17a0bbeed2f6aa7db51253d2199e7b969cc3a637b429ae046f0853b652411",
+     "bytes": 4302763
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/sk-full-v1.zip",
-     "sha256": "a6c7931ac602a10bbf343d0098db54c8e11a258e27dd8e725973b5e74b2c4773",
-     "bytes": 5384752
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/sk-full-v2.zip",
+     "sha256": "33a828b24e6b2e8998100c82071498bbf2a700b31de12786b0a09c0eb34c5d17",
+     "bytes": 5492997
     }
    }
   },
   "sl": {
    "name": "Slovenian",
    "locale": "sl",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 1184390,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/sl.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/sl-lite-v1.zip",
-     "sha256": "81daa4ee5de1cda0d63d12e33e3578b6770fc5d27eaf904a647b15712d664986",
-     "bytes": 3051434
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/sl-lite-v2.zip",
+     "sha256": "031ba012e6adcea9da6383d3a7b1aa779514dd6a7470224a9608afb70f59df05",
+     "bytes": 3147656
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/sl-full-v1.zip",
-     "sha256": "d62cc7bcf3cb56badff043fa9f320f6e6a5852f54175163ba2164bc7a2529d82",
-     "bytes": 4215757
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/sl-full-v2.zip",
+     "sha256": "d522fa23a801f0aa259aa216a9b089d41507acc882f7ff7d2419da4d51a0f4d4",
+     "bytes": 4311372
     }
    }
   },
   "sv": {
    "name": "Swedish",
    "locale": "sv",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 1129239,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/sv.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/sv-lite-v1.zip",
-     "sha256": "34b0a3b7909af166e6d1cf2d888ef4448e7d2043b5cb015c14d677cdeeb13659",
-     "bytes": 4870172
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/sv-lite-v2.zip",
+     "sha256": "62d08e18f7bbc421673725017371868d7f51677604aeb7f857f1916de97489a1",
+     "bytes": 4955159
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/sv-full-v1.zip",
-     "sha256": "09cf0faa4ce5d4f583875a2228ba4396673923f4be1b829efde24662be6d3ce0",
-     "bytes": 6047119
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/sv-full-v2.zip",
+     "sha256": "cbb6e00cc14a6e633f30d469ca681e895473f29d6cc9710bb84657c915651444",
+     "bytes": 6131882
     }
    }
   },
   "tr": {
    "name": "Turkish",
    "locale": "tr",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 1393801,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/tr.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/tr-lite-v1.zip",
-     "sha256": "ab026586ae239134af8b775a55c543f97760164e4e2a162ae92a31629c06245f",
-     "bytes": 5283833
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/tr-lite-v2.zip",
+     "sha256": "8f8ce57e243f1ac6c79887e1738c8b809c78938ef8b74a305dde35d188cafea1",
+     "bytes": 5386816
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/tr-full-v1.zip",
-     "sha256": "9a829b51bc395db306014b2c4559b27544bcc4c188535ec433bf7587e1c56900",
-     "bytes": 6477060
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/tr-full-v2.zip",
+     "sha256": "314df4bccbd51a616027a2c18057622af8351beadb20720c7f57f6272a30d590",
+     "bytes": 6580043
     }
    }
   },
   "uk": {
    "name": "Ukrainian",
    "locale": "uk",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
-   "words": 1347676,
+   "words": 1347683,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/uk.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/uk-lite-v1.zip",
-     "sha256": "730bcbaff141bc1c90e9637076fc7dd294e086b2d64d586947bf6b83762136d6",
-     "bytes": 4112571
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/uk-lite-v2.zip",
+     "sha256": "d34de597b6cc3b952ad6bd49716fd18544bcb1fb678a8d5214981c8e870f7c5c",
+     "bytes": 4315885
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/uk-full-v1.zip",
-     "sha256": "ccefc2d2d4b85a2e250acfa7dba61ee2cddaa9276df6bad0e2806b2805c0cb1a",
-     "bytes": 5280224
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/uk-full-v2.zip",
+     "sha256": "2f258a8f207729be9837e29263e1b1c94469fbb9f494fb4e2a26944a71e723c1",
+     "bytes": 5492083
     }
    }
   },
   "vi": {
    "name": "Vietnamese",
    "locale": "vi",
-   "version": 1,
-   "release": 1,
+   "version": 2,
+   "release": 3,
    "status": "ready",
    "words": 11748,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/vi.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/vi-lite-v1.zip",
-     "sha256": "1f02c0c19a9e9eb01d0f294c94875118c9ac80055ae939d42b18620c73677c5f",
-     "bytes": 1573826
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/vi-lite-v2.zip",
+     "sha256": "81d3c98a70028a9d5ad3c383e1a9e31e5ee25c90dc63dae31747194c44f27b68",
+     "bytes": 1655355
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v1/vi-full-v1.zip",
-     "sha256": "19bf1cbd7a9a633e94a2eae9119743c717b07a1c016543efe165679f72a86d93",
-     "bytes": 2657128
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/vi-full-v2.zip",
+     "sha256": "eabcc628d7c54e37279acca6fa8dab98b3a8da74b34f3e71c2ef77dd4123b6f7",
+     "bytes": 2738657
     }
    }
   }
