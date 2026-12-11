@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "release": 5,
+ "release": 6,
  "languages": {
   "af": {
    "name": "Afrikaans",
@@ -1217,6 +1217,27 @@
      "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/sl-full-v2.zip",
      "sha256": "d522fa23a801f0aa259aa216a9b089d41507acc882f7ff7d2419da4d51a0f4d4",
      "bytes": 4311372
+    }
+   }
+  },
+  "sr": {
+   "name": "Serbian",
+   "locale": "sr",
+   "version": 1,
+   "release": 6,
+   "status": "ready",
+   "words": 198016,
+   "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/sr.md",
+   "files": {
+    "lite": {
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v6/sr-lite-v1.zip",
+     "sha256": "be5d94625b26fe32b8e748c34f00314ed0fc1b3d8276f77c907f7fba25694c3c",
+     "bytes": 2440062
+    },
+    "full": {
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v6/sr-full-v1.zip",
+     "sha256": "b3bc49210f70440b963a21cbdb77d173ab6c9c2e0473f90fed7ae171cb19450f",
+     "bytes": 3586960
     }
    }
   },
