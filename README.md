@@ -36,48 +36,48 @@ Languages marked *(beta)* met most but not all of our quality checks.
 
 | language | status | version | words | coverage |
 |---|---|---|---|---|
-| Afrikaans | ✅ ready | v1 | 215,276 | 98.1% |
-| Arabic | ✅ ready | v1 | 470,783 | 95.3% |
-| Bangla | 🧪 beta | v1 | 147,920 | 93.5% |
-| Bulgarian | ✅ ready | v1 | 898,095 | 98.8% |
-| Catalan | ✅ ready | v1 | 238,973 | 98.6% |
+| Afrikaans | ✅ ready | v2 | 215,276 | 98.1% |
+| Arabic | ✅ ready | v2 | 470,783 | 95.3% |
+| Bangla | 🧪 beta | v2 | 147,920 | 93.5% |
+| Bulgarian | ✅ ready | v2 | 898,113 | 98.8% |
+| Catalan | ✅ ready | v2 | 238,973 | 98.6% |
 | Cebuano | ⏳ not released yet | - | - | 83.7% |
-| Czech | ✅ ready | v1 | 3,154,966 | 99.5% |
-| Danish | ✅ ready | v1 | 1,383,572 | 99.5% |
-| Dutch | ✅ ready | v1 | 529,765 | 99.4% |
-| English | ✅ ready | v1 | 280,155 | 99.8% |
-| English (UK) | ✅ ready | v1 | 278,539 | 99.6% |
-| Esperanto | ✅ ready | v1 | 249,832 | 97.9% |
-| Estonian | 🧪 beta | v1 | 724,290 | 94.0% |
-| Finnish | 🧪 beta | v1 | 322,934 | 93.6% |
-| French | ✅ ready | v1 | 670,973 | 99.7% |
-| Galician | ✅ ready | v1 | 171,045 | 98.2% |
-| German | ✅ ready | v1 | 1,343,006 | 99.1% |
-| Hebrew | ✅ ready | v1 | 193,909 | 97.3% |
-| Hindi | ✅ ready | v1 | 68,519 | 98.1% |
-| Hungarian | ✅ ready | v1 | 1,058,127 | 97.8% |
-| Icelandic | ✅ ready | v1 | 289,228 | 97.8% |
-| Indonesian | ✅ ready | v1 | 229,430 | 95.2% |
-| Irish | ✅ ready | v1 | 842,763 | 98.9% |
-| Italian | ✅ ready | v1 | 202,606 | 97.8% |
-| Kazakh | 🧪 beta | v1 | 1,194,818 | 90.4% |
-| Latvian | ✅ ready | v1 | 346,832 | 98.4% |
-| Lithuanian | ✅ ready | v1 | 442,632 | 98.2% |
-| Malagasy | 🧪 beta | v1 | 14,485 | 91.3% |
-| Nepali | 🧪 beta | v1 | 597,225 | 90.0% |
-| Persian | ✅ ready | v1 | 1,520,799 | 96.5% |
-| Polish | ✅ ready | v1 | 2,599,598 | 99.6% |
-| Portuguese | ✅ ready | v1 | 1,182,526 | 99.2% |
-| Portuguese (Brazil) | ✅ ready | v1 | 520,798 | 99.6% |
-| Romanian | ✅ ready | v1 | 2,438,595 | 99.5% |
-| Russian | ✅ ready | v1 | 1,541,966 | 99.5% |
-| Slovak | ✅ ready | v1 | 741,971 | 98.8% |
-| Slovenian | ✅ ready | v1 | 1,184,390 | 98.3% |
-| Spanish | ✅ ready | v1 | 698,725 | 97.9% |
-| Swedish | ✅ ready | v1 | 1,129,239 | 99.5% |
-| Turkish | ✅ ready | v1 | 1,393,801 | 95.1% |
-| Ukrainian | ✅ ready | v1 | 1,347,676 | 98.0% |
-| Vietnamese | ✅ ready | v1 | 11,748 | 98.1% |
+| Czech | ✅ ready | v2 | 3,154,966 | 99.5% |
+| Danish | ✅ ready | v2 | 1,383,572 | 99.5% |
+| Dutch | ✅ ready | v2 | 529,765 | 99.4% |
+| English | ✅ ready | v2 | 280,155 | 99.8% |
+| English (UK) | ✅ ready | v2 | 278,539 | 99.6% |
+| Esperanto | ✅ ready | v2 | 249,832 | 97.9% |
+| Estonian | 🧪 beta | v2 | 724,290 | 94.0% |
+| Finnish | 🧪 beta | v2 | 322,934 | 93.6% |
+| French | ✅ ready | v2 | 670,973 | 99.7% |
+| Galician | ✅ ready | v2 | 171,045 | 98.2% |
+| German | ✅ ready | v2 | 1,343,006 | 99.1% |
+| Hebrew | ✅ ready | v2 | 246,888 | 97.3% |
+| Hindi | ✅ ready | v2 | 84,953 | 98.1% |
+| Hungarian | ✅ ready | v2 | 1,058,127 | 97.8% |
+| Icelandic | ✅ ready | v2 | 289,228 | 97.8% |
+| Indonesian | ✅ ready | v2 | 229,430 | 95.2% |
+| Irish | ✅ ready | v2 | 842,763 | 98.9% |
+| Italian | ✅ ready | v2 | 202,606 | 97.8% |
+| Kazakh | 🧪 beta | v2 | 1,194,818 | 90.4% |
+| Latvian | ✅ ready | v2 | 346,832 | 98.4% |
+| Lithuanian | ✅ ready | v2 | 442,632 | 98.2% |
+| Malagasy | 🧪 beta | v2 | 14,485 | 91.3% |
+| Nepali | 🧪 beta | v2 | 597,233 | 90.0% |
+| Persian | ✅ ready | v2 | 1,520,799 | 96.5% |
+| Polish | ✅ ready | v2 | 2,599,598 | 99.6% |
+| Portuguese | ✅ ready | v2 | 1,182,526 | 99.2% |
+| Portuguese (Brazil) | ✅ ready | v2 | 520,798 | 99.6% |
+| Romanian | ✅ ready | v2 | 2,438,595 | 99.5% |
+| Russian | ✅ ready | v2 | 1,542,011 | 99.5% |
+| Slovak | ✅ ready | v2 | 741,971 | 98.8% |
+| Slovenian | ✅ ready | v2 | 1,184,390 | 98.3% |
+| Spanish | ✅ ready | v2 | 698,725 | 97.9% |
+| Swedish | ✅ ready | v2 | 1,129,239 | 99.5% |
+| Turkish | ✅ ready | v2 | 1,393,801 | 95.1% |
+| Ukrainian | ✅ ready | v2 | 1,347,683 | 98.0% |
+| Vietnamese | ✅ ready | v2 | 11,748 | 98.1% |
 <!-- languages:end -->
 
 **Coverage** is the share of words in a sample of everyday sentences (from Tatoeba) that the word list knows. A language is held back until it meets the quality bar.
