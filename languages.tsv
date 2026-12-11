@@ -42,7 +42,7 @@ is	Icelandic
 it	Italian	
 iw	Hebrew	own-he
 ka	Georgian	own-ka
-kab	Kabyle	
+kab	Kabyle	gaps-kab
 ki	Kikuyu	own-ki
 kk	Kazakh	gaps-kk
 kn	Kannada	own-kn
@@ -83,7 +83,7 @@ sv	Swedish
 sw	Swahili	own-sw
 ta	Tamil	own-ta
 te	Telugu	own-te
-tl	Tagalog	
+tl	Tagalog	gaps-tl
 tok	Toki Pona	own-tok
 tr	Turkish	
 uk	Ukrainian	
