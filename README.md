@@ -34,7 +34,7 @@ Packs for languages with emoji names also include an emoji dictionary (from rele
 ## 🌍 Languages
 
 <!-- languages:start -->
-49 ready, 18 beta, 28 not released yet.
+49 ready, 22 beta, 24 not released yet.
 
 | language | status | version | words | coverage |
 |---|---|---|---|---|
@@ -82,7 +82,7 @@ Packs for languages with emoji names also include an emoji dictionary (from rele
 | Italian | ✅ ready | v2 | 202,606 | 97.8% |
 | Kabyle | ✅ ready | v1 | 98,093 | 99.0% |
 | Kaitag | ⏳ not released yet | - | - | - |
-| Kannada | ⏳ not released yet | - | - | - |
+| Kannada | 🧪 beta | v1 | 265,726 | - |
 | Kazakh | 🧪 beta | v2 | 1,194,818 | 90.4% |
 | Kikuyu | ⏳ not released yet | - | - | - |
 | Korean | ⏳ not released yet | - | - | - |
@@ -96,7 +96,7 @@ Packs for languages with emoji names also include an emoji dictionary (from rele
 | Macedonian | ✅ ready | v1 | 131,729 | 96.3% |
 | Malagasy | 🧪 beta | v2 | 14,485 | 91.3% |
 | Malay | ✅ ready | v1 | 88,816 | 95.7% |
-| Malayalam | ⏳ not released yet | - | - | - |
+| Malayalam | 🧪 beta | v1 | 300,289 | - |
 | Mansi | ⏳ not released yet | - | - | - |
 | Marathi | 🧪 beta | v1 | 75,147 | 90.5% |
 | Meadow Mari | ⏳ not released yet | - | - | - |
@@ -123,8 +123,8 @@ Packs for languages with emoji names also include an emoji dictionary (from rele
 | Swahili | 🧪 beta | v1 | 86,434 | 93.6% |
 | Swedish | ✅ ready | v2 | 1,129,239 | 99.5% |
 | Tagalog | 🧪 beta | v1 | 23,170 | 92.1% |
-| Tamil | ⏳ not released yet | - | - | - |
-| Telugu | ⏳ not released yet | - | - | - |
+| Tamil | 🧪 beta | v1 | 277,959 | - |
+| Telugu | 🧪 beta | v1 | 237,548 | - |
 | Toki Pona | ⏳ not released yet | - | - | - |
 | Turkish | ✅ ready | v2 | 1,393,801 | 95.1% |
 | Ukrainian | ✅ ready | v2 | 1,347,683 | 98.0% |
