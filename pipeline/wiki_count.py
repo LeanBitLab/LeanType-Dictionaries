@@ -5,12 +5,13 @@ With DOCS.jsonl as a second argument the article texts are kept too: the corpus 
 import collections, json, os, re, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from words import WORD, nfc
 W = re.compile(WORD)
-DROP = re.compile(r"\{\{[^{}]*\}\}|\{\||\|\}|&lt;ref[^&]*?/&gt;|&lt;.*?&gt;|https?://\S+|&amp;\w+;|&\w+;|\[\[[^\]|]*:[^\]]*\]\]|\[\[[^\]|]*\||<[^>]*>")
+DROP = re.compile(r"(?i:[^\s|=\[\]]+\.(?:jpe?g|png|svg|gif|ogg|pdf)\b)|\{\{[^{}]*\}\}|\{\||\|\}|&lt;ref[^&]*?/&gt;|&lt;.*?&gt;|https?://\S+|&amp;\w+;|&\w+;|\[\[[^\]|]*:[^\]]*\]\]|\[\[[^\]|]*\||<[^>]*>")
 def words(line): return [w.lower() for w in W.findall(nfc(DROP.sub(" ", line).replace("’", "'").replace("''", " ")))]
 def prose(line): return DROP.sub(" ", line).replace("]]", "").replace("''", "").strip(" \t\n*#:;=")
 if sys.argv[1] == "--test":
     assert prose("== ''Ala'' [[kot|kota]] ==\n").split() == ["Ala", "kota"]
     assert words("''Ala'' ma [[kot|kota]] {{x}} http://a.pl &lt;br&gt;") == ["ala", "ma", "kota"]
+    assert words("Saxe.JPG [[kot]] map.svg|ma") == ["kot", "ma"]
     # templates and modules are mostly English code: a small wiki would be counted as English
     pages = "<ns>10</ns>\n<text>the the</text>\n<ns>0</ns>\n<text>kot kot</text>\n"
     with tempfile.TemporaryDirectory() as d:
