@@ -41,19 +41,19 @@ Packs for languages with emoji names also include an emoji dictionary (from rele
 | Afrikaans | ✅ ready | v2 | 215,276 | 98.1% |
 | Akan | ⏳ not released yet | - | - | - |
 | Arabic | ✅ ready | v2 | 470,783 | 95.3% |
-| Armenian | ✅ ready | v1 | 138,827 | - |
-| Azerbaijani | 🧪 beta | v1 | 164,492 | - |
+| Armenian | ✅ ready | v1 | 138,827 | 96.7% |
+| Azerbaijani | 🧪 beta | v1 | 164,492 | 92.8% |
 | Bangla | 🧪 beta | v2 | 147,920 | 93.5% |
-| Basque | ✅ ready | v1 | 203,311 | - |
-| Belarusian | 🧪 beta | v1 | 198,739 | - |
+| Basque | ✅ ready | v1 | 203,311 | 96.9% |
+| Belarusian | 🧪 beta | v1 | 198,739 | 94.3% |
 | Bemba | ⏳ not released yet | - | - | - |
-| Bosnian | ✅ ready | v1 | 213,189 | - |
+| Bosnian | ✅ ready | v1 | 213,189 | 96.4% |
 | Bulgarian | ✅ ready | v2 | 898,113 | 98.8% |
 | Catalan | ✅ ready | v2 | 238,973 | 98.6% |
 | Cebuano | ⏳ not released yet | - | - | 83.7% |
-| Central Kurdish | 🧪 beta | v1 | 104,715 | - |
+| Central Kurdish | 🧪 beta | v1 | 104,715 | 90.3% |
 | Chuvash | ⏳ not released yet | - | - | - |
-| Croatian | ✅ ready | v1 | 1,090,156 | - |
+| Croatian | ✅ ready | v1 | 1,090,156 | 99.0% |
 | Czech | ✅ ready | v2 | 3,154,966 | 99.5% |
 | Dagbani | ⏳ not released yet | - | - | - |
 | Danish | ✅ ready | v2 | 1,383,572 | 99.5% |
@@ -65,13 +65,13 @@ Packs for languages with emoji names also include an emoji dictionary (from rele
 | Ewe | ⏳ not released yet | - | - | - |
 | Finnish | 🧪 beta | v2 | 322,934 | 93.6% |
 | French | ✅ ready | v2 | 670,973 | 99.7% |
-| Ga | 🧪 beta | v1 | 12,652 | - |
+| Ga | 🧪 beta | v1 | 12,652 | 94.7% |
 | Galician | ✅ ready | v2 | 171,045 | 98.2% |
-| Georgian | 🧪 beta | v1 | 173,588 | - |
+| Georgian | 🧪 beta | v1 | 173,588 | 93.9% |
 | German | ✅ ready | v2 | 1,343,006 | 99.1% |
-| Greek | ✅ ready | v1 | 150,707 | - |
-| Gujarati | 🧪 beta | v1 | 87,941 | - |
-| Hausa | ✅ ready | v1 | 74,696 | - |
+| Greek | ✅ ready | v1 | 150,707 | 98.0% |
+| Gujarati | 🧪 beta | v1 | 87,941 | 92.9% |
+| Hausa | ✅ ready | v1 | 74,696 | 98.4% |
 | Hebrew | ✅ ready | v2 | 246,888 | 97.3% |
 | Hindi | ✅ ready | v2 | 84,953 | 98.1% |
 | Hungarian | ✅ ready | v2 | 1,058,127 | 97.8% |
@@ -80,33 +80,33 @@ Packs for languages with emoji names also include an emoji dictionary (from rele
 | Indonesian | ✅ ready | v2 | 229,430 | 95.2% |
 | Irish | ✅ ready | v2 | 842,763 | 98.9% |
 | Italian | ✅ ready | v2 | 202,606 | 97.8% |
-| Kabyle | ✅ ready | v1 | 98,093 | - |
+| Kabyle | ✅ ready | v1 | 98,093 | 99.0% |
 | Kaitag | ⏳ not released yet | - | - | - |
 | Kannada | ⏳ not released yet | - | - | - |
 | Kazakh | 🧪 beta | v2 | 1,194,818 | 90.4% |
 | Kikuyu | ⏳ not released yet | - | - | - |
 | Korean | ⏳ not released yet | - | - | - |
 | Kyrgyz | ⏳ not released yet | - | - | - |
-| Latin | 🧪 beta | v1 | 135,095 | - |
+| Latin | 🧪 beta | v1 | 135,095 | 90.3% |
 | Latvian | ✅ ready | v2 | 346,832 | 98.4% |
 | Lingala | ⏳ not released yet | - | - | - |
 | Lithuanian | ✅ ready | v2 | 442,632 | 98.2% |
 | Luganda | ⏳ not released yet | - | - | - |
-| Luxembourgish | ✅ ready | v1 | 58,895 | - |
-| Macedonian | ✅ ready | v1 | 131,729 | - |
+| Luxembourgish | ✅ ready | v1 | 58,895 | 95.6% |
+| Macedonian | ✅ ready | v1 | 131,729 | 96.3% |
 | Malagasy | 🧪 beta | v2 | 14,485 | 91.3% |
-| Malay | ✅ ready | v1 | 88,816 | - |
+| Malay | ✅ ready | v1 | 88,816 | 95.7% |
 | Malayalam | ⏳ not released yet | - | - | - |
 | Mansi | ⏳ not released yet | - | - | - |
-| Marathi | 🧪 beta | v1 | 75,147 | - |
+| Marathi | 🧪 beta | v1 | 75,147 | 90.5% |
 | Meadow Mari | ⏳ not released yet | - | - | - |
 | Mirandese | ⏳ not released yet | - | - | - |
-| Mongolian | 🧪 beta | v1 | 72,091 | - |
+| Mongolian | 🧪 beta | v1 | 72,091 | 96.4% |
 | Nepali | 🧪 beta | v2 | 597,233 | 90.0% |
 | Norwegian Bokmål | ✅ ready | v1 | 1,132,996 | - |
-| Norwegian Nynorsk | ✅ ready | v1 | 183,979 | - |
+| Norwegian Nynorsk | ✅ ready | v1 | 183,979 | 97.9% |
 | Persian | ✅ ready | v2 | 1,520,799 | 96.5% |
-| Piedmontese | 🧪 beta | v1 | 33,283 | - |
+| Piedmontese | 🧪 beta | v1 | 33,283 | 90.5% |
 | Polish | ✅ ready | v2 | 2,599,598 | 99.6% |
 | Portuguese | ✅ ready | v2 | 1,182,526 | 99.2% |
 | Portuguese (Brazil) | ✅ ready | v2 | 520,798 | 99.6% |
@@ -114,21 +114,21 @@ Packs for languages with emoji names also include an emoji dictionary (from rele
 | Rukai | ⏳ not released yet | - | - | - |
 | Russian | ✅ ready | v2 | 1,542,011 | 99.5% |
 | Sardinian | ⏳ not released yet | - | - | - |
-| Serbian | ✅ ready | v1 | 198,016 | - |
+| Serbian | ✅ ready | v1 | 198,016 | 96.7% |
 | Sinhala | ⏳ not released yet | - | - | - |
 | Slovak | ✅ ready | v2 | 741,971 | 98.8% |
 | Slovenian | ✅ ready | v2 | 1,184,390 | 98.3% |
 | Southern Sotho | ⏳ not released yet | - | - | - |
 | Spanish | ✅ ready | v2 | 698,725 | 97.9% |
-| Swahili | 🧪 beta | v1 | 86,434 | - |
+| Swahili | 🧪 beta | v1 | 86,434 | 93.6% |
 | Swedish | ✅ ready | v2 | 1,129,239 | 99.5% |
-| Tagalog | 🧪 beta | v1 | 23,170 | - |
+| Tagalog | 🧪 beta | v1 | 23,170 | 92.1% |
 | Tamil | ⏳ not released yet | - | - | - |
 | Telugu | ⏳ not released yet | - | - | - |
 | Toki Pona | ⏳ not released yet | - | - | - |
 | Turkish | ✅ ready | v2 | 1,393,801 | 95.1% |
 | Ukrainian | ✅ ready | v2 | 1,347,683 | 98.0% |
-| Urdu | ✅ ready | v1 | 77,620 | - |
+| Urdu | ✅ ready | v1 | 77,620 | 97.8% |
 | Uzbek | ⏳ not released yet | - | - | - |
 | Vietnamese | ✅ ready | v2 | 11,748 | 98.1% |
 | Yoruba | ⏳ not released yet | - | - | - |
