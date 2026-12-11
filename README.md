@@ -34,52 +34,105 @@ Packs for languages with emoji names also include an emoji dictionary (from rele
 ## 🌍 Languages
 
 <!-- languages:start -->
-35 ready, 6 beta, 1 not released yet.
+44 ready, 14 beta, 37 not released yet.
 
 | language | status | version | words | coverage |
 |---|---|---|---|---|
 | Afrikaans | ✅ ready | v2 | 215,276 | 98.1% |
+| Akan | ⏳ not released yet | - | - | - |
 | Arabic | ✅ ready | v2 | 470,783 | 95.3% |
+| Armenian | ✅ ready | v1 | 138,827 | - |
+| Azerbaijani | 🧪 beta | v1 | 164,492 | - |
 | Bangla | 🧪 beta | v2 | 147,920 | 93.5% |
+| Basque | ✅ ready | v1 | 203,311 | - |
+| Belarusian | 🧪 beta | v1 | 198,739 | - |
+| Bemba | ⏳ not released yet | - | - | - |
+| Bosnian | ⏳ not released yet | - | - | - |
 | Bulgarian | ✅ ready | v2 | 898,113 | 98.8% |
 | Catalan | ✅ ready | v2 | 238,973 | 98.6% |
 | Cebuano | ⏳ not released yet | - | - | 83.7% |
+| Central Kurdish | ⏳ not released yet | - | - | - |
+| Chuvash | ⏳ not released yet | - | - | - |
+| Croatian | ⏳ not released yet | - | - | - |
 | Czech | ✅ ready | v2 | 3,154,966 | 99.5% |
+| Dagbani | ⏳ not released yet | - | - | - |
 | Danish | ✅ ready | v2 | 1,383,572 | 99.5% |
 | Dutch | ✅ ready | v2 | 529,765 | 99.4% |
 | English | ✅ ready | v2 | 280,155 | 99.8% |
 | English (UK) | ✅ ready | v2 | 278,539 | 99.6% |
 | Esperanto | ✅ ready | v2 | 249,832 | 97.9% |
 | Estonian | 🧪 beta | v2 | 724,290 | 94.0% |
+| Ewe | ⏳ not released yet | - | - | - |
 | Finnish | 🧪 beta | v2 | 322,934 | 93.6% |
 | French | ✅ ready | v2 | 670,973 | 99.7% |
+| Ga | ⏳ not released yet | - | - | - |
 | Galician | ✅ ready | v2 | 171,045 | 98.2% |
+| Georgian | 🧪 beta | v1 | 173,588 | - |
 | German | ✅ ready | v2 | 1,343,006 | 99.1% |
+| Greek | ✅ ready | v1 | 150,707 | - |
+| Gujarati | 🧪 beta | v1 | 87,941 | - |
+| Hausa | ✅ ready | v1 | 74,696 | - |
 | Hebrew | ✅ ready | v2 | 246,888 | 97.3% |
 | Hindi | ✅ ready | v2 | 84,953 | 98.1% |
 | Hungarian | ✅ ready | v2 | 1,058,127 | 97.8% |
 | Icelandic | ✅ ready | v2 | 289,228 | 97.8% |
+| Igbo | ⏳ not released yet | - | - | - |
 | Indonesian | ✅ ready | v2 | 229,430 | 95.2% |
 | Irish | ✅ ready | v2 | 842,763 | 98.9% |
 | Italian | ✅ ready | v2 | 202,606 | 97.8% |
+| Kabyle | ⏳ not released yet | - | - | - |
+| Kaitag | ⏳ not released yet | - | - | - |
+| Kannada | ⏳ not released yet | - | - | - |
 | Kazakh | 🧪 beta | v2 | 1,194,818 | 90.4% |
+| Kikuyu | ⏳ not released yet | - | - | - |
+| Korean | ⏳ not released yet | - | - | - |
+| Kyrgyz | ⏳ not released yet | - | - | - |
+| Latin | 🧪 beta | v1 | 135,095 | - |
 | Latvian | ✅ ready | v2 | 346,832 | 98.4% |
+| Lingala | ⏳ not released yet | - | - | - |
 | Lithuanian | ✅ ready | v2 | 442,632 | 98.2% |
+| Luganda | ⏳ not released yet | - | - | - |
+| Luxembourgish | ✅ ready | v1 | 58,895 | - |
+| Macedonian | ✅ ready | v1 | 131,729 | - |
 | Malagasy | 🧪 beta | v2 | 14,485 | 91.3% |
+| Malay | ✅ ready | v1 | 88,816 | - |
+| Malayalam | ⏳ not released yet | - | - | - |
+| Mansi | ⏳ not released yet | - | - | - |
+| Marathi | 🧪 beta | v1 | 75,147 | - |
+| Meadow Mari | ⏳ not released yet | - | - | - |
+| Mirandese | ⏳ not released yet | - | - | - |
+| Mongolian | 🧪 beta | v1 | 72,091 | - |
 | Nepali | 🧪 beta | v2 | 597,233 | 90.0% |
+| Norwegian Bokmål | ✅ ready | v1 | 1,132,996 | - |
+| Norwegian Nynorsk | ⏳ not released yet | - | - | - |
 | Persian | ✅ ready | v2 | 1,520,799 | 96.5% |
+| Piedmontese | ⏳ not released yet | - | - | - |
 | Polish | ✅ ready | v2 | 2,599,598 | 99.6% |
 | Portuguese | ✅ ready | v2 | 1,182,526 | 99.2% |
 | Portuguese (Brazil) | ✅ ready | v2 | 520,798 | 99.6% |
 | Romanian | ✅ ready | v2 | 2,438,595 | 99.5% |
+| Rukai | ⏳ not released yet | - | - | - |
 | Russian | ✅ ready | v2 | 1,542,011 | 99.5% |
+| Sardinian | ⏳ not released yet | - | - | - |
+| Serbian | ⏳ not released yet | - | - | - |
+| Sinhala | ⏳ not released yet | - | - | - |
 | Slovak | ✅ ready | v2 | 741,971 | 98.8% |
 | Slovenian | ✅ ready | v2 | 1,184,390 | 98.3% |
+| Southern Sotho | ⏳ not released yet | - | - | - |
 | Spanish | ✅ ready | v2 | 698,725 | 97.9% |
+| Swahili | 🧪 beta | v1 | 86,434 | - |
 | Swedish | ✅ ready | v2 | 1,129,239 | 99.5% |
+| Tagalog | ⏳ not released yet | - | - | - |
+| Tamil | ⏳ not released yet | - | - | - |
+| Telugu | ⏳ not released yet | - | - | - |
+| Toki Pona | ⏳ not released yet | - | - | - |
 | Turkish | ✅ ready | v2 | 1,393,801 | 95.1% |
 | Ukrainian | ✅ ready | v2 | 1,347,683 | 98.0% |
+| Urdu | ✅ ready | v1 | 77,620 | - |
+| Uzbek | ⏳ not released yet | - | - | - |
 | Vietnamese | ✅ ready | v2 | 11,748 | 98.1% |
+| Yoruba | ⏳ not released yet | - | - | - |
+| Zulu | ⏳ not released yet | - | - | - |
 <!-- languages:end -->
 
 **Coverage** is the share of words in a sample of everyday sentences (from Tatoeba) that the word list knows. A language is held back until it meets the quality bar.
