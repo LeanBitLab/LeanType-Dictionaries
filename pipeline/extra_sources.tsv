@@ -1,0 +1,4 @@
+# language<TAB>URL of a plain-text corpus, one sentence per line, sampled by byte ranges (see fetch_extra in build_lang.sh).
+# A word of an own-<code> list then needs C4 and either Wikipedia or this source. AI4Bharat IndicCorpV2 is clean news text, CC0 by its README.
+ta	https://huggingface.co/datasets/ai4bharat/IndicCorpV2/resolve/main/data/ta.txt
+kn	https://huggingface.co/datasets/ai4bharat/IndicCorpV2/resolve/main/data/kn.txt
