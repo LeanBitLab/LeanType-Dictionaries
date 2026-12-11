@@ -34,7 +34,7 @@ Packs for languages with emoji names also include an emoji dictionary (from rele
 ## 🌍 Languages
 
 <!-- languages:start -->
-44 ready, 14 beta, 37 not released yet.
+47 ready, 17 beta, 31 not released yet.
 
 | language | status | version | words | coverage |
 |---|---|---|---|---|
@@ -47,13 +47,13 @@ Packs for languages with emoji names also include an emoji dictionary (from rele
 | Basque | ✅ ready | v1 | 203,311 | - |
 | Belarusian | 🧪 beta | v1 | 198,739 | - |
 | Bemba | ⏳ not released yet | - | - | - |
-| Bosnian | ⏳ not released yet | - | - | - |
+| Bosnian | ✅ ready | v1 | 213,189 | - |
 | Bulgarian | ✅ ready | v2 | 898,113 | 98.8% |
 | Catalan | ✅ ready | v2 | 238,973 | 98.6% |
 | Cebuano | ⏳ not released yet | - | - | 83.7% |
-| Central Kurdish | ⏳ not released yet | - | - | - |
+| Central Kurdish | 🧪 beta | v1 | 104,715 | - |
 | Chuvash | ⏳ not released yet | - | - | - |
-| Croatian | ⏳ not released yet | - | - | - |
+| Croatian | ✅ ready | v1 | 1,090,156 | - |
 | Czech | ✅ ready | v2 | 3,154,966 | 99.5% |
 | Dagbani | ⏳ not released yet | - | - | - |
 | Danish | ✅ ready | v2 | 1,383,572 | 99.5% |
@@ -65,7 +65,7 @@ Packs for languages with emoji names also include an emoji dictionary (from rele
 | Ewe | ⏳ not released yet | - | - | - |
 | Finnish | 🧪 beta | v2 | 322,934 | 93.6% |
 | French | ✅ ready | v2 | 670,973 | 99.7% |
-| Ga | ⏳ not released yet | - | - | - |
+| Ga | 🧪 beta | v1 | 12,652 | - |
 | Galician | ✅ ready | v2 | 171,045 | 98.2% |
 | Georgian | 🧪 beta | v1 | 173,588 | - |
 | German | ✅ ready | v2 | 1,343,006 | 99.1% |
@@ -104,9 +104,9 @@ Packs for languages with emoji names also include an emoji dictionary (from rele
 | Mongolian | 🧪 beta | v1 | 72,091 | - |
 | Nepali | 🧪 beta | v2 | 597,233 | 90.0% |
 | Norwegian Bokmål | ✅ ready | v1 | 1,132,996 | - |
-| Norwegian Nynorsk | ⏳ not released yet | - | - | - |
+| Norwegian Nynorsk | ✅ ready | v1 | 183,979 | - |
 | Persian | ✅ ready | v2 | 1,520,799 | 96.5% |
-| Piedmontese | ⏳ not released yet | - | - | - |
+| Piedmontese | 🧪 beta | v1 | 33,283 | - |
 | Polish | ✅ ready | v2 | 2,599,598 | 99.6% |
 | Portuguese | ✅ ready | v2 | 1,182,526 | 99.2% |
 | Portuguese (Brazil) | ✅ ready | v2 | 520,798 | 99.6% |
