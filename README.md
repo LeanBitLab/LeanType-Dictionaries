@@ -34,7 +34,7 @@ Packs for languages with emoji names also include an emoji dictionary (from rele
 ## 🌍 Languages
 
 <!-- languages:start -->
-47 ready, 17 beta, 31 not released yet.
+48 ready, 17 beta, 30 not released yet.
 
 | language | status | version | words | coverage |
 |---|---|---|---|---|
@@ -114,7 +114,7 @@ Packs for languages with emoji names also include an emoji dictionary (from rele
 | Rukai | ⏳ not released yet | - | - | - |
 | Russian | ✅ ready | v2 | 1,542,011 | 99.5% |
 | Sardinian | ⏳ not released yet | - | - | - |
-| Serbian | ⏳ not released yet | - | - | - |
+| Serbian | ✅ ready | v1 | 198,016 | - |
 | Sinhala | ⏳ not released yet | - | - | - |
 | Slovak | ✅ ready | v2 | 741,971 | 98.8% |
 | Slovenian | ✅ ready | v2 | 1,184,390 | 98.3% |
