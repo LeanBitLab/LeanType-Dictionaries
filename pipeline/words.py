@@ -13,9 +13,11 @@ _ML = tuple((c + "\u0d4d\u200d", chr(0x0d7a + i)) for i, c in enumerate("\u0d23\
 def nfc(s):
     s = unicodedata.normalize("NFC", s)
     for pair, one in _BN + _ML: s = s.replace(pair, one)
+    s = s.replace("\u200d\u0dca\u200d", "\u0dca\u200d")   # Sinhala: joiner on both sides of the virama is the same letter as one after it
     s = s.replace("\u05f4", '"').replace("\u05f3", "'")   # Hebrew gershayim/geresh as typed on keyboards
     return s
 assert nfc("\u0d1e\u0d3e\u0d28\u0d4d\u200d") == "\u0d1e\u0d3e\u0d7b"
+assert nfc("\u0dbb\u0dcf\u0dad\u200d\u0dca\u200d\u0dbb") == "\u0dbb\u0dcf\u0dad\u0dca\u200d\u0dbb"
 def lower(w, lang=os.environ.get("LDICT_LANG", "")):
     """str.lower(), except that Turkish dotted and dotless i keep their own lower case."""
     if lang in ("tr", "az"): w = w.replace("\u0130", "i").replace("I", "\u0131")

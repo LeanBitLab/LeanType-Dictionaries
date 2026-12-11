@@ -39,8 +39,9 @@ if main == "LATIN":
         if k != w: best[k] = max(best[k], n)
 # gap fill adds to a curated list, so it asks for more evidence; single letters are mostly initials unless very frequent (sk a, v, s; ne र)
 min_c4, min_wiki, en_ratio = (max(10, 3e-6 * tot), 20, 5) if fill else (5, 3, 20)
-words = {w: n for w, n in c4.items() if n >= min_c4 and wiki.get(w, 0) >= min_wiki and len(w) <= 30 and set(w) <= alpha
-         and not en.get(w, 0) > en_ratio * n / tot and not best[w] >= 20 * wiki[w] and not (fill and len(w) == 1 and n < 1e-3 * tot)}
+# spoken forms (Korean 웃었어, Malayalam പോയോ) never occur in an encyclopedia: a word seen often enough in C4 does not need Wikipedia
+words = {w: n for w, n in c4.items() if n >= min_c4 and (wiki.get(w, 0) >= min_wiki or (not fill and n >= 20)) and len(w) <= 30 and set(w) <= alpha
+         and not en.get(w, 0) > en_ratio * n / tot and not (best[w] and best[w] >= 20 * wiki.get(w, 0)) and not (fill and len(w) == 1 and n < 1e-3 * tot)}
 # cased languages: capitalise words that are nearly always capitalised mid-sentence (names, German nouns)
 caps_file = f"{D}/data/{l}/tok/caps.tsv"
 upper = {w for w, n, c in (x.rstrip("\n").split("\t") for x in open(caps_file, encoding="utf-8")) if int(n) >= 5 and int(c) >= 0.8 * int(n)} if os.path.exists(caps_file) else set()
