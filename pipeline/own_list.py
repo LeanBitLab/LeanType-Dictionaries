@@ -9,6 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from words impor
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); l, out = sys.argv[1], sys.argv[2]
 def load(p): return {w: int(n) for w, n in (x.rstrip("\n").split("\t") for x in open(p, encoding="utf-8"))}
 c4, wiki = load(f"{D}/data/{l}/counts3/vocab.tsv"), load(f"{D}/data/{l}/wiki/vocab.tsv")
+extra = load(f"{D}/data/{l}/extra/vocab.tsv") if os.path.exists(f"{D}/data/{l}/extra/vocab.tsv") else {}   # second source, see extra_sources.tsv
 fill = "--fill" in sys.argv
 if fill: sys.argv.remove("--fill")
 bad = {x.strip().lower() for x in open(sys.argv[3], encoding="utf-8")} if len(sys.argv) > 3 and os.path.exists(sys.argv[3]) else set()
@@ -39,8 +40,8 @@ if main == "LATIN":
         if k != w: best[k] = max(best[k], n)
 # gap fill adds to a curated list, so it asks for more evidence; single letters are mostly initials unless very frequent (sk a, v, s; ne र)
 min_c4, min_wiki, en_ratio = (max(10, 3e-6 * tot), 20, 5) if fill else (5, 3, 20)
-words = {w: n for w, n in c4.items() if n >= min_c4 and wiki.get(w, 0) >= min_wiki and len(w) <= 30 and set(w) <= alpha
-         and not en.get(w, 0) > en_ratio * n / tot and not best[w] >= 20 * wiki[w] and not (fill and len(w) == 1 and n < 1e-3 * tot)}
+words = {w: n for w, n in c4.items() if n >= min_c4 and (wiki.get(w, 0) >= min_wiki or (not fill and extra.get(w, 0) >= 3)) and len(w) <= 30 and set(w) <= alpha
+         and not en.get(w, 0) > en_ratio * n / tot and not (best[w] and best[w] >= 20 * wiki.get(w, 0)) and not (fill and len(w) == 1 and n < 1e-3 * tot)}
 # cased languages: capitalise words that are nearly always capitalised mid-sentence (names, German nouns)
 caps_file = f"{D}/data/{l}/tok/caps.tsv"
 upper = {w for w, n, c in (x.rstrip("\n").split("\t") for x in open(caps_file, encoding="utf-8")) if int(n) >= 5 and int(c) >= 0.8 * int(n)} if os.path.exists(caps_file) else set()
