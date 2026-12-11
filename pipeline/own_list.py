@@ -23,7 +23,9 @@ for ch, n in chars.items():
     if unicodedata.category(ch)[0] == "L": scripts[script(ch)] += n
 main = scripts.most_common(1)[0][0]
 joiners = set("'-\u200c\u200d") | ({"\u00b7"} if main == "LATIN" else set()) | ({'"'} if main == "HEBREW" else set())
-alpha = joiners | {c for c, n in chars.items() if n / tot >= 1e-4 and (unicodedata.category(c)[0] == "M" or (unicodedata.category(c)[0] == "L" and script(c) == main))}
+# the floor drops stray letters; Korean has over two thousand syllable blocks, and everyday ones are rare in an encyclopedia
+floor = 1e-6 if main == "HANGUL" else 1e-4
+alpha = joiners | {c for c, n in chars.items() if n / tot >= floor and (unicodedata.category(c)[0] == "M" or (unicodedata.category(c)[0] == "L" and script(c) == main))}
 en = {}
 if main == "LATIN" and l != "en":
     for x in open(f"{D}/arms/en_mainfull/ours.combined", encoding="utf-8"):

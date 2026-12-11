@@ -8,11 +8,14 @@ _JOIN = r"""(?:'|(?<=[lL])·(?=[lL])|(?<=[א-ת])["'](?=[א-ת]))"""
 WORD = rf"{_PART}(?:{_JOIN}{_PART})*"
 # NFC splits the Bengali letters ড় ঢ় য় (composition exclusions); word lists and keyboards use the single characters
 _BN = (("\u09a1\u09bc", "\u09dc"), ("\u09a2\u09bc", "\u09dd"), ("\u09af\u09bc", "\u09df"))
+# older Malayalam text spells the final consonants (chillu) as consonant + virama + joiner; keyboards type the single letter
+_ML = tuple((c + "\u0d4d\u200d", chr(0x0d7a + i)) for i, c in enumerate("\u0d23\u0d28\u0d30\u0d32\u0d33\u0d15"))
 def nfc(s):
     s = unicodedata.normalize("NFC", s)
-    for pair, one in _BN: s = s.replace(pair, one)
+    for pair, one in _BN + _ML: s = s.replace(pair, one)
     s = s.replace("\u05f4", '"').replace("\u05f3", "'")   # Hebrew gershayim/geresh as typed on keyboards
     return s
+assert nfc("\u0d1e\u0d3e\u0d28\u0d4d\u200d") == "\u0d1e\u0d3e\u0d7b"
 def lower(w, lang=os.environ.get("LDICT_LANG", "")):
     """str.lower(), except that Turkish dotted and dotless i keep their own lower case."""
     if lang in ("tr", "az"): w = w.replace("\u0130", "i").replace("I", "\u0131")
