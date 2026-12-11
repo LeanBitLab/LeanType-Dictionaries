@@ -1,19 +1,31 @@
 #!/usr/bin/env python3
 """Word counts from a Wikipedia XML dump on stdin (markup stripped roughly; junk is removed later by requiring C4 agreement).
-Usage: ... | wiki_count.py OUT.tsv   |   wiki_count.py --test"""
-import collections, os, re, sys
+Usage: ... | wiki_count.py OUT.tsv   |   wiki_count.py --test
+With DOCS.jsonl as a second argument the article texts are kept too: the corpus of a language without C4."""
+import collections, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from words import WORD, nfc
 W = re.compile(WORD)
 DROP = re.compile(r"\{\{[^{}]*\}\}|\{\||\|\}|&lt;ref[^&]*?/&gt;|&lt;.*?&gt;|https?://\S+|&amp;\w+;|&\w+;|\[\[[^\]|]*:[^\]]*\]\]|\[\[[^\]|]*\||<[^>]*>")
 def words(line): return [w.lower() for w in W.findall(nfc(DROP.sub(" ", line).replace("’", "'").replace("''", " ")))]
+def prose(line): return DROP.sub(" ", line).replace("]]", "").replace("''", "").strip(" \t\n*#:;=")
 if sys.argv[1] == "--test":
+    assert prose("== ''Ala'' [[kot|kota]] ==\n").split() == ["Ala", "kota"]
     assert words("''Ala'' ma [[kot|kota]] {{x}} http://a.pl &lt;br&gt;") == ["ala", "ma", "kota"]; print("ok"); sys.exit()
 sys.stdin.reconfigure(encoding="utf-8", errors="replace")   # head -c cuts the stream inside a multi-byte character
 c = collections.Counter(); text = False
+docs = open(sys.argv[2], "w", encoding="utf-8") if len(sys.argv) > 2 else None
+article, ndocs, depth = [], 0, 0  # depth: inside a template that spans lines
 for line in sys.stdin:
     if "<text" in line: text = True
-    if text and not line.lstrip().startswith(("|", "!", "{|", "[[Kategoria:", "[[Categoria:")): c.update(words(line))
-    if "</text>" in line: text = False
+    if text and not line.lstrip().startswith(("|", "!", "{|", "[[Kategoria:", "[[Categoria:")):
+        c.update(words(line))
+        part = re.sub(r"^.*?<text[^>]*>", "", line).split("</text>")[0]
+        was = depth; depth = max(0, depth + part.count("{{") - part.count("}}"))
+        if docs and ndocs < 150000 and not was and not depth and not part.startswith("__"): article.append(prose(part))
+    if "</text>" in line:
+        text = False; depth = 0
+        body = "\n".join(x for x in article if x); article = []
+        if docs and len(body) >= 200: docs.write(json.dumps({"text": body}, ensure_ascii=False) + "\n"); ndocs += 1
 with open(sys.argv[1], "w") as o:
     for w, n in c.most_common():
         if n >= 2: o.write(f"{w}\t{n}\n")

@@ -25,6 +25,8 @@ def release(langs, old, repo, out, src, skipped=()):
             path = f"{out}/{l}-{tier}-v{v}.zip"
             with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
                 z.write(f"{src}/{l}_mainfull/main_{l}.dict", "main.dict")
+                emoji = f"{src}/{l}_mainfull/emoji_{l}.dict"  # not every language has emoji names
+                if os.path.exists(emoji): z.write(emoji, "emoji.dict")
                 for ext in ("header", "body"): z.write(f"{src}/{l}{arm}/main_{l}/main_{l}/main_{l}.{ext}", f"ngram.dict.{ext}")
             files[tier] = entry(path)
         st = f"{src}/{l}.status"

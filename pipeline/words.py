@@ -31,7 +31,7 @@ def lower_twins(words, caps_file, lang):
             out.append((w, lw))
     return out
 # Tatoeba code per dictionary language
-TAT = dict(x.split(":") for x in "af:afr ar:ara bg:bul bn:ben ca:cat ceb:ceb cs:ces da:dan de:deu en:eng eo:epo es:spa et:est fa:pes fi:fin fr:fra ga:gle gl:glg hi:hin hu:hun id:ind is:isl it:ita iw:heb kk:kaz lt:lit lv:lvs mg:mlg ne:npi nl:nld pl:pol pt:por ro:ron ru:rus sk:slk sl:slv sv:swe tr:tur uk:ukr vi:vie".split())
+TAT = dict(x.split(":") for x in "af:afr ar:ara bg:bul bn:ben ca:cat ceb:ceb cs:ces da:dan de:deu en:eng eo:epo es:spa et:est fa:pes fi:fin fr:fra ga:gle gl:glg hi:hin hu:hun id:ind is:isl it:ita iw:heb kk:kaz lt:lit lv:lvs mg:mlg ne:npi nl:nld pl:pol pt:por ro:ron ru:rus sk:slk sl:slv sv:swe tr:tur uk:ukr vi:vie az:aze be:bel el:ell eu:eus gu:guj ha:hau hy:hye ig:ibo ka:kat kn:kan ko:kor ky:kir la:lat lb:ltz mk:mkd ml:mal mn:mon mr:mar ms:zsm nb:nob si:sin sr:srp st:sot sw:swh ta:tam te:tel tl:tgl ur:urd uz:uzb yo:yor zu:zul bs:bos ckb:ckb cv:chv dag:dag ee:ewe hr:hrv kab:kab ki:kik lg:lug ln:lin mhr:mhr mwl:mwl nn:nno pms:pms sc:srd tok:tok ak:twi bem:bem dru:dru gaa:gaa mns:mns xdq:xdq".split())
 def tatoeba(lang, limit=100000):
     """Sentences of the language, streamed from Tatoeba (human-written, clean); nothing is stored."""
     import bz2, urllib.request

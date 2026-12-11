@@ -10,6 +10,11 @@
 set -e
 mode=$1; l=$2; t3=$3
 base=${l%_*}; tld=; export LDICT_LANG=$base   # lower-casing rules (Turkish i)
+# C4 has no web text for these: their Wikipedia articles are the corpus
+case $base in ak|bem|bs|ckb|cv|dag|dru|ee|gaa|hr|kab|ki|lg|ln|mhr|mns|mwl|nn|pms|sc|tok|xdq) wikionly=1;; *) wikionly=;; esac
+# small ones also take FineWeb2 text; xdq (Kaitag) only has its neighbour Dargwa there
+case $base in ak) fw="twi_Latn fat_Latn";; xdq) fw=dar_Cyrl;; mns) fw=mns_Cyrl;; bem|dag|dru|gaa) fw=${base}_Latn;; ee) fw=ewe_Latn;; ki) fw=kik_Latn;; lg) fw=lug_Latn;; ln) fw=lin_Latn;; *) fw=;; esac
+case $base in ak|bem|dru|gaa|mns|xdq) nowiki=1;; *) nowiki=;; esac
 [ "$l" != en ] || export LOCALE_TAG=en_US REF=${REF:-main_en_US__experimental}
 # dialects (en_GB, pt_BR): the base word list with its spellings swapped (dialect.py), corpus limited to the country's domain
 if [ "$l" != "$base" ]; then
@@ -23,11 +28,17 @@ step() { echo "PROGRESS $l $1"; STEP=$1; T0=$(date +%s); }
 done_step() { echo -e "$STEP\t$(( $(date +%s) - T0 ))" >> $d/timings.tsv; }
 
 c4_file() {  # $1 = shard number, $2 = shard count (5 digits); English C4 is outside the multilingual set
-  if [ $base = en ]; then printf 'en/c4-train.%05d-of-%s.json.gz' $1 $2; else printf 'multilingual/c4-%s.tfrecord-%05d-of-%s.json.gz' $base $1 $2; fi
+  if [ $base = en ]; then printf 'en/c4-train.%05d-of-%s.json.gz' $1 $2; else local c=$base; case $c in nb) c=no;; tl) c=fil;; esac  # C4's own codes
+  printf 'multilingual/c4-%s.tfrecord-%05d-of-%s.json.gz' $c $1 $2; fi
 }
 of_country() { if [ -n "$tld" ]; then grep --line-buffered -E "\"url\": ?\"https?://[^/\"]+\.$tld[/:\"]"; else cat; fi; }
 fetch_c4() {  # shard count differs per language: probe the candidates once and cache it; small languages need several shards for 150k docs
   [ -s $d/tok/caps.tsv ] && return 0
+  if [ -n "$wikionly" ]; then [ -s $d/c4.jsonl ] && return 0
+    rm -rf $d/wiki; : > $d/c4.jsonl
+    [ -n "$nowiki" ] || fetch_wiki $base || return 1
+    [ -z "$fw" ] || python3 -I pipeline/fineweb_fetch.py $d/c4.jsonl $d/wiki/vocab.tsv $fw || { rm -f $d/c4.jsonl; return 1; }
+    return; fi
   [ "$(wc -l < $d/c4.jsonl 2>/dev/null || echo 0)" -ge 150000 ] && return 0
   n=$(cat $d/shards 2>/dev/null || true)
   if [ -z "$n" ]; then for c in 00001 00002 00004 00008 00016 00032 00064 00128 00256 00512 01024 02048 04096 08192; do
@@ -52,7 +63,7 @@ fetch_wiki() {  # $1 = wikipedia code; word counts into data/LANG/wiki/vocab.tsv
     [ "$(curl -s -m 30 -o /dev/null -w '%{http_code}' -I $u)" = 200 ] && { url=$u; break; }
   done
   echo "wikipedia source: $url" >&2
-  curl -sL -m 900 $url | bunzip2 -c 2>/dev/null | head -c 1500000000 | python3 -I pipeline/wiki_count.py $d/wiki/vocab.tsv > $d/wiki.log 2>&1
+  curl -sL -m 900 $url | bunzip2 -c 2>/dev/null | head -c 1500000000 | python3 -I pipeline/wiki_count.py $d/wiki/vocab.tsv ${wikionly:+$d/c4.jsonl} > $d/wiki.log 2>&1
   [ "$(wc -l < $d/wiki/vocab.tsv)" -gt 1000 ] || { echo "Wikipedia count for $l is empty, see $d/wiki.log" >&2; rm -f $d/wiki/vocab.tsv; return 1; }
 }
 fetch_ref() {  # prefer the experimental list when its source file states CC BY 4.0, else the standard one (REF overrides, e.g. main_pt_PT__experimental); stop if none does
@@ -98,7 +109,8 @@ if [ $mode = refilter ]; then
 fi
 
 if [ $mode = fetch ]; then
-  step fetch; fetch_c4 & p1=$!; fetch_ref & p2=$!; fetch_tat & p3=$!; rc=0; wait $p1 || rc=1; wait $p2 || rc=1; wait $p3 || rc=1; done_step; [ $rc = 0 ] || { echo "FETCH FAILED $l" >&2; exit 1; }
+  step fetch; [ -z "$wikionly" ] || fetch_c4 || exit 1  # before fetch_ref, both read the dump
+  fetch_c4 & p1=$!; fetch_ref & p2=$!; fetch_tat & p3=$!; rc=0; wait $p1 || rc=1; wait $p2 || rc=1; wait $p3 || rc=1; done_step; [ $rc = 0 ] || { echo "FETCH FAILED $l" >&2; exit 1; }
   echo "fetched $l: c4 $(wc -l < $d/c4.jsonl 2>/dev/null) docs, ref $(cat $R/ref/$l.name 2>/dev/null), tatoeba $(wc -l < $d/$t3.tsv) sentences"; exit 0
 fi
 
@@ -120,6 +132,11 @@ if [ ! -s arms/${l}_mainfull/main_$l.dict ]; then step main_dict; mkdir -p arms/
   [ "$(wc -l < arms/${l}_mainfull/ours.combined)" -gt 1000 ] || { echo "ERROR $l: word list parsed to almost nothing" >&2; exit 1; }
   java -Xmx3g -jar tools/dicttool_aosp.jar makedict -s arms/${l}_mainfull/ours.combined -d arms/${l}_mainfull/main_$l.dict -2 >/dev/null 2>&1; done_step; fi
 echo "main dict $l: $(stat -c %s arms/${l}_mainfull/main_$l.dict) bytes"
+if [ ! -s arms/${l}_mainfull/emoji_$l.dict ]; then step emoji; rc=0
+  python3 -I pipeline/emoji_words.py $l arms/${l}_mainfull/ours.combined arms/${l}_mainfull/emoji.combined || rc=$?
+  case $rc in 0) java -Xmx1g -jar tools/dicttool_aosp.jar makedict -s arms/${l}_mainfull/emoji.combined -d arms/${l}_mainfull/emoji_$l.dict -2 >/dev/null 2>&1;;
+    3) echo "no emoji names for $l";; *) exit $rc;; esac
+  done_step; fi
 host/build/ldict_build dump arms/${l}_mainfull/main_$l.dict > $d/ours_dump.tsv 2>/dev/null
 if [ ! -s $d/ctx_dev_cased.tsv ]; then step contexts
   [ -s $d/ctx_dev.tsv ] || python3 -I pipeline/make_contexts.py $d/tok/dev.txt $d/ctx_dev.tsv 100000 1 >/dev/null 2>&1

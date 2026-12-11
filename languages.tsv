@@ -1,42 +1,95 @@
 af	Afrikaans	
+ak	Akan	own-ak
 ar	Arabic	
+az	Azerbaijani	
+be	Belarusian	
+bem	Bemba	own-bem
 bg	Bulgarian	
 bn	Bangla	
+bs	Bosnian	
 ca	Catalan	
 ceb	Cebuano	
+ckb	Central Kurdish	own-ckb
 cs	Czech	
+cv	Chuvash	own-cv
 da	Danish	
+dag	Dagbani	own-dag
 de	German	
+dru	Rukai	own-dru
+ee	Ewe	own-ee
+el	Greek	
 en	English	
 en_GB	English (UK)	
 eo	Esperanto	
 es	Spanish	
 et	Estonian	
+eu	Basque	
 fa	Persian	main_fa_IR__experimental
 fi	Finnish	
 fr	French	
 ga	Irish	
+gaa	Ga	own-gaa
 gl	Galician	
+gu	Gujarati	
+ha	Hausa	own-ha
 hi	Hindi	own-hi
+hr	Croatian	
 hu	Hungarian	
+hy	Armenian	
 id	Indonesian	
+ig	Igbo	own-ig
 is	Icelandic	
 it	Italian	
 iw	Hebrew	own-he
+ka	Georgian	
+kab	Kabyle	
+ki	Kikuyu	own-ki
 kk	Kazakh	gaps-kk
+kn	Kannada	
+ko	Korean	own-ko
+ky	Kyrgyz	own-ky
+la	Latin	
+lb	Luxembourgish	
+lg	Luganda	own-lg
+ln	Lingala	own-ln
 lt	Lithuanian	
 lv	Latvian	
 mg	Malagasy	gaps-mg
+mhr	Meadow Mari	own-mhr
+mk	Macedonian	
+ml	Malayalam	
+mn	Mongolian	own-mn
+mns	Mansi	own-mns
+mr	Marathi	
+ms	Malay	own-ms
+mwl	Mirandese	
+nb	Norwegian Bokmål	
 ne	Nepali	gaps-ne
 nl	Dutch	
+nn	Norwegian Nynorsk	
 pl	Polish	
+pms	Piedmontese	
 pt	Portuguese	main_pt_PT__experimental
 pt_BR	Portuguese (Brazil)	main_pt_PT__experimental
 ro	Romanian	
 ru	Russian	
+sc	Sardinian	
+si	Sinhala	own-si
 sk	Slovak	gaps-sk
 sl	Slovenian	
+sr	Serbian	
+st	Southern Sotho	own-st
 sv	Swedish	
+sw	Swahili	own-sw
+ta	Tamil	
+te	Telugu	
+tl	Tagalog	
+tok	Toki Pona	
 tr	Turkish	
 uk	Ukrainian	
+ur	Urdu	
+uz	Uzbek	own-uz
 vi	Vietnamese	
+xdq	Kaitag	own-xdq
+yo	Yoruba	own-yo
+zu	Zulu	own-zu

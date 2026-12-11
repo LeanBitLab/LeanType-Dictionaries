@@ -22,6 +22,8 @@ for l in langs:
     if "_" in l: rows.insert(0, f"| Hunspell dictionaries (wooorm/dictionaries) | yes/no checks to swap regional spellings; no words copied | see that repository, per language |\n")
     if gaps: rows.append(wiki.format("extra frequent words the list lacked"))
     if os.path.exists(f"{R}/hunspell/{l}.dic"): rows.append("| Hunspell dictionary (wooorm/dictionaries) | yes/no check when removing English words; no words copied | see that repository, per language |\n")
+    if l in "ak bem dag dru ee gaa ki lg ln mns xdq".split(): rows.append("| FineWeb2 (HuggingFaceFW/fineweb-2) | web text for word and next-word counts | ODC-By 1.0 |\n")
+    rows.append("| Unicode CLDR annotations (unicode-org/cldr-json) | emoji words | Unicode-3.0 |\n| Signal emoji search index (signalapp/emoji-search-index) | emoji words and popularity | AGPL-3.0 |\n")
     open(f"{D}/LICENSES/{l}.md", "w", encoding="utf-8").write(
         f"# {l}: sources and licences\n\n{base}\n\n| source | used for | licence |\n|---|---|---|\n" + "".join(rows) +
         "\nThe scripts in this repository are GPL-3.0. The dictionary files keep the terms of the sources above, which require attribution. Not legal advice.\n")
