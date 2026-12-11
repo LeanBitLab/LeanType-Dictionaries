@@ -12,10 +12,11 @@ c4, wiki = load(f"{D}/data/{l}/counts3/vocab.tsv"), load(f"{D}/data/{l}/wiki/voc
 fill = "--fill" in sys.argv
 if fill: sys.argv.remove("--fill")
 bad = {x.strip().lower() for x in open(sys.argv[3], encoding="utf-8")} if len(sys.argv) > 3 and os.path.exists(sys.argv[3]) else set()
+# the script comes from Wikipedia: the C4 text of some languages is mostly foreign spam (Marathi: about 90% Chinese and Thai)
 chars = collections.Counter()
-for w, n in c4.items():
+for w, n in wiki.items():
     for ch in w: chars[ch] += n
-tot = sum(c4.values())
+tot = sum(wiki.values())
 script = lambda ch: unicodedata.name(ch, "?").split()[0]
 scripts = collections.Counter()
 for ch, n in chars.items():
