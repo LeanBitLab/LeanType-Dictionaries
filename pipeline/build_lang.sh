@@ -53,12 +53,12 @@ fetch_c4() {  # shard count differs per language: probe the candidates once and 
     i=$((i+1)); done
   [ "$(tail -c1 $d/c4.jsonl | wc -l)" = 1 ] || sed -i '$d' $d/c4.jsonl   # drop a line cut by the byte cap
 }
-fetch_extra() {  # a second text source for languages listed in pipeline/extra_sources.tsv: 8 slices of 25 MB across the file, counts into data/LANG/extra/vocab.tsv
+fetch_extra() {  # a second text source for languages listed in pipeline/extra_sources.tsv: 16 slices of 30 MB across the file, counts into data/LANG/extra/vocab.tsv
   [ -s $d/extra/vocab.tsv ] && return 0
   local u size k off; u=$(awk -F'\t' -v l=$l '$1==l{print $2}' pipeline/extra_sources.tsv); [ -n "$u" ] || return 0
   mkdir -p $d/extra
   size=$(curl -sIL -m 60 $u | grep -i '^content-length' | tail -1 | tr -dc 0-9)
-  for k in 0 1 2 3 4 5 6 7; do off=$((size / 8 * k)); curl -sL --retry 3 -m 300 -r $off-$((off + 24999999)) $u | sed 1d; done | python3 -I pipeline/extra_count.py $d/extra/vocab.tsv > $d/extra.log 2>&1
+  for k in $(seq 0 15); do off=$((size / 16 * k)); curl -sL --retry 3 -m 300 -r $off-$((off + 29999999)) $u | sed 1d; done | python3 -I pipeline/extra_count.py $d/extra/vocab.tsv > $d/extra.log 2>&1
   [ "$(wc -l < $d/extra/vocab.tsv)" -gt 1000 ] || { echo "extra source for $l is empty, see $d/extra.log" >&2; rm -f $d/extra/vocab.tsv; return 1; }
 }
 fetch_wiki() {  # $1 = wikipedia code; word counts into data/LANG/wiki/vocab.tsv
