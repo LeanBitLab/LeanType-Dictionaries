@@ -47,6 +47,7 @@ def notes(m, old, updated, skipped):
         else: lines.append(f"- {e['name']}: new, {e['words']:,} words")
     out = [f"## Updated in v{m['release']}", "", *lines, ""]
     if skipped: out += ["Not updated (below the quality bar): " + ", ".join(skipped), ""]
+    out += ["Packs for languages with emoji names also include an emoji dictionary (from release v3 on). LeanType installs it from the stable release after v4.4.2; older versions ignore it.", ""]
     out += ["## All dictionaries", "",
             "The files listed under Assets are only the updated ones. This table links every language.",
             "Download one file per language: lite, or full for more next-word suggestions.", "",

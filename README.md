@@ -27,6 +27,8 @@ LeanType, HeliBoard and your own imported dictionary can be installed side by si
 
 Languages marked *(beta)* met most but not all of our quality checks.
 
+Packs for languages with emoji names also include an emoji dictionary (from release v3 on). LeanType installs it from the stable release after v4.4.2; older versions ignore it.
+
 ---
 
 ## 🌍 Languages
