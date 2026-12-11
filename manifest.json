@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "release": 6,
+ "release": 7,
  "languages": {
   "af": {
    "name": "Afrikaans",
@@ -758,6 +758,27 @@
     }
    }
   },
+  "kab": {
+   "name": "Kabyle",
+   "locale": "kab",
+   "version": 1,
+   "release": 7,
+   "status": "ready",
+   "words": 98093,
+   "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/kab.md",
+   "files": {
+    "lite": {
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v7/kab-lite-v1.zip",
+     "sha256": "bf587862522399d9938f9decf4975e1240412b777b69b366547b8f00f9040553",
+     "bytes": 940649
+    },
+    "full": {
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v7/kab-full-v1.zip",
+     "sha256": "bf587862522399d9938f9decf4975e1240412b777b69b366547b8f00f9040553",
+     "bytes": 940649
+    }
+   }
+  },
   "kk": {
    "name": "Kazakh",
    "locale": "kk",
@@ -1280,6 +1301,27 @@
      "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v4/sw-full-v1.zip",
      "sha256": "cb7d751d848308cdb3f58b9167eaaa3622cca6588af9fcd3ae09fbd901181386",
      "bytes": 3259104
+    }
+   }
+  },
+  "tl": {
+   "name": "Tagalog",
+   "locale": "tl",
+   "version": 1,
+   "release": 7,
+   "status": "beta",
+   "words": 23170,
+   "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/tl.md",
+   "files": {
+    "lite": {
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v7/tl-lite-v1.zip",
+     "sha256": "2dfc82c2e9ca9ec949a23e6af4ad6fd03ee2e02698a439b9e24fc7aca7e3b6fe",
+     "bytes": 1738647
+    },
+    "full": {
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v7/tl-full-v1.zip",
+     "sha256": "b0e97d17a69b0f5b71da726ddb0de0854c51d438c212c4881932dfdca5fd8c0c",
+     "bytes": 2821522
     }
    }
   },

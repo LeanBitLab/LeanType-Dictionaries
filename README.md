@@ -34,7 +34,7 @@ Packs for languages with emoji names also include an emoji dictionary (from rele
 ## 🌍 Languages
 
 <!-- languages:start -->
-48 ready, 17 beta, 30 not released yet.
+49 ready, 18 beta, 28 not released yet.
 
 | language | status | version | words | coverage |
 |---|---|---|---|---|
@@ -80,7 +80,7 @@ Packs for languages with emoji names also include an emoji dictionary (from rele
 | Indonesian | ✅ ready | v2 | 229,430 | 95.2% |
 | Irish | ✅ ready | v2 | 842,763 | 98.9% |
 | Italian | ✅ ready | v2 | 202,606 | 97.8% |
-| Kabyle | ⏳ not released yet | - | - | - |
+| Kabyle | ✅ ready | v1 | 98,093 | - |
 | Kaitag | ⏳ not released yet | - | - | - |
 | Kannada | ⏳ not released yet | - | - | - |
 | Kazakh | 🧪 beta | v2 | 1,194,818 | 90.4% |
@@ -122,7 +122,7 @@ Packs for languages with emoji names also include an emoji dictionary (from rele
 | Spanish | ✅ ready | v2 | 698,725 | 97.9% |
 | Swahili | 🧪 beta | v1 | 86,434 | - |
 | Swedish | ✅ ready | v2 | 1,129,239 | 99.5% |
-| Tagalog | ⏳ not released yet | - | - | - |
+| Tagalog | 🧪 beta | v1 | 23,170 | - |
 | Tamil | ⏳ not released yet | - | - | - |
 | Telugu | ⏳ not released yet | - | - | - |
 | Toki Pona | ⏳ not released yet | - | - | - |
