@@ -8,12 +8,12 @@ MARKS = re.compile("[\u064b-\u065f\u0670\u0640]")   # Arabic vowel marks and str
 CYRILLIC = re.compile("[\u0400-\u04ff]")
 def listed(w, have, l):
     """Whether the test word [w] counts as covered, None if it is not a word of this dictionary's script."""
-    if l == "kk":   # the dictionary is Cyrillic: a Latin "i" stands in for U+0456, whole Latin-script sentences are another alphabet
+    if l in ("kk", "sr"):   # these dictionaries are Cyrillic: Latin-script words in the test sentences are another alphabet
         if not CYRILLIC.search(w): return None
-        w = w.replace("i", "\u0456")
+        if l == "kk": w = w.replace("i", "\u0456")   # a Latin "i" stands in for U+0456
     return w in have or MARKS.sub("", w) in have
 assert listed("\u0643\u0644\u0651", {"\u0643\u0644"}, "ar") and listed("\u0431i\u0440", {"\u0431\u0456\u0440"}, "kk")
-assert listed("men", set(), "kk") is None and not listed("\u0623\u0646\u0627", {"\u0627\u0646\u0627"}, "ar") and not listed("men", set(), "et")
+assert listed("men", set(), "kk") is None and listed("men", set(), "sr") is None and not listed("\u0623\u0646\u0627", {"\u0627\u0646\u0627"}, "ar") and not listed("men", set(), "et")
 
 def one(l):
     have = {lower(nfc(m.group(1)), l) for m in (re.match(r"\s*word=([^,]+),", x) for x in open(f"{D}/arms/{l}_mainfull/ours.combined", encoding="utf-8")) if m}
