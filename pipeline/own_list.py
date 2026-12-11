@@ -47,9 +47,10 @@ upper = {w for w, n, c in (x.rstrip("\n").split("\t") for x in open(caps_file, e
 byte = lambda p: max(1, min(254, round(255 + 8.589237 * math.log2(p))))
 if fill:
     have = {lower(m.group(1), l) for m in (re.match(r"\s*word=([^,]+),", x) for x in open(out, encoding="utf-8")) if m}
-    add = sorted(((w, n) for w, n in words.items() if w not in have), key=lambda t: -t[1])
+    # names, and words English uses at least as often, are the curated list's job: web text brings them in by the thousand
+    add = sorted(((w, n) for w, n in words.items() if w not in have and w not in upper and not (len(w) > 1 and en.get(w, 0) > n / tot)), key=lambda t: -t[1])
     with open(out, "a", encoding="utf-8") as o:
-        o.writelines(f" word={w[0].upper() + w[1:] if w in upper else w},f={byte(n / tot)}\n" for w, n in add)
+        o.writelines(f" word={w},f={byte(n / tot)}\n" for w, n in add)
     print(f"gap fill {l}: added {len(add)} words to {len(have)}; most frequent:", " ".join(w for w, _ in add[:15])); sys.exit()
 with open(out + ".part", "w", encoding="utf-8") as o:
     o.write(f"dictionary=main:{l},locale={l},description=LeanType own wordlist {l},date={int(time.time())},version=1\n")
