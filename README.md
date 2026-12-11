@@ -12,7 +12,7 @@ Official autocorrect and next-word dictionaries for [LeanType Keyboard](https://
 
 The [latest release](https://github.com/LeanBitLab/LeanType-Dictionaries/releases/latest) has a table with the current links for every language, including languages it did not change.
 
-Download **one zip** per language. Each holds the dictionary (words, autocorrect, spell checking) and next-word suggestions.
+Download **one zip** per language. Each holds the dictionary (words, autocorrect, spell checking), next-word suggestions and, for languages with emoji names, an emoji dictionary that suggests emojis for the words you type. The emoji dictionary is inside the same zip: there is nothing extra to download.
 
 | zip | next-word suggestions |
 |---|---|
@@ -27,7 +27,7 @@ LeanType, HeliBoard and your own imported dictionary can be installed side by si
 
 Languages marked *(beta)* met most but not all of our quality checks.
 
-Packs for languages with emoji names also include an emoji dictionary (from release v3 on). LeanType installs it from the stable release after v4.4.2; older versions ignore it.
+Packs from release v3 on include the emoji dictionary. LeanType installs it together with the pack from 4.4.3 beta 2 on, and removes it with the pack; older versions ignore it. In the offline flavor, importing the zip installs it too.
 
 ---
 
