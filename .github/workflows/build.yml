@@ -1,6 +1,10 @@
 name: Build dictionaries
 # Builds the chosen languages and prepares a DRAFT release. Nothing is public until that draft is published.
+# A push to main builds what changed since the last published release (pipeline/plan.py).
 on:
+  push:
+    branches: [main]
+    paths: [languages.tsv, 'additions/**', 'removals/**', 'pipeline/**', 'host/**']
   workflow_dispatch:
     inputs:
       languages:
@@ -19,27 +23,37 @@ jobs:
     outputs:
       matrix: ${{ steps.p.outputs.matrix }}
       english: ${{ steps.p.outputs.english }}
+      any: ${{ steps.p.outputs.any }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the plan compares with the tag of the last release
       - id: p
         env:
           WANT: ${{ inputs.languages }}
         run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            base=$(git tag --list 'v*' --sort=-v:refname | head -n 1)
+            if [ -n "$base" ]; then WANT=$(python3 pipeline/plan.py "$base"); else WANT=all; fi
+            export WANT
+            echo "changed since ${base:-the start}: ${WANT:-nothing}"
+          fi
           python3 - <<'PY'
           import json, os, sys
           rows = [x.rstrip("\n").split("\t") for x in open("languages.tsv")]
           want = os.environ["WANT"].split()
           want = [r[0] for r in rows] if want == ["all"] else want
           unknown = set(want) - {r[0] for r in rows}
-          if unknown or not want: sys.exit(f"unknown or empty language list: {sorted(unknown)}")
+          if unknown or not (want or os.environ["GITHUB_EVENT_NAME"] == "push"): sys.exit(f"unknown or empty language list: {sorted(unknown)}")
           m = [{"lang": r[0], "ref": r[2]} for r in rows if r[0] in want and r[0] != "en"]
           with open(os.environ["GITHUB_OUTPUT"], "a") as o:
-              o.write(f"matrix={json.dumps(m)}\nenglish={'true' if 'en' in want else 'false'}\n")
+              o.write(f"matrix={json.dumps(m)}\nenglish={'true' if 'en' in want else 'false'}\nany={'true' if want else 'false'}\n")
           PY
 
   english:
     # first: the other Latin-script lists are compared with the English one
     needs: plan
+    if: needs.plan.outputs.any == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -65,6 +79,7 @@ jobs:
           path: |
             arms/en_mainfull/main_en.dict
             arms/en_mainfull/ours.combined
+            arms/en_mainfull/emoji_en.dict
             arms/en35/main_en
             arms/en60/main_en
             arms/en.status
@@ -103,6 +118,7 @@ jobs:
           path: |
             arms/${{ matrix.lang }}_mainfull/main_${{ matrix.lang }}.dict
             arms/${{ matrix.lang }}_mainfull/ours.combined
+            arms/${{ matrix.lang }}_mainfull/emoji_${{ matrix.lang }}.dict
             arms/${{ matrix.lang }}35/main_${{ matrix.lang }}
             arms/${{ matrix.lang }}60/main_${{ matrix.lang }}
             arms/${{ matrix.lang }}.status
