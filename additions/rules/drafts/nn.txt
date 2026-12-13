@@ -1,0 +1,8 @@
+# Capitalize sentence starts and proper nouns (Noreg, Oslo), but keep weekdays, months, languages, and nationalities lowercase (måndag, januar, nynorsk). https://www.sprakradet.no/
+# Do not add apostrophes to regular genitives (Olavs, Natos); use a trailing apostrophe only after words ending in -s, -x, or -z (Vesaas', Marx') or lowercase abbreviations (pc's). https://www.sprakradet.no/
+# Do not auto-replace apostrophes with acute accents (´) or vice versa; apostrophes mark omitted letters (gla'nyheit) while accents sit over vowels. https://www.sprakradet.no/
+# Accents (´, `, ^) are optional in most Nynorsk words (kafe/kafé, ide/idé, for/fór/fòr/fôr, let/lét/lèt, ver/vêr) and must never be forced automatically. https://www.sprakradet.no/
+# Preserve mandatory accents in foreign proper nouns and loanwords where required (André, Bogotá, Côte d'Or). https://www.sprakradet.no/
+# Compound words pronounced as one unit are written solid without spaces (frisørsalong, våtmark), while fixed multi-word expressions stay separate (i dag, til saman, ein del). https://www.sprakradet.no/
+# Never auto-correct valid Nynorsk inflectional variants, such as -a vs. -e infinitives, which are equally valid since the 2012 reform. https://www.sprakradet.no/
+# Never auto-convert æ, ø, å to or from ae, oe, aa in ambiguous contexts or proper names where historical spellings exist. https://www.sprakradet.no/

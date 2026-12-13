@@ -1,0 +1,8 @@
+# Bemba uses a 22-letter Latin alphabet excluding j, q, r, v, x, and z in native words, so autocorrect must not introduce those letters into native vocabulary. unknown
+# Standard Bemba orthography does not mark tone with accents or diacritics in everyday writing, so autocorrect must not add tone accents. unknown
+# Long vowels are written by doubling the vowel (aa, ee, ii, oo, uu) rather than with macrons or circumflexes, so autocorrect must preserve doubled vowels. unknown
+# The apostrophe in ng' represents the velar nasal sound (as in ing'ombe) distinct from ng, so autocorrect must not strip the apostrophe from ng' or conflate ng' with ng. unknown
+# Bemba uses conjunctive orthography where prefixes, infixes, and suffixes are joined to the stem, so autocorrect must not split affixed words apart. unknown
+# The letter c represents the "ch" sound in modern standard Bemba (e.g. Icibemba), so autocorrect must not rewrite c to ch. unknown
+# Standard sentence-initial and proper-noun capitalization applies, and autocorrect must not alter valid lowercase prefixes or mid-word capitals in agglutinated forms. unknown
+# Loanwords may retain non-native letters or spellings, so autocorrect must not force-adapt established loanwords. unknown

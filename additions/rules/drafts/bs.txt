@@ -1,0 +1,70 @@
+# Capitalize sentence starts, proper nouns (Sarajevo, Bosna i Hercegovina), holidays (Bajram, Božić), and formal singular address (Vi, Vaš); keep days, months, languages, and ethnic adjectives lowercase. unknown
+# Preserve the 30-letter Bosnian Latin alphabet diacritics (č, ć, dž, đ, š, ž) and never strip them in standard spelling. unknown
+# Omit supra-segmental accent and length marks in everyday text; use them only for homograph disambiguation when explicitly typed. unknown
+# Use the apostrophe only for intentional elision or the glottal stop (hemze) in Arabic loanwords such as Kur'an; never add apostrophes to standard shortened forms like k meni or bacit. unknown
+# Write negation "ne" separately from verbs (ne znam, ne mogu), except in fused forms: nemati, ne htjeti (neću), nemoj, nestati. unknown
+# Write auxiliary clitics in Future I separately from the infinitive (čitat ću, ja ću čitati), never joined. unknown
+# Never auto-capitalize days of the week (ponedjeljak), months (januar), or language names (bosanski). unknown
+# Never auto-change valid diacritic-free words that have diacritic homographs (e.g. sto vs. što, kuca vs. kuća, vise vs. više, rijeci vs. riječi). unknown
+bosna	Bosna
+sarajevo	Sarajevo
+hercegovina	Hercegovina
+kuran	Kur'an
+caj	čaj
+covjek	čovjek
+covjeka	čovjeka
+zivot	život
+zivota	života
+zena	žena
+zene	žene
+skola	škola
+skole	škole
+sreca	sreća
+srece	sreće
+noc	noć
+noci	noći
+kisa	kiša
+kise	kiše
+drzava	država
+drzave	države
+gradanin	građanin
+moze	može
+mozes	možeš
+mozemo	možemo
+mozete	možete
+mozda	možda
+jos	još
+vec	već
+cak	čak
+zasto	zašto
+rijec	riječ
+ceka	čeka
+cekam	čekam
+lose	loše
+los	loš
+tesko	teško
+cas	čas
+cesto	često
+cisto	čisto
+zelim	želim
+zelis	želiš
+zeli	želi
+zelimo	želimo
+zelite	želite
+zele	žele
+necu	neću
+neces	nećeš
+nece	neće
+necemo	nećemo
+necete	nećete
+hocu	hoću
+hoces	hoćeš
+hoce	hoće
+hocemo	hoćemo
+hocete	hoćete
+nista	ništa
+nesto	nešto
+svasta	svašta
+kuci	kući
+kucu	kuću
+kuce	kuće

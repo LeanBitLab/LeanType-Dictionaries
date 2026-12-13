@@ -1,0 +1,49 @@
+# Uzbek Latin uses modifier letter turned comma (U+02BB) for oʻ and gʻ, not standard apostrophe. unknown
+# Glottal stop tutuq belgisi uses modifier letter apostrophe (U+02BC, ʼ) in loanwords like maʼno and sanʼat. unknown
+# Capitalizing oʻ or gʻ capitalizes only the base letter while keeping the turned comma attached (Oʻzbekiston, Gʻalaba). unknown
+# Sentence-initial words, proper nouns, and geographical names (e.g., Toshkent, Oʻzbekiston) require initial capitalization. unknown
+# Native words with oʻ never take an extra tutuq belgisi (oʻrik, toʻgʻri, gʻisht). unknown
+# Distinct words differing only by oʻ/o, gʻ/g, or ʼ (e.g., oz vs oʻz, sher vs sheʼr, bor vs boʻr) must never be auto-changed. unknown
+ozbekiston	Oʻzbekiston
+ozbek	oʻzbek
+toshkent	Toshkent
+mano	maʼno
+malum	maʼlum
+malumot	maʼlumot
+masul	masʼul
+sanat	sanʼat
+elon	eʼlon
+etibor	eʼtibor
+etiqod	eʼtiqod
+memor	meʼmor
+nemat	neʼmat
+qatiy	qatʼiy
+inom	inʼom
+shula	shuʼla
+alo	aʼlo
+bazan	baʼzan
+mayus	maʼyus
+tazim	taʼzim
+talim	taʼlim
+tarif	taʼrif
+taminot	taʼminot
+taminlash	taʼminlash
+tasir	taʼsir
+takid	taʼkid
+takidlash	taʼkidlash
+mojiza	moʻjiza
+motadil	moʻtadil
+motabar	moʻtabar
+togri	toʻgʻri
+ogil	oʻgʻil
+oqituvchi	oʻqituvchi
+oquvchi	oʻquvchi
+orik	oʻrik
+ozgarish	oʻzgarish
+ozgartirish	oʻzgartirish
+ortacha	oʻrtacha
+orta	oʻrta
+gisht	gʻisht
+galaba	gʻalaba
+goya	gʻoya
+goyat	gʻoyat

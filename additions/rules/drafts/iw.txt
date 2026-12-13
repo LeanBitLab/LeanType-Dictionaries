@@ -1,0 +1,8 @@
+# Capitalization: Hebrew is unicameral with no uppercase or lowercase letters, so autocorrect must never apply capitalization. unknown
+# Final letters (sofiot): Five letters (ך, ם, ן, ף, ץ) must appear in their final form only at the end of a word and revert to medial forms (כ, מ, נ, פ, צ) when suffixes are added. unknown
+# Geresh (׳): Placed after a letter to mark foreign phonemes (ג׳, צ׳, ז׳), single-letter abbreviations, or single-digit Hebrew numerals. unknown
+# Gershayim (״): Placed before the last letter of multi-letter acronyms/abbreviations (e.g., צה״ל, מנכ״ל) and multi-digit Hebrew numerals. unknown
+# Niqqud (vowel marks): Optional in modern Hebrew and normally omitted in everyday typing; autocorrect must not strip user-entered niqqud or force it. unknown
+# Ktiv male (full spelling): Unvowelled Hebrew inserts ו for u/o sounds and י for i sounds in open syllables, and doubles medial consonantal ו/י. unknown
+# Word joining and prefixes: Single-letter prefixes (ב, ה, ו, כ, ל, מ, ש) attach directly to the following word without a space or apostrophe and must not be split. unknown
+# Never auto-change: Traditional proper names (e.g., משה, דוד) and valid unvowelled homographs must never be auto-changed. unknown

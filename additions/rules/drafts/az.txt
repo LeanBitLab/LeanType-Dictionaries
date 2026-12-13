@@ -1,0 +1,55 @@
+# Capitalization preserves the dotted and dotless I distinction: lowercase i becomes İ and lowercase ı becomes I. https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFvk7m6Wk08ulHOlCZj98lcK-CcpMqkL5pvmt76Zgs6s9rGq26HQCGkocezr6ofKP4lsv1IQ17P3ZZOY6PMqQxlhN8Yq7LmiAHPjJmf0TAaaqEm1IrHywYAkbTzMgTdNg==
+# Capital letters are used for sentence starts and proper nouns such as personal names, geographic names, and institutions. https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFLU9sgnTTo0ypOKYrepPQ8OhMoWzShdvnN_L69WNqlVXv3Gs22OM6SshAJcOeRH20z6LoKKvea-ZSgskKUeWzumT50H1JKeAJ2Zd-Myv2AmvqaY0BSb58=
+# The apostrophe was abolished from modern Azerbaijani orthography in 2004; former apostrophe loanwords are written without it. https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQETeQZoD0-ONf6vxDEisZ3-qz1zNJ4MoU73qj9M-71YZBqnvwS3M_uQoWgxJrdpu3Bv7djXhOA5uSAcbsJdXEdg3AgeEAqYRGqXg-ei-FiGvPFy9IycvZfIMr2do3guw1LOYiYs8CDQRKKb5zJI9PCLNXp-E9gkx9w=
+# Special letters ə, ı, ö, ü, ç, ş, ğ are distinct phonemes and must not be auto-replaced with plain ASCII letters when ambiguous. https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFtb0NyFlCLBdgrWRGpMo9idxlbaygRYDYvb2hQ3lk2Xrk2MdWnk6g9Dd912o8nhYlX2J-aNnJ6vcGyFGixd_wlhstlaXRKzm5PbppwP_WpB-VU_NMwJogYn2nK2EirHHOSBL4A
+# Suffixes attach directly to roots following front/back vowel harmony without spaces. https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQElslwterw7saw35YRv47Kjevgq-aA6LexI-vDbLWblp43bdKkhovaNoBLJOWYrmXMtZAd8O4KCqmsl6ikhX1qMY9QnPc8zGHXoWJFLUnFqXJbYdQ2U5db6ncOi
+# Root-final p, t, k, q mutate to b, d, g/ğ, ğ before vowel-initial suffixes and must not be reverted to the unvoiced form. https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHlY0LkIpdv71ERX3O7hA156ErDWupedxmZ5IAhFQ2BEkAMlHM-JNSATGVQ2uvL3dUtjRbFqsahBHq4YTIshAleGfPysmeZfNpH_-Z6nqYJn7VJKs7egprq1bRliWrhdh0=
+# Never auto-change valid short words, foreign borrowings, or proper names into unrelated Azerbaijani words. unknown
+azerbaycan	Azərbaycan
+tesekkur	təşəkkür
+yaxsi	yaxşı
+necesen	necəsən
+sabahiniz	sabahınız
+zehmet	zəhmət
+basqa	başqa
+usaq	uşaq
+gorus	görüş
+isteyirem	istəyirəm
+bilirem	bilirəm
+gelirem	gəlirəm
+gedirem	gedirəm
+olke	ölkə
+dovlet	dövlət
+muellim	müəllim
+telebe	tələbə
+mekteb	məktəb
+qardas	qardaş
+baci	bacı
+oglan	oğlan
+qadin	qadın
+heyat	həyat
+dunya	dünya
+gunes	günəş
+yagis	yağış
+kuce	küçə
+masin	maşın
+ucun	üçün
+cunki	çünki
+hemin	həmin
+hemise	həmişə
+evvel	əvvəl
+axsam	axşam
+gece	gecə
+dunen	dünən
+hefte	həftə
+teskilat	təşkilat
+secki	seçki
+huquq	hüquq
+mehkeme	məhkəmə
+tehsil	təhsil
+sehiyye	səhiyyə
+medeniyyet	mədəniyyət
+maliyye	maliyyə
+ticaret	ticarət
+senaye	sənaye
+kend	kənd

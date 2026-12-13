@@ -1,0 +1,7 @@
+# Capitalization: Malayalam script is unicase with no uppercase or lowercase letters, so autocorrect must never apply case changes https://en.wikipedia.org/wiki/Malayalam_script
+# Apostrophes: Malayalam does not use the English apostrophe natively (the rare Sanskritic praslesham ഽ is not used in modern typing), so autocorrect must not insert or remove apostrophes https://en.wikipedia.org/wiki/Malayalam_script
+# Chillus: Use atomic chillu code points (ൺ ൻ ർ ൽ ൾ ൿ, U+0D7A-U+0D7F) rather than legacy Consonant + Virama + ZWJ sequences https://en.wikipedia.org/wiki/Malayalam_script
+# Virama: Chandrakkala (്) suppresses the inherent vowel and forms conjuncts, so autocorrect must preserve intentional virama marks https://en.wikipedia.org/wiki/Malayalam_script
+# Special conjuncts: Preserve valid Chillu N + Virama + Rra sequences (ൻ്റ, as in എൻ്റെ) without altering or breaking them https://en.wikipedia.org/wiki/Malayalam_script
+# Diacritics and marks: Dependent vowel signs, anusvara (ം), and visarga (ഃ) are phonemic and must never be auto-stripped or substituted https://en.wikipedia.org/wiki/Malayalam_script
+# Word joining: Malayalam is agglutinative with productive sandhi and compounding, so autocorrect must not split or join valid compound or inflected words https://en.wikipedia.org/wiki/Malayalam_grammar

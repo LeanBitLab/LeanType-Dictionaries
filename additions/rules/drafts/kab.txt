@@ -1,0 +1,8 @@
+# Kabyle uses the 34-letter Berber Latin alphabet including diacritics and special letters (č, ḍ, ɛ, ǧ, ɣ, ḥ, ṛ, ṣ, ṭ, ẓ); autocorrect must preserve these and never strip diacritics. unknown
+# Emphatic consonants (ḍ, ṛ, ṣ, ṭ, ẓ) and plain consonants (d, r, s, t, z) form minimal pairs in Kabyle, so plain letters must not be blindly auto-changed to emphatic ones without dictionary certainty. unknown
+# Capitalization follows standard Latin-script rules: sentence beginnings and proper nouns are capitalized, including special letters (Ɛ, Ɣ, Č, Ḍ, Ǧ, Ḥ, Ṛ, Ṣ, Ṭ, Ẓ). unknown
+# Hyphens (-) are used to join clitics, direct/indirect object pronouns, and directional particles (-d, -n) to verbs (e.g., yefka-yas-t-id, awi-d) and must not be split or removed. unknown
+# Apostrophes (') mark vowel elisions and contractions between adjacent words (e.g., w'awal, y'izem) and must be preserved. unknown
+# Gemination (doubled consonants like bb, tt, nn, cc, ẓẓ) is phonemic in Kabyle and changes word meaning, so doubled consonants must never be auto-collapsed to single letters. unknown
+# The neutral vowel schwa (e) is written where grammatical roots and syllable structure require it and must not be auto-deleted. unknown
+# Foreign letters (p, v, o) only appear in recent loanwords and must not be auto-corrected into native Kabyle letters. unknown

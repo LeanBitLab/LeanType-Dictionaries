@@ -1,0 +1,8 @@
+# Capitalize sentence-initial words and proper nouns; capitalize the ligature և as Եվ in title case (ԵՎ in all caps) in Reformed Orthography or Եւ in Classical Orthography, and write acronyms in all caps without periods. unknown
+# Place prosodic marks (stress ՛, question ՞, exclamation ՜) directly above the stressed vowel of the target word (above ո in ու), never at the end of the sentence. unknown
+# Use the Armenian period վերջակետ (։) at the end of statements and questions instead of the Latin period. unknown
+# Use guillemets (« ») for quotation marks and the Armenian bout (՝) for pauses or omitted predicates/conjunctions. unknown
+# Preserve the Armenian apostrophe (՚) used in Western Armenian for vowel elision; do not replace it with ASCII ' or confuse it with the stress mark (՛). unknown
+# Use the Armenian hyphen (֊) for compound words and morphological linking; do not auto-join or auto-split compounds. unknown
+# Never auto-convert between Reformed Orthography (used in Armenia, e.g. և) and Classical/Western Orthography (e.g. եւ). unknown
+# Never auto-insert or remove the schwa letter ը, as it is unwritten between most consonants and only written in specific initial or morphological positions. unknown

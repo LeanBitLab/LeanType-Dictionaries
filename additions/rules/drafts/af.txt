@@ -1,0 +1,37 @@
+# Capitalization: only sentence starters and proper nouns are capitalized; days of the week, months, and language names remain lowercase (unknown)
+# Indefinite article: "'n" always requires a leading apostrophe and stays lowercase even at the start of a sentence, where the following word is capitalized instead (unknown)
+# Apostrophe in plurals and diminutives: nouns ending in a long vowel, stressed vowel, or foreign ending take an apostrophe before "-s" or "-tjie" (e.g., "foto's", "taxi'tjie") (unknown)
+# Apostrophe in abbreviations and numbers: plurals of abbreviations, single letters, and decades take an apostrophe before "-s" (e.g., "TV's", "1990's") (unknown)
+# Diaeresis (deelteken): used on the second of two adjacent vowels ("ë", "ï", "ö", "ü") to indicate separate syllable pronunciation rather than a diphthong (unknown)
+# Circumflex (kappie): used on vowels ("ê", "ô", "û", "â", "î") to lengthen the vowel sound and distinguish homographs (unknown)
+# Acute accent: used on vowels ("é", "á", "ó", "ú") for emphasis or to distinguish words like "die" vs. "dié" and "en" vs. "én" (unknown)
+# Never auto-change: do not auto-add diacritics or apostrophes when the untagged form is a valid word (e.g., "more" vs. "môre", "se" vs. "sê", "voel" vs. "voël", "weer" vs. "weër") (unknown)
+wereld	wêreld
+beeindig	beëindig
+geeet	geëet
+geerf	geërf
+geisoleer	geïsoleer
+geinteresseerd	geïnteresseerd
+geinspireer	geïnspireer
+geinstalleer	geïnstalleer
+geintegreer	geïntegreer
+geidentifiseer	geïdentifiseer
+reen	reën
+bler	blêr
+sker	skêr
+perel	pêrel
+poeties	poëties
+poesie	poësie
+kooperasie	koöperasie
+koordineer	koördineer
+zoologie	zoölogie
+naief	naïef
+kafeien	kafeïen
+proteien	proteïen
+daars	daar's
+fotos	foto's
+taxis	taxi's
+radios	radio's
+videos	video's
+pianos	piano's
+menus	menu's

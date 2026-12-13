@@ -1,0 +1,38 @@
+# Capitalization: capitalize sentence starts, proper nouns (e.g. Sardigna, Casteddu, Nùgoro), and acronyms (LSC), while preserving graphic accents on uppercase letters (À, È, Ì, Ò, Ù). Source: unknown
+# Apostrophes: use the apostrophe for vowel elision in singular articles (s', un') and atonic clitic pronouns/particles (m', t', l', nd', nch', b') before vowel-initial words, attached with no space. Source: unknown
+# Accents: Sardinian (LSC) uses the grave accent (`) on all five vowels (à, è, ì, ò, ù) for words stressed on the antepenultimate syllable (fèmina, òmine) and words ending in a stressed vowel (tribù). Source: unknown
+# Accents: paroxytones (penultimate stress) do not take a graphic accent unless needed to disambiguate homographs. Source: unknown
+# Word joining and clitics: complex enclitic pronoun chains in LSC may use a middle dot separator (·, e.g. nara·nos·lu) rather than silent compounding. Source: unknown
+# Alphabet: native Sardinian orthography uses 23 letters and excludes j, k, w, x, y from native words (except j as a prepalatal semiconsonant). Source: unknown
+# Never auto-change: do not strip accents from uppercase letters, do not auto-correct dialectal variants (Logudorese/Campidanese) into LSC, and do not split or merge valid clitic forms. Source: unknown
+femina	fèmina
+omine	òmine
+atera	àtera
+ateru	àteru
+ateros	àteros
+ateras	àteras
+pibera	pìbera
+cucuru	cùcuru
+istudiu	istùdiu
+machina	màchina
+tribu	tribù
+essere	èssere
+sardigna	Sardigna
+casteddu	Casteddu
+nugoro	Nùgoro
+tatari	Tàtari
+aristanis	Aristanis
+sabba	s'abba
+somine	s'òmine
+satera	s'àtera
+sateru	s'àteru
+unateru	un'àteru
+unatera	un'àtera
+unamiga	un'amiga
+unamigu	un'amigu
+bandat	b'andat
+mapo	m'apo
+tamo	t'amo
+lintendo	l'intendo
+ndamus	nd'amus
+nchessit	nch'essit

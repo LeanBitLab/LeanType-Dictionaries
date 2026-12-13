@@ -1,0 +1,8 @@
+# Capitalize the first letter of sentences, direct quotations, proper nouns (people, places, days, months), titles before names, and language/ethnic names like Ga and Dangme. unknown
+# Preserve the 26-letter Ga alphabet including the special letters Ɛ/ɛ, Ɔ/ɔ, and Ŋ/ŋ, and never auto-replace them with plain e, o, or n. unknown
+# Do not auto-insert tone marks (acute or grave accents) or nasalization tildes in everyday text, as standard Ga orthography omits them outside linguistic or pedagogical materials. unknown
+# Preserve doubled or tripled vowels (e.g., aa, aaa) because vowel length is phonemic and changes word meaning. unknown
+# Preserve apostrophes used for vowel elision and contractions across word boundaries, and do not strip or split them. unknown
+# Keep postpositions (such as mli) and auxiliary verbs written separately from their governing nouns or main verbs, while keeping bound subject pronominal clitics attached to the verb as standard. unknown
+# Do not auto-correct native digraphs and trigraphs (gb, kp, ny, sh, ts, ŋm) into separate letters or other characters. unknown
+# Do not auto-reject or alter loanwords containing c, q, or x, even though those letters are excluded from native Ga words. unknown

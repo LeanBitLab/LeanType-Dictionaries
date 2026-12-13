@@ -1,0 +1,80 @@
+# Capitalization: In lenited words (séimhiú), both the initial consonant and the following h are capitalized at the start of a sentence or proper noun (e.g., An Bhean). unknown
+# Capitalization: In eclipsed words (urú) and prefixed letters (t-, n-, h-), the prefix remains lowercase while the root initial is capitalized (e.g., i nGaeilge, i mBaile Átha Cliath, An tOspidéal). unknown
+# Apostrophes: Used strictly for vowel elision before a vowel or fh- (m', d', b'), never for possession; autocorrect must preserve these elided prefixes without inserting spaces. unknown
+# Accents: The síneadh fada (á, é, í, ó, ú) is mandatory and phonemic, distinguishing otherwise identical words (e.g., fear vs. féar, cead vs. céad); never strip fadas or auto-add them to ambiguous unaccented words. unknown
+# Hyphenation: Intensifying and modifying prefixes such as an- and dea- require hyphens (e.g., an-mhaith, dea-scéal, an-dea-aimsir) and must not be auto-joined into solid compounds. unknown
+# Hyphenation: Eclipsis on vowel-initial nouns (n-) and t-prothesis (t-) use hyphens in lowercase (e.g., an t-athair) but drop the hyphen when capitalized (e.g., An tAthair). unknown
+# Never auto-change: Do not alter valid initial mutations (séimhiú or urú) or dialectal forms into unmutated dictionary headwords, as mutations are grammatically triggered. unknown
+eireann	Éireann
+gaeltacht	Gaeltacht
+gaeilge	Gaeilge
+failte	fáilte
+slainte	sláinte
+oiche	oíche
+laethuil	laethúil
+ceiliuradh	ceiliúradh
+feidir	féidir
+fein	féin
+miorbhailt	míorbhailt
+muinteoir	múinteoir
+naisiunta	náisiúnta
+oifigiuil	oifigiúil
+paiste	páiste
+paisti	páistí
+scrudu	scrúdú
+staisiun	stáisiún
+suil	súil
+tadhg	Tadhg
+seamas	Séamas
+padraig	Pádraig
+siobhan	Siobhán
+aoife	Aoife
+niamh	Niamh
+ciaran	Ciarán
+ronan	Rónán
+oisin	Oisín
+eamonn	Éamonn
+maire	Máire
+brid	Bríd
+grainne	Gráinne
+roisin	Róisín
+ceard	céard
+cen	cén
+anios	aníos
+inne	inné
+amarach	amárach
+aris	arís
+b'fheidir	b'fhéidir
+bfheidir	b'fhéidir
+bfhéidir	b'fhéidir
+mfhocal	m'fhocal
+dfhiacail	d'fhiacail
+daimsir	d'aimsir
+ata	atá
+bhi	bhí
+ta	tá
+nil	níl
+ni	ní
+si	sí
+se	sé
+cailin	cailín
+ceoltoir	ceoltóir
+oibri	oibrí
+scribhneoir	scríbhneoir
+leitheoir	léitheoir
+eisteoir	éisteoir
+tiomanai	tiománaí
+dochtuir	dochtúir
+ospideal	ospidéal
+meanscoil	meánscoil
+naionra	naíonra
+sraid	sráid
+boithrin	bóithrín
+bothar	bóthar
+oilean	oileán
+gairdin	gairdín
+blath	bláth
+fomhar	fómhar
+realt	réalt
+speir	spéir
+baisteach	báisteach

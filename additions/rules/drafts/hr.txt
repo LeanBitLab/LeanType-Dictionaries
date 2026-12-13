@@ -1,0 +1,54 @@
+# Capitalization: Sentence starts and proper nouns are capitalized; adjectives derived from proper nouns (e.g. hrvatski, zagrebački) are lowercase. https://pravopis.hr/
+# Digraph capitalization: For digraphs dž, lj, nj in title case, capitalize only the first letter (Dž, Lj, Nj); in all-caps, capitalize both (DŽ, LJ, NJ). https://pravopis.hr/
+# Diacritics: Croatian uses five diacritic letters (č, ć, đ, š, ž) that are distinct phonemes; omitting or swapping them changes word meaning (e.g. koza vs. koža). https://pravopis.hr/
+# Apostrophes (izostavnik): Used only to mark omitted letters, syllables, or digits in informal speech or years (e.g. je l', drž'te, '80); never used for possession. https://pravopis.hr/
+# Word joining: Negation "ne" is written separately before most verbs (ne znam, ne mogu), except for the fused forms neću, nisam, nemam, nemoj. https://pravopis.hr/
+# Never auto-change: Do not auto-correct unaccented words that are valid Croatian words in their own right (e.g. sto vs. što, kuca vs. kuća, koza vs. koža, medu vs. među). https://pravopis.hr/
+vec	već
+jos	još
+covjek	čovjek
+zivot	život
+zena	žena
+zelim	želim
+zelja	želja
+zasto	zašto
+moze	može
+mozes	možeš
+mozemo	možemo
+mozda	možda
+necu	neću
+neces	nećeš
+nece	neće
+necemo	nećemo
+hocu	hoću
+hoces	hoćeš
+hoce	hoće
+hocemo	hoćemo
+cesto	često
+cekaj	čekaj
+cekam	čekam
+cujemo	čujemo
+nesto	nešto
+nista	ništa
+svasta	svašta
+vise	više
+pise	piše
+pisem	pišem
+slucajno	slučajno
+tocno	točno
+odlicno	odlično
+obicno	obično
+konacno	konačno
+narocito	naročito
+uopce	uopće
+takoder	također
+izmedu	između
+medutim	međutim
+buduci	budući
+sljedeci	sljedeći
+moguce	moguće
+nemoguce	nemoguće
+tesko	teško
+skola	škola
+zagreb	Zagreb
+hrvatska	Hrvatska

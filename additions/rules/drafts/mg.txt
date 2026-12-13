@@ -1,0 +1,14 @@
+# Capitalization: capitalize sentence starts, proper nouns (e.g. Madagasikara, Antananarivo, Rabe), and the proper noun itself after particles like i or an'i (e.g. an'i Rabe). unknown
+# Apostrophes: use apostrophes for vowel elision when words ending in unstressed -na, -ka, or -tra precede a vowel-initial word (e.g. satrok'olona) and in genitive/prepositional links (e.g. amin'ny, an'i). unknown
+# Accents: grave accents (à, è, ì, ò, ỳ) mark irregular stress and disambiguate words (e.g. tanàna 'city' vs tanana 'hand') but are optional in casual writing; never auto-add or strip them when ambiguous. unknown
+# Special letters: ô marks the open /o/ sound (as in hôpitaly), while n̈ or ñ (often written ng) marks the velar nasal /ŋ/ in dialects and place names (e.g. Tôlan̈aro, Antsiran̈ana). unknown
+# Alphabet exclusions: native Malagasy words use 21 letters (excluding c, q, u, w, x), which appear only in loanwords and foreign proper nouns; do not auto-correct foreign letters in loanwords. unknown
+# Word joining and hyphens: use hyphens in compounds and reduplications (e.g. lava-lava) and genitive links before consonants, which trigger initial consonant mutation (e.g. trànon-dRabe). unknown
+# Final y vs i: word-final /i/ is written y (e.g. marary), but changes to i when joined in compounds or with suffixes (e.g. mararin-teny). unknown
+# Never auto-change: do not auto-correct unmarked/unaccented words into accented forms when both exist, and do not alter dialectal n̈/ñ/ô spellings or foreign loanwords. unknown
+aminny	amin'ny
+amini	amin'i
+taminny	tamin'ny
+tamini	tamin'i
+madagasikara	Madagasikara
+antananarivo	Antananarivo

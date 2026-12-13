@@ -1,0 +1,6 @@
+# Capitalization: capitalize sentence beginnings and proper nouns (e.g., Dagbanli, Dagbamba, Dagbaŋ, Yendi), using uppercase Ɛ, Ɔ, Ŋ, Ɣ, Ʒ when a word starts with a special letter; for digraphs (ch, gb, kp, ŋm, sh, ny), capitalize only the first letter. unknown
+# Apostrophes: preserve apostrophes marking word-final vowel elision in compounds or connected speech (e.g., Samban’ lua) and post-vocalic glottal stops in informal text (e.g., ko'om). unknown
+# Special letters and diacritics: Dagbani uses extended Latin letters (ɛ, ɔ, ŋ, ɣ, ʒ) and digraphs (ch, gb, kp, ŋm, sh, ny); do not strip or replace ɛ, ɔ, ŋ, ɣ, ʒ with ASCII e, o, n, g, z. unknown
+# Tone marks: tone is not marked in standard Dagbani orthography, so do not insert tone diacritics automatically. unknown
+# Word joining: do not auto-split or auto-join compound words or elided noun-suffix forms, as both full and elided forms are valid. unknown
+# Never auto-change: never alter proper nouns, dialectal spellings, or valid ASCII/extended-Latin minimal pairs without explicit user selection. unknown

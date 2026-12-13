@@ -1,0 +1,7 @@
+# Igbo uses the 1961 Onwu orthography with 36 letters including subdotted vowels (i/o/u with dot below: ị, ọ, ụ) and overdotted ṅ, which are distinct phonemes and must never be auto-stripped. unknown
+# Capitalization follows standard sentence-initial and proper-noun rules; dotted letters retain their dots when capitalized (Ị, Ọ, Ụ, Ṅ). unknown
+# For Igbo digraphs (ch, gb, gh, gw, kp, kw, nw, ny, sh), only the first letter is capitalized at the start of a sentence or proper noun (e.g. Chukwu, not CHukwu). unknown
+# The apostrophe is strictly used for elision of the preposition "na" (in/at/on) before a vowel-initial word (e.g. n'elu, n'ime), joining it to the following word. unknown
+# Never insert an apostrophe when "na" functions as the conjunction "and", or before consonant-initial words; keep "na" as a separate word. unknown
+# Tone marks (acute for high, grave for low, macron for downstep/mid) distinguish meaning but are usually omitted in everyday typing; do not auto-add or auto-strip tone marks. unknown
+# Do not auto-correct dotted vowels (ị, ọ, ụ) to plain vowels (i, o, u) or vice versa, as they represent different vowel-harmony sets and change word meaning. unknown

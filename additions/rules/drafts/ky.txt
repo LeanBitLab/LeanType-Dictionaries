@@ -1,0 +1,41 @@
+# Capitalize the first word of every sentence, proper nouns (people, places, celestial bodies), and the first word of supreme state bodies and institutions https://en.wikipedia.org/wiki/Kyrgyz_alphabet
+# Capitalize specific names of awards and medals, while keeping generic category words like орден or медаль in lowercase https://tamgasoft.kg/
+# Never auto-change native special letters Ө, Ү, Ң to Russian Cyrillic О, У, Н, as they represent distinct phonemes and minimal pairs exist https://getsoz.com/
+# Never place Ң at the beginning of a native Kyrgyz word, and preserve vowel harmony in suffixes (front vowels Ө, Ү take front-vowel suffixes) https://en.wikibooks.org/wiki/Kyrgyz
+# Do not insert apostrophes for native Kyrgyz grammar; possession and case endings attach directly or via hyphen for numerals and foreign abbreviations https://en.wikipedia.org/wiki/Kyrgyz_language
+# Use guillemets «» for quotation marks and standard Cyrillic punctuation (. , ? ! : ; –) without altering spacing rules https://en.wikipedia.org/wiki/Kyrgyz_language
+# Preserve Russian-origin letters (В, Ф, Ц, Щ, Ъ, Ь) in loanwords and international proper nouns without stripping them https://getsoz.com/
+окмот	өкмөт
+омур	өмүр
+онор	өнөр
+озгочо	өзгөчө
+озгоруу	өзгөрүү
+оркундотуу	өркүндөтүү
+бугун	бүгүн
+мумкун	мүмкүн
+тушунук	түшүнүк
+журок	жүрөк
+конул	көңүл
+корунуш	көрүнүш
+корсотуу	көрсөтүү
+суйлошуу	сүйлөшүү
+суйуу	сүйүү
+уйронуу	үйрөнүү
+дуйно	дүйнө
+туштук	түштүк
+тундук	түндүк
+жанылык	жаңылык
+кенеш	кеңеш
+чындоо	чыңдоо
+сонку	соңку
+тендешсиз	теңдешсиз
+копчулук	көпчүлүк
+озунчо	өзүнчө
+болум	бөлүм
+болук	бөлүк
+туркун	түркүн
+кучтуу	күчтүү
+туйшук	түйшүк
+узгултуксуз	үзгүлтүксүз
+бишкек	Бишкек
+кыргызстан	Кыргызстан

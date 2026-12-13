@@ -1,0 +1,7 @@
+# Ewe uses the extended Latin alphabet with special letters ɖ, ɛ, ƒ, ɣ, ŋ, ɔ, ʋ and digraphs dz, gb, kp, ny, ts; c, j, q are not used in native words. unknown
+# Capitalization follows sentence starts and proper nouns, using uppercase forms Ɖ, Ɛ, Ƒ, Ɣ, Ŋ, Ɔ, Ʋ; for capitalized digraphs, only the first letter is capitalized (e.g., Gbɔ̀). unknown
+# Tone marks (acute ´, grave `, caron ˇ, circumflex ˆ) distinguish word meanings lexically, though they are often omitted in casual writing. unknown
+# Nasalized vowels are marked with a tilde above the vowel (e.g., ã, ẽ, ĩ, ɔ̃, ũ) and must not be stripped when entered. unknown
+# Apostrophes are not used for possessives in Ewe and appear mainly to mark vowel elision or dialectal contractions in speech transcriptions. unknown
+# Never auto-replace ASCII letters (d, e, f, o, v, n) with special letters (ɖ, ɛ, ƒ, ɔ, ʋ, ŋ) or add tone diacritics unless unambiguous, as many minimal pairs are distinct real words. unknown
+# Preserve compound words and clitic/elision forms as typed rather than splitting or joining words automatically. unknown

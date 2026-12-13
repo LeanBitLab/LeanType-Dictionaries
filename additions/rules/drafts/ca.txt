@@ -1,0 +1,71 @@
+# Capitalization: sentence-initial words and proper nouns are capitalized; days of the week, months, languages, and nationalities remain lowercase. unknown
+# Apostrophes: elide el, la, de, and weak pronouns with an apostrophe before a vowel or silent h (e.g., l'home, d'or), except la before unstressed i or u. unknown
+# Accents: grave accents (à, è, ò) mark open vowels and acute accents (é, í, ó, ú) mark closed vowels; never strip accents or swap accent direction. unknown
+# Diaeresis: use ï and ü to mark hiatus (països, veïna) or a pronounced u in güe, güi, qüe, qüi (qüestió, lingüística). unknown
+# Special letters: use geminate l·l with middle dot U+00B7 (col·legi, pel·lícula) and cedilla ç before a, o, u or word-finally (braç, començar). unknown
+# Word joining: attach weak pronouns with hyphens or apostrophes (dona-m'ho, anar-hi) and preserve required hyphens in compounds (nord-americà). unknown
+# Never auto-change: do not auto-correct the 15 diacritic minimal pairs (bé/be, més/mes, sé/se, sí/si, sòl/sol, són/son, té/te, ús/us, vés/ves, pèl/pel, què/que, déu/deu) or l·l/l pairs (anul·lar/anular). unknown
+catala	català
+cafe	cafè
+mati	matí
+avio	avió
+musica	música
+facil	fàcil
+dificil	difícil
+tecnic	tècnic
+juridic	jurídic
+public	públic
+ultim	últim
+unic	únic
+numero	número
+telefon	telèfon
+historia	història
+memoria	memòria
+familia	família
+ciencia	ciència
+paciencia	paciència
+experiencia	experiència
+diferencia	diferència
+perque	perquè
+tambe	també
+nomes	només
+despres	després
+ningu	ningú
+algu	algú
+aci	ací
+alla	allà
+aixo	això
+allo	allò
+pero	però
+paisos	països
+veina	veïna
+vei	veí
+raim	raïm
+questio	qüestió
+linguistica	lingüística
+pingui	pingüí
+aigues	aigües
+llengues	llengües
+ambiguitat	ambigüitat
+collegi	col·legi
+pellicula	pel·lícula
+tranquillitat	tranquil·litat
+novella	novel·la
+illustre	il·lustre
+intelligencia	intel·ligència
+intelligent	intel·ligent
+excellencia	excel·lència
+excellent	excel·lent
+collaboracio	col·laboració
+collaborar	col·laborar
+millenni	mil·lenni
+satellit	satèl·lit
+parallel	paral·lel
+metallic	metàl·lic
+brac	braç
+comencar	començar
+avancar	avançar
+alcada	alçada
+felic	feliç
+dolc	dolç
+llencol	llençol

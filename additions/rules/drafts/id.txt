@@ -1,0 +1,6 @@
+# Capitalization: capitalize the first letter of sentences, direct quotes, proper nouns (people, places, religions, deities, holy books, days, months), and titles only when followed by a name or used as direct address. unknown
+# Apostrophes: Indonesian does not use apostrophes for possession; the apostrophe (tanda penyingkat) is only used to mark omitted letters or year digits (e.g., 'kan, '21) and in Al-Qur'an. unknown
+# Accents and diacritics: standard Indonesian uses only the 26-letter Latin alphabet (A-Z) with no accents, macrons, or tildes; do not auto-insert diacritics like é. unknown
+# Word joining (prepositions): prepositions di, ke, and dari indicating place or direction must be written separately from the following word (e.g., di rumah, ke kantor), unlike prefixes di- and ke- (e.g., diambil, kedua). unknown
+# Word joining (clitics and particles): clitics ku-, kau-, -ku, -mu, and -nya are attached directly to the host word, while the particle pun is written separately except in established conjunctions (e.g., walaupun, meskipun, adapun). unknown
+# Never auto-change: do not auto-merge or auto-split ambiguous di/ke forms without syntactic context, and do not auto-capitalize common nouns or standalone titles not followed by a name. unknown

@@ -1,0 +1,6 @@
+# Akan uses a 22-letter Latin alphabet where ɛ/Ɛ and ɔ/Ɔ are distinct letters, not accented e/o, and must never be stripped or auto-changed to e/o. unknown
+# Standard everyday Akan orthography omits tone marks (acute and grave accents), so autocorrect must not insert tone diacritics into normal text. unknown
+# Apostrophes mark vowel elision when singular possessive pronouns (me, wo, ne) precede a-initial nouns (e.g., m'ani, w'ano, n'asetena), whereas plural possessives (yɛn, mo, wɔn) never elide. unknown
+# Subject pronouns and attached tense/aspect markers are joined to the following verb as one word (e.g., medidi, wobɛba), while object pronouns and serial verbs stay separate. unknown
+# Capitalize sentence beginnings, proper nouns (people, places, days of the week, months), language and ethnic names (Akan, Twi, Fante, Asante), and titles before names. unknown
+# Native Akan orthography excludes j, q, v, x, and z, so loanwords or proper names containing those letters must not be auto-changed into native Akan letters. unknown

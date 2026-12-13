@@ -1,0 +1,11 @@
+# Kikuyu uses 7 vowels (a, e, i, o, u, ĩ, ũ) where the tilde diacritics on ĩ and ũ are phonemic and must not be stripped or auto-changed to plain i or u; unknown
+# Long vowels are written by doubling the vowel letter (aa, ee, ii, ĩĩ, oo, uu, ũũ) and must not be collapsed into single vowels; unknown
+# The apostrophe in ng' marks the standalone velar nasal /ŋ/, contrasting with ng (prenasalized stop /ŋɡ/), so autocorrect must preserve ng' and not merge it into ng; unknown
+# The consonants d and j never stand alone in native Kikuyu words and always appear in the prenasalized digraphs nd and nj; unknown
+# Native Kikuyu orthography excludes f, l, p, q, s, v, x, and z, which appear only in loanwords and should not be auto-inserted into native words; unknown
+# Proper nouns, including language and people names like Gĩkũyũ, require standard sentence-initial or proper-noun capitalization; unknown
+# Never auto-correct plain-vowel forms that are valid words in their own right (e.g., mai is a real word distinct from maĩ); unknown
+gikuyu	Gĩkũyũ
+ngombe	ng'ombe
+mutumia	mũtumia
+nguku	ngũkũ

@@ -1,0 +1,53 @@
+# Capitalization: only the first word of a sentence or title and proper nouns are capitalized; days of the week, months, seasons, languages, and demonyms remain lowercase. unknown
+# Proper-noun compounds: when a proper noun is part of a compound word, it keeps its capital letter and is joined with a hyphen (e.g., Turun-matka, Internet-sivut). unknown
+# Diacritics: ä and ö are independent letters of the Finnish alphabet, not variants of a and o, and must never be stripped or conflated with a and o. unknown
+# Loan letters: å, š, and ž appear in loanwords and foreign proper names and should be preserved where used. unknown
+# Apostrophe between identical vowels: an apostrophe separates two identical vowels belonging to different syllables in inflected forms (e.g., raa'an, liu'un, rei'issä). unknown
+# Apostrophe with foreign words: an apostrophe is used before a Finnish case suffix when a foreign word ends in a consonant in spelling but a vowel in pronunciation (e.g., show'n). unknown
+# Compound words: compound words are written closed as a single word, except with a hyphen when two identical vowels meet at the boundary (e.g., kuorma-auto) or with proper nouns/numbers. unknown
+# Never auto-change: valid lowercase words like suomi (the Finnish language) must not be auto-capitalized to Suomi (Finland), and valid back-vowel/front-vowel pairs must not be conflated. unknown
+raaan	raa'an
+liuun	liu'un
+vaaan	vaa'an
+tanaan	tänään
+tama	tämä
+pitaa	pitää
+kayda	käydä
+kayttaa	käyttää
+ymmartaa	ymmärtää
+tyo	työ
+myos	myös
+yolla	yöllä
+hyva	hyvä
+hyvaa	hyvää
+paiva	päivä
+paivaa	päivää
+elama	elämä
+elamaa	elämää
+kyla	kylä
+mita	mitä
+missa	missä
+mista	mistä
+tassa	tässä
+tasta	tästä
+siella	siellä
+sielta	sieltä
+nayttaa	näyttää
+naen	näen
+tehda	tehdä
+nahda	nähdä
+lahtea	lähteä
+lahella	lähellä
+ystava	ystävä
+ystavaa	ystävää
+aiti	äiti
+aidin	äidin
+isa	isä
+isan	isän
+isaa	isää
+helsinki	Helsinki
+tampere	Tampere
+turku	Turku
+espoo	Espoo
+vantaa	Vantaa
+oulu	Oulu

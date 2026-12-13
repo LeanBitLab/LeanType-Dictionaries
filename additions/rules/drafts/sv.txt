@@ -1,0 +1,60 @@
+# Capitalize sentence starts and proper nouns, but never days, months, seasons, languages, nationalities, or titles before names https://isof.se
+# In multi-word proper nouns, capitalize only the first word unless subsequent words are proper nouns themselves https://isof.se
+# Never insert an apostrophe for possessive genitive, even after names ending in s, x, or z; attach -s directly https://isof.se
+# Use apostrophes only for omitted letters in informal contractions or certain abbreviations and expressions https://isof.se
+# Treat å, ä, and ö as distinct letters, never as variants of a or o, and never replace them with ae or oe https://isof.se
+# Preserve the acute accent é in established loanwords and names where it marks stress, such as idé, kafé, and entré unknown
+# Compound words forming a single concept must be written together without spaces (sammanskrivning), not split (särskrivning) https://isof.se
+# Never auto-change valid base-letter words into å/ä/ö words when both exist (e.g., har/hår, far/får, sa/så, laser/läser) unknown
+kafe	kafé
+entre	entré
+atelje	ateljé
+succe	succé
+buffe	buffé
+turne	turné
+kupe	kupé
+karriar	karriär
+popular	populär
+militar	militär
+fran	från
+ocksa	också
+nagot	något
+nagon	någon
+nagra	några
+maste	måste
+over	över
+gor	gör
+gora	göra
+forsta	första
+storre	större
+storst	störst
+battre	bättre
+varld	värld
+varlden	världen
+sjalv	själv
+darfor	därför
+foretag	företag
+mojligt	möjligt
+mojlig	möjlig
+behover	behöver
+forsoka	försöka
+forsok	försök
+fragor	frågor
+fraga	fråga
+sager	säger
+sagas	sägas
+haller	håller
+halla	hålla
+kanner	känner
+lamna	lämna
+borja	börja
+borjar	börjar
+borjade	började
+lasa	läsa
+kopa	köpa
+koper	köper
+salja	sälja
+saljer	säljer
+gar	går
+star	står
+da	då

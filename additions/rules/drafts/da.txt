@@ -1,0 +1,22 @@
+# Capitalization: Common nouns, days of the week, months, languages, and nationalities are lowercase; only sentence starts, proper nouns, and optionally formal pronouns (I, De, Dem, Deres) are capitalized. https://dsn.dk
+# Apostrophes: Never use an apostrophe for regular genitive -s (e.g. Peters, Danmarks) or plurals; use an apostrophe only for genitive on words ending in -s, -x, or -z (e.g. Lars') and before endings on abbreviations, letters, or numbers (e.g. pc'er, 5'er). https://dsn.dk
+# Accents: Acute accent (e.g. idé, café, én) is optional in Danish and never mandatory; grave accent (à) was abolished in 1986, so autocorrect must not force accents on unaccented forms. https://dsn.dk
+# Special letters: æ, ø, and å are distinct letters (not accented a/o) and must not be replaced by ae, oe, or aa in standard words, though proper nouns may legally retain aa (e.g. Aalborg, Aarhus). https://dsn.dk
+# Word joining: Compound nouns and concepts with one main stress are written as one word without spaces or apostrophes (e.g. finanskrise). https://dsn.dk
+# Never auto-change: Do not auto-correct proper nouns using aa (e.g. Aarhus, Aalborg), optional accent-free spellings (e.g. ide, cafe), or valid inflected abbreviations with apostrophes (e.g. sms'er). https://dsn.dk
+vaere	være
+goere	gøre
+koere	køre
+hoere	høre
+laere	lære
+foerste	første
+stoerre	større
+spoergsmaal	spørgsmål
+kaerlighed	kærlighed
+vaerelse	værelse
+maelk	mælk
+broed	brød
+boern	børn
+oensker	ønsker
+danmark	Danmark
+koebenhavn	København

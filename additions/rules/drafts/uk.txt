@@ -1,0 +1,44 @@
+# Capitalization: capitalize sentence starts, proper nouns (names, places, holidays), and only the first word of organization names; keep days, months, seasons, and nationalities lowercase. unknown
+# Apostrophes: insert an apostrophe before я, ю, є, ї after hard labials (б, п, в, м, ф), hard р, and hard-consonant prefixes (з-, об-, під-, роз-, від-); prefer typographic ’ (U+2019). unknown
+# Apostrophes: never insert an apostrophe after labials preceded by another root consonant (except р), such as свято or цвях, or after soft р (буря, буряк). unknown
+# Special letters: distinguish г [ɦ] from ґ [ɡ] in native words and established borrowings (e.g. ґудзик, ґрунт, аґрус), and never auto-change minimal pairs like грати/ґрати or гніт/ґніт. unknown
+# Diacritics and marks: Ukrainian has no stress-mark orthography in standard text; preserve ї, є, і, ґ, and soft sign ь as distinct letters. unknown
+# Word joining: write пів with genitive singular nouns separately (пів години, пів Києва) unless forming an indivisible concept (півострів, півкуля). unknown
+# Hyphenation: hyphenate adverbs with по- and -ому/-єму/-ки (по-українськи) and indefinite particles (-небудь, казна-, хтозна-). unknown
+# Never auto-change: valid minimal pairs (грати vs ґрати, гніт vs ґніт, буря vs бур'ян) or foreign proper-noun г/ґ variants (Гете/Ґете). unknown
+мясо	м'ясо
+пять	п'ять
+імя	ім'я
+память	пам'ять
+звязок	зв'язок
+компютер	комп'ютер
+бурян	бур'ян
+піря	пір'я
+сузіря	сузір'я
+зїзд	з'їзд
+обєм	об'єм
+підїхати	під'їхати
+розяснити	роз'яснити
+відїхати	від'їхати
+барєр	бар'єр
+інєкція	ін'єкція
+соловї	солов'ї
+курєр	кур'єр
+матірю	матір'ю
+верфю	верф'ю
+міжгіря	міжгір'я
+безядерний	без'ядерний
+дитясла	дит'ясла
+лукян	Лук'ян
+агрус	аґрус
+ганок	ґанок
+гудзик	ґудзик
+грунт	ґрунт
+гатунок	ґатунок
+дзига	дзиґа
+дригати	дриґати
+гречний	ґречний
+гринджоли	ґринджоли
+прогавити	проґавити
+україна	Україна
+київ	Київ

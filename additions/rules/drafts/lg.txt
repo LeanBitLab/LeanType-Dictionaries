@@ -1,0 +1,8 @@
+# Capitalize the first word of a sentence and proper nouns (including initial vowels of proper names, e.g., Erias, Kampala). unknown
+# Use the apostrophe (') for elision when a clitic or connective ending in a vowel precedes a capitalized proper noun (e.g., n'Eeva, gy'Isaka). unknown
+# Use the special letter ŋ (eng, U+014B) for the velar nasal; in informal typing ng' is used as a fallback, but never auto-change ng to ŋ because ng is a distinct cluster. unknown
+# Do not add accents or diacritics to vowels; Luganda uses plain Latin vowels (a, e, i, o, u) without tone or accent marks. unknown
+# Write independent nouns, verbs, adjectives, and particles as separate words; do not join separate words or split hyphenated syllables except after a vowel. unknown
+# Never auto-change double vowels (aa, ee, ii, oo, uu) or double consonants (bb, kk, nn, ss, nny, etc.) to single ones, as length changes word meaning. unknown
+# Never auto-insert double vowels before nasal compounds (mb, nd, nz, nk), as Luganda orthography forbids writing long vowels there. unknown
+# Follow the l/r rule: r is written after e and i, while l is written elsewhere; never auto-correct l to r or vice versa across words. unknown

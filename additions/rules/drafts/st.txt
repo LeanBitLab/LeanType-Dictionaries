@@ -1,0 +1,7 @@
+# Capitalization: capitalize sentence starts, proper nouns, place names, days, months, and language/ethnic names like Sesotho; keep noun-class prefixes attached and capitalize the whole word (e.g., Sesotho, Basotho). unknown
+# Apostrophes (Lesotho orthography): required before word-initial syllabic nasals before the same nasal (e.g., 'nete, 'me, 'mali) and to mark elided vowels or consonants in contractions (e.g., ngoan'a ka). unknown
+# Apostrophes (South African orthography): omitted on word-initial syllabic nasals (written as double letters: nnete, mme, mmali) and generally omitted in contractions. unknown
+# Accents and other marks (Lesotho orthography): uses caron on s (š) and optionally c/z (č, ž), plus optional grave (ò, è) and macron (ō, ē) on vowels to disambiguate homographs. unknown
+# Accents and other marks (South African orthography): uses no diacritics; replaces š with the digraph sh (e.g., tshepiso vs Lesotho tšepiso) and relies on context for homographs. unknown
+# Word joining: Sesotho uses a largely disjunctive orthography where subject concords, auxiliaries, and formatives are written as separate words, with minor regional differences in clitics and locatives. unknown
+# Never auto-change: never convert between Lesotho and South African orthographies (e.g., Molimo vs Modimo, 'nete vs nnete, tšepiso vs tshepiso, u vs o) or strip/force optional disambiguating vowel diacritics. unknown

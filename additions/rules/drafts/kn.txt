@@ -1,0 +1,6 @@
+# Capitalization: Kannada script is unicameral with no uppercase or lowercase letters, so autocorrect must never capitalize words. unknown
+# Apostrophes: Kannada orthography does not use apostrophes for contractions or elisions, so autocorrect must not insert or remove apostrophes. unknown
+# Virama and conjuncts: Consonant clusters and pure consonants require the virama (್, U+0CCD) in logical order after the base consonant; autocorrect must preserve virama sequences. unknown
+# Vowel signs and diacritics: Dependent vowel signs (matras), anusvara (ಂ, U+0C82), and visarga (ಃ, U+0C83) are phonemic and must follow the base consonant in logical Unicode order. unknown
+# Word joining: Kannada uses sandhi (morphophonemic merging) and samasa (compounding) to join words without spaces; autocorrect must not split valid compound or sandhi forms. unknown
+# What must never be auto-changed: Never auto-convert between aspirated and unaspirated consonants, dental and retroflex consonants, or anusvara and nasal consonants, as these distinguish meanings. unknown

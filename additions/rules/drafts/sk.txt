@@ -1,0 +1,71 @@
+# Capitalization: capitalize sentence starts and proper nouns (first word of multi-word names plus embedded proper nouns), while keeping days, months, seasons, languages, and nationality adjectives lowercase. unknown
+# Capitalization: capitalize formal address pronouns (Ty, Tvoj, Vy, Váš) only in formal correspondence, not as a forced default in casual text. unknown
+# Accents and marks: preserve and distinguish the four Slovak diacritics—dĺžeň (á, é, í, ó, ú, ý, ĺ, ŕ), mäkčeň (č, ď, ľ, ň, š, ť, ž), vokáň (ô), and dvojbodka (ä)—as stripping or altering them changes word meaning. unknown
+# Soft consonants: never replace the modified caron on ď, ť, Ľ/ľ with a standalone apostrophe, and keep di, ti, ni, li without a written mäkčeň. unknown
+# Apostrophes: use the apostrophe only sparingly for omitted sounds in colloquial/poetic forms (e.g., čos', ktos') or shortened years, never for English-style possessives. unknown
+# Word joining: keep compound words and prefixed forms joined as standard, and do not split or merge words across spaces unless clearly required by Slovak orthography. unknown
+# Never auto-change: do not auto-strip diacritics, do not alter i/y or í/ý (which sound identical but are etymologically distinct), and do not replace valid short/long vowel pairs (e.g., sud vs. súd, mala vs. mála) or loanwords. unknown
+dakujem	ďakujem
+prosim	prosím
+dobry	dobrý
+preco	prečo
+mozem	môžem
+mozes	môžeš
+moze	môže
+mozeme	môžeme
+mozete	môžete
+mozu	môžu
+vies	vieš
+slovencina	slovenčina
+bratislava	Bratislava
+slovensko	Slovensko
+kosice	Košice
+stvrtok	štvrtok
+nedela	nedeľa
+januar	január
+februar	február
+april	apríl
+jun	jún
+jul	júl
+oktober	október
+vcera	včera
+cas	čas
+clovek	človek
+ludia	ľudia
+praca	práca
+skola	škola
+maso	mäso
+kava	káva
+caj	čaj
+vino	víno
+cislo	číslo
+stol	stôl
+stolicka	stolička
+lekar	lekár
+ucitel	učiteľ
+ziak	žiak
+student	študent
+priatel	priateľ
+dcera	dcéra
+stary	starý
+mlady	mladý
+novy	nový
+velky	veľký
+maly	malý
+kratky	krátky
+pekny	pekný
+skaredy	škaredý
+rychly	rýchly
+tazky	ťažký
+lahky	ľahký
+teply	teplý
+studeny	studený
+cisty	čistý
+spinavy	špinavý
+lacny	lacný
+loz	lož
+otazka	otázka
+odpoved	odpoveď
+problem	problém
+riesenie	riešenie
+zaciatok	začiatok

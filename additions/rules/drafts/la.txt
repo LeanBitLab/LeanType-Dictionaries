@@ -1,0 +1,6 @@
+# Capitalization: capitalize sentence-initial words, proper nouns, and proper adjectives; do not capitalize common nouns or months. unknown
+# Diacritics: macrons (ā, ē, ī, ō, ū), breves, and diaereses are optional pedagogical or editorial marks and must never be auto-inserted or stripped. unknown
+# Apostrophes: standard Latin orthography does not use apostrophes; do not auto-insert them. unknown
+# Word joining: enclitics (-que, -ve, -ne) attach directly to the end of the preceding word without a space or hyphen and must not be split. unknown
+# U/V and I/J: editorial conventions vary (modern editions usually separate u/v and use i for both vowel and consonant, avoiding j); never auto-convert between u/v or i/j. unknown
+# Ligatures: æ and œ are optional stylistic variants of ae and oe; never auto-convert between ligatures and digraphs. unknown

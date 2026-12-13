@@ -1,0 +1,44 @@
+# Slovenian uses 25 letters including three caron letters č, š, ž (strešice) that are distinct phonemes and must not be stripped to c, s, z. unknown
+# Dropping č, š, ž can change word meaning (e.g., koža vs. koza, koš vs. kos), so autocorrect must not blindly replace unmarked real words like se with še. unknown
+# Capitalize the first word of a sentence and proper nouns (people, places, institutions); in multi-word geographic or institutional names, capitalize only the first word unless another word is itself a proper noun. unknown
+# Adjectives derived from proper nouns ending in -ski/-ški (e.g., slovenski) are lowercase, whereas possessive adjectives in -ov/-ev/-in from personal names (e.g., Prešernov) are capitalized. unknown
+# Days of the week, months, languages, and personal titles are written in lowercase unless starting a sentence. unknown
+# The apostrophe (opuščaj) is rare in standard Slovenian (used mainly in poetry, dialect, or shortened years like '95) and is not used when declining native or foreign nouns. unknown
+# Native Slovenian words do not use q, w, x, y, ć, đ, or dž; preserve these only in unadapted foreign names and loanwords. unknown
+# Do not alter standard morphophonemic spellings where pronunciation differs from writing, such as word-final l pronounced like w (e.g., bil) or voicing assimilation. unknown
+clovek	človek
+cloveski	človeški
+zivljenje	življenje
+zenska	ženska
+zival	žival
+druzina	družina
+sluzba	služba
+moznost	možnost
+tezava	težava
+tezko	težko
+zelja	želja
+zalost	žalost
+sreca	sreča
+nesreca	nesreča
+racunalnik	računalnik
+pocitnice	počitnice
+zacetek	začetek
+koncno	končno
+tocno	točno
+pomoc	pomoč
+ucitelj	učitelj
+ucenec	učenec
+hisa	hiša
+misljenje	mišljenje
+slovenscina	slovenščina
+anglescina	angleščina
+nemscina	nemščina
+stevilka	številka
+stevilo	število
+cokolada	čokolada
+stiri	štiri
+ze	že
+vec	več
+slovenija	Slovenija
+ljubljana	Ljubljana
+maribor	Maribor

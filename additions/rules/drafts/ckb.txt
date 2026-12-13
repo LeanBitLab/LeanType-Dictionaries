@@ -1,0 +1,8 @@
+# Central Kurdish (ckb) uses the Kurdo-Arabic script, which has no uppercase or lowercase letters, so capitalization rules do not apply. unknown
+# Apostrophes are not used in Central Kurdish Kurdo-Arabic orthography. unknown
+# Vowels are written explicitly as full letters (such as ە U+06D5, ا, و, ۆ, ی, ێ) rather than Arabic vowel diacritics (harakat), and initial vowels require a hamza seat (ئـ U+0626). unknown
+# Autocorrect must use Kurdish/Persian Kaf (ک U+06A9) and Yeh (ی U+06CC) rather than Arabic Kaf (ك U+0643) or Arabic Yeh (ي U+064A). unknown
+# Use Arabic Letter Ae (ە U+06D5) for the vowel /e/ and Heh Doachashmee (ھ U+06BE) for /h/ rather than standard Arabic Heh (ه U+0647). unknown
+# Zero-Width Non-Joiner (ZWNJ, U+200C) is used to separate morpheme boundaries without a space; autocorrect must preserve ZWNJ and not strip it or merge separate words. unknown
+# Never auto-change between ر and ڕ, ل and ڵ, و and ۆ, or ی and ێ, as each is a distinct letter and phoneme in Central Kurdish. unknown
+# Never auto-strip ZWNJ or replace Kurdish ە (U+06D5) or ھ (U+06BE) with Arabic ه (U+0647). unknown

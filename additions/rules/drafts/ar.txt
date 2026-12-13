@@ -1,0 +1,30 @@
+# Arabic is a unicameral script with no uppercase or lowercase capitalization rules. unknown
+# Arabic does not use apostrophes; the glottal stop hamza (ء) is a letter or seat-bound mark, not punctuation. unknown
+# Short-vowel diacritics (tashkeel: fatha, kasra, damma, sukun, shadda, tanwin) are optional in everyday typing and must not be forcibly added or stripped. unknown
+# Hamza forms (أ، إ، آ، ؤ، ئ، ء) are obligatory in standard orthography and follow vowel-strength seat rules (kasra > damma > fatha > sukun). unknown
+# Terminal taa marbuta (ة) and haa (ه) are distinct letters, as are alif maqsura (ى) and yaa (ي), and must not be conflated. unknown
+# Proclitic prefixes (ال، و، ف، ب، ل، ك) and enclitic pronouns attach directly to the word without spaces or hyphens. unknown
+# Never auto-change between bare alif (ا) and hamza alif (أ/إ) when both forms are valid words (e.g. ان vs أن/إن or امام vs أمام/إمام). unknown
+# Never auto-change between ة and ه or ى and ي when both resulting forms are valid Arabic words. unknown
+اذا	إذا
+ايضا	أيضا
+اسبوع	أسبوع
+استاذ	أستاذ
+انسان	إنسان
+اسلام	إسلام
+اعلان	إعلان
+ادارة	إدارة
+اضافة	إضافة
+امكانية	إمكانية
+اسرائيل	إسرائيل
+امريكا	أمريكا
+اوروبا	أوروبا
+افريقيا	أفريقيا
+اسيا	آسيا
+اكتوبر	أكتوبر
+اغسطس	أغسطس
+ابريل	أبريل
+ايلول	أيلول
+اذار	آذار
+ايار	أيار
+او	أو

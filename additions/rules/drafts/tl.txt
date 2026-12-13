@@ -1,0 +1,41 @@
+# Capitalize sentence-initial words, proper nouns (people, places, institutions), days of the week, months, and proper-noun derivatives (e.g., Pilipino). unknown
+# Preserve the apostrophe (kudlit) in contractions of pronouns and particles (e.g., ika'y, ako'y, sa'yo, 'di) and do not strip it. unknown
+# Do not automatically insert or remove Tagalog diacritics (tuldik: pahilis, paiwa, pakupya) in everyday typing, as they are optional and unaccented forms are standard. unknown
+# Preserve the special letter ñ/Ñ in Spanish-derived words and Philippine proper nouns (e.g., Malacañang, Parañaque, Niño). unknown
+# Hyphenate (gitling) full or partial root reduplications (e.g., araw-araw, sabi-sabi), prefix + proper noun (e.g., taga-Maynila), and consonant-final prefix + vowel-initial root (e.g., mag-isa, pang-alis). unknown
+# Keep established fused compounds unhyphenated (e.g., hatinggabi) and do not split them. unknown
+# Never auto-change "ng" to "nang" or vice versa, and never auto-change homographs (e.g., bata, basa, makati, linggo) based on assumed stress or capitalization. unknown
+# Keep "ng" as a single digraph/word unit and do not split it into separate letters. unknown
+pilipinas	Pilipinas
+maynila	Maynila
+tagalog	Tagalog
+filipino	Filipino
+malacanang	Malacañang
+paranaque	Parañaque
+quezon	Quezon
+davao	Davao
+cebu	Cebu
+iloilo	Iloilo
+baguio	Baguio
+ikay	ika'y
+akoy	ako'y
+tayoy	tayo'y
+kayoy	kayo'y
+kamiy	kami'y
+siyay	siya'y
+lunes	Lunes
+martes	Martes
+miyerkules	Miyerkules
+huwebes	Huwebes
+biyernes	Biyernes
+enero	Enero
+pebrero	Pebrero
+marso	Marso
+abril	Abril
+hunyo	Hunyo
+hulyo	Hulyo
+agosto	Agosto
+setyembre	Setyembre
+oktubre	Oktubre
+nobyembre	Nobyembre
+disyembre	Disyembre

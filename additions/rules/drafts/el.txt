@@ -1,0 +1,88 @@
+# Monotonic orthography: words of two or more syllables take exactly one tonos (acute accent) on the stressed vowel; monosyllables take no tonos except distinguishing pairs (e.g. ή, πού, πώς). unknown
+# Capitalization: capitalize proper nouns, days of the week, months, and holidays, but keep languages and nationality adjectives lowercase; all-uppercase words omit tonos except isolated Ή. unknown
+# Initial capital vowel: when a word starts with a stressed capital vowel, the tonos is placed to its left (e.g. Έλληνας, Όχι). unknown
+# Dialytika (diaeresis): place ¨ on ι or υ (ϊ, ϋ) when pronounced separately from a preceding vowel, or combined with tonos (ΐ, ΰ) when stressed. unknown
+# Final sigma: use ς exclusively at the end of a word (including before punctuation) and σ everywhere else (initial or medial). unknown
+# Elision and aphaeresis: use an apostrophe (’) when a vowel is dropped between words (e.g. σ’ αυτό, απ’ εδώ, θα ’ρθω). unknown
+# Word joining: never auto-split or auto-join valid compound words or elided prepositional phrases, as spacing changes meaning or grammar. unknown
+# Never auto-change: do not auto-change monosyllabic minimal pairs (που/πού, πως/πώς, η/ή) or valid enclitic stress shifts without context. unknown
+καλημερα	καλημέρα
+καληνυχτα	καληνύχτα
+ευχαριστω	ευχαριστώ
+παρακαλω	παρακαλώ
+συγγνωμη	συγγνώμη
+ανθρωπος	άνθρωπος
+ελλαδα	Ελλάδα
+αθηνα	Αθήνα
+θεσσαλονικη	Θεσσαλονίκη
+ελληνικα	ελληνικά
+αγγλικα	αγγλικά
+σημερα	σήμερα
+αυριο	αύριο
+τωρα	τώρα
+εδω	εδώ
+εκει	εκεί
+γιατι	γιατί
+επειδη	επειδή
+ομως	όμως
+πολυ	πολύ
+λιγο	λίγο
+κατι	κάτι
+τιποτα	τίποτα
+ολοι	όλοι
+ολα	όλα
+αυτος	αυτός
+αυτη	αυτή
+αυτο	αυτό
+εγω	εγώ
+εσυ	εσύ
+εμεις	εμείς
+εσεις	εσείς
+ειναι	είναι
+εχω	έχω
+εχει	έχει
+εχεις	έχεις
+εχουμε	έχουμε
+εχετε	έχετε
+εχουν	έχουν
+κανω	κάνω
+κανει	κάνει
+θελω	θέλω
+θελει	θέλει
+μπορω	μπορώ
+μπορει	μπορεί
+πρεπει	πρέπει
+ξερω	ξέρω
+ξερει	ξέρει
+παω	πάω
+λεω	λέω
+βλεπω	βλέπω
+ακουω	ακούω
+μιλαω	μιλάω
+αγαπω	αγαπώ
+σπιτι	σπίτι
+νερο	νερό
+ψωμι	ψωμί
+φαγητο	φαγητό
+χρηματα	χρήματα
+δουλεια	δουλειά
+χρονος	χρόνος
+ημερα	ημέρα
+νυχτα	νύχτα
+πρωι	πρωί
+βραδυ	βράδυ
+ονομα	όνομα
+τηλεφωνο	τηλέφωνο
+μηνυμα	μήνυμα
+ερωτηση	ερώτηση
+απαντηση	απάντηση
+προβλημα	πρόβλημα
+βοηθεια	βοήθεια
+καλη	καλή
+καλο	καλό
+ωραια	ωραία
+ωραιο	ωραίο
+μεγαλο	μεγάλο
+μικρο	μικρό
+καινουργιο	καινούργιο
+παλιο	παλιό

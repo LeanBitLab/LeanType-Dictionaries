@@ -1,0 +1,8 @@
+# Georgian (Mkhedruli) is unicameral and has no grammatical capitalization for sentences or proper nouns, so autocorrect must never auto-capitalize word-initial letters. unknown
+# Mtavruli (Georgian Extended) is an all-caps display style applied only to entire words or headings, never to single initial letters, and must not be auto-applied. unknown
+# Standard Georgian orthography uses no apostrophes; apostrophes appear only in Latin romanization for ejective consonants and must never be inserted into Georgian script. unknown
+# Standard Georgian uses no diacritics, accents, macrons, or vowel-length marks over any letter. unknown
+# Coordinate compounds (such as family pairs or reduplicated stems) and prefixes like ვიცე- or ვაი- are hyphenated, while derived forms drop the hyphen and join solidly. unknown
+# Single-concept compounds are written solidly as one word without spaces or hyphens. unknown
+# Modern Mkhedruli is strictly phonemic with 33 dedicated letters; autocorrect must never merge or substitute distinct ejective and aspirated consonant letters. unknown
+# Autocorrect must never split or alter valid Georgian consonant clusters or auto-convert between Mkhedruli and Mtavruli. unknown

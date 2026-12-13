@@ -1,0 +1,23 @@
+# Macedonian uses the 31-letter Cyrillic alphabet including special letters ѓ, ќ, љ, њ, џ, and ѕ; never replace these with digraphs or other Cyrillic letters unknown
+# Sentence-initial words, personal names, ethnic/national demonyms (e.g., Македонец), and multi-word geographic names capitalize each non-function word, while city demonyms (e.g., скопјанец) stay lowercase unknown
+# Titles of works, institutions, and events capitalize only the first word and any proper nouns inside them, not every word unknown
+# The grave accent is used exclusively on сѐ (everything), ѝ (to her), and нè (us) to distinguish homographs, and must transfer to capitals (Ѐ, Ѝ) when capitalized unknown
+# Never auto-change се to сѐ, и to ѝ, or не to нè, because all three unaccented forms are valid high-frequency Macedonian words unknown
+# An apostrophe (’) is required before initial or medial syllabic р (e.g., ’рбет, ’рж, за’ржи) and in certain dialectal/elided forms and proper names unknown
+# Never auto-join or auto-split clitics (се, си, го, ја, му, ѝ, нè, ве, ги) or negative/interrogative particles (не, ли, дали) unknown
+# Never auto-correct ѕ (Cyrillic dz) to Latin s or vice versa, as they are distinct characters with different Unicode code points unknown
+рбет	’рбет
+рбетен	’рбетен
+рбетник	’рбетник
+рж	’рж
+рѓа	’рѓа
+рѓоса	’рѓоса
+рѓосан	’рѓосан
+рчи	’рчи
+рчење	’рчење
+ржи	’ржи
+заржи	за’ржи
+рти	’рти
+ртење	’ртење
+македонија	Македонија
+скопје	Скопје

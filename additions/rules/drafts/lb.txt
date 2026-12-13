@@ -1,0 +1,24 @@
+# Capitalize all nouns, proper nouns, languages, days, months, and sentence starts (e.g., d'Haus, Lëtzebuergesch) unknown
+# Use apostrophes for elided definite articles d' (feminine/plural/neuter before nouns) and fixed contractions like z'iessen unknown
+# Preserve native diacritics ä, ë, é and loanword accents ö, ü, è, à, ç; do not strip them to plain ASCII unknown
+# Follow the N-Rule (Eifeler Regel): drop final -n/-nn before consonants except d, h, n, t, z, vowels, and punctuation; never auto-add or auto-remove -n without context unknown
+# Keep words ending in -in, -ioun, fixed nouns (Mann, Sonn), and proper names invariable under the N-Rule unknown
+# Do not auto-split or auto-join compound nouns or elided article-noun pairs like d'Kanner unknown
+# Never auto-change informal elided forms (e.g., 't, s') or dialectal spellings into formal ones without user confirmation unknown
+Letzebuerg	Lëtzebuerg
+letzebuerg	Lëtzebuerg
+Letzebuergesch	Lëtzebuergesch
+gett	gëtt
+emmer	ëmmer
+fennef	fënnef
+bessen	bëssen
+bleiwen	bléiwen
+Zait	Zäit
+zait	Zäit
+Addi	Äddi
+addi	Äddi
+drai	dräi
+veier	véier
+naischt	näischt
+meiglech	méiglech
+ziessen	z'iessen
