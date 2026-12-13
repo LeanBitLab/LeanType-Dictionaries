@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Write LICENSES/<lang>.md (sources and licences of each built dictionary) from what the build recorded. Facts only."""
-import glob, os
+import glob, os, sys
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.environ.get("LDICT_DATA") or os.path.expanduser("~/ldict-data")
 REPO = "https://codeberg.org/Helium314/aosp-dictionaries/src/branch/main/wordlists"
 def read(p): return open(p, encoding="utf-8").read().strip() if os.path.exists(p) else ""
-langs = sorted(os.path.basename(p)[:-9] for p in glob.glob(f"{D}/arms/*_mainfull"))
+langs = sys.argv[1:] or sorted(os.path.basename(p)[:-9] for p in glob.glob(f"{D}/arms/*_mainfull"))
+extra = dict(x.split("\t") for x in read(f"{D}/pipeline/extra_sources.tsv").split("\n") if x and not x.startswith("#"))
+SECOND = {"/wura/": "Castorini WURA passages (HuggingFace castorini/wura) | {} | Apache 2.0",
+          "/IndicCorpV2/": "AI4Bharat IndicCorpV2 (HuggingFace ai4bharat/IndicCorpV2) | {} | CC0"}
 missing = []
 for l in langs:
     name, gaps = read(f"{R}/ref/{l}.name"), read(f"{R}/ref/{l}.gaps")
@@ -12,8 +15,9 @@ for l in langs:
     rows = ["| C4 (allenai/c4), web text | word frequencies and word pairs | ODC-BY 1.0, Common Crawl terms of use |\n",
             "| Tatoeba sentences | testing, list of words in real use | CC BY 2.0 FR |\n"]
     if name.startswith("own-"):
-        rows.insert(0, wiki.format("the word list (words seen in both C4 and Wikipedia)"))
+        rows.insert(0, wiki.format("the word list (words seen in C4 and also in Wikipedia or a second source)" if l in extra else "the word list (words seen in both C4 and Wikipedia)"))
         base = "No third-party word list."
+        if l in extra: rows.insert(1, "| " + next(t for k, t in SECOND.items() if k in extra[l]).format("second check for the word list (word counts only, no text)") + " |\n")
         if os.path.exists(f"{R}/ref/{l}.offensive"): rows.append("| LDNOOBW word list | marks offensive words | CC BY 4.0 |\n")
     elif name:
         base = f"Word list: [{name}]({REPO}/{name}.source) from Helium314/aosp-dictionaries, source lists stated as CC BY 4.0."
