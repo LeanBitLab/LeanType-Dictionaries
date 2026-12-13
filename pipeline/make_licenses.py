@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Write LICENSES/<lang>.md (sources and licences of each built dictionary) from what the build recorded. Facts only."""
-import glob, os, sys
+import glob, os, re, sys
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.environ.get("LDICT_DATA") or os.path.expanduser("~/ldict-data")
 REPO = "https://codeberg.org/Helium314/aosp-dictionaries/src/branch/main/wordlists"
 def read(p): return open(p, encoding="utf-8").read().strip() if os.path.exists(p) else ""
@@ -8,6 +8,9 @@ langs = sys.argv[1:] or sorted(os.path.basename(p)[:-9] for p in glob.glob(f"{D}
 extra = dict(x.split("\t") for x in read(f"{D}/pipeline/extra_sources.tsv").split("\n") if x and not x.startswith("#"))
 SECOND = {"/wura/": "Castorini WURA passages (HuggingFace castorini/wura) | {} | Apache 2.0",
           "/IndicCorpV2/": "AI4Bharat IndicCorpV2 (HuggingFace ai4bharat/IndicCorpV2) | {} | CC0"}
+def case_list(flag):   # the languages build_lang.sh sets this flag for
+    return re.search(rf"in ([\w|]+)\) {flag}=1", read(f"{D}/pipeline/build_lang.sh"))[1].split("|")
+WIKIONLY, NOWIKI = case_list("wikionly"), case_list("nowiki")
 missing = []
 for l in langs:
     name, gaps = read(f"{R}/ref/{l}.name"), read(f"{R}/ref/{l}.gaps")
@@ -23,6 +26,11 @@ for l in langs:
         base = f"Word list: [{name}]({REPO}/{name}.source) from Helium314/aosp-dictionaries, source lists stated as CC BY 4.0."
     else:
         base = "Word list: TO CHECK (the build did not record which list was used)."; missing.append(l)
+    if l in WIKIONLY:   # not built from C4: the article text is the corpus
+        rows = [r for r in rows if not r.startswith(("| C4 ", "| Wikipedia (word counts only")) or ("Wikipedia" in r and "gap" in r)]
+        if l not in NOWIKI:
+            rows.insert(0, "| Wikipedia article text (counts only, no text) | {} | CC BY-SA 4.0 |\n".format(
+                "the word list, word frequencies and word pairs" if name.startswith("own-") else "word frequencies and word pairs"))
     if "_" in l: rows.insert(0, f"| Hunspell dictionaries (wooorm/dictionaries) | yes/no checks to swap regional spellings; no words copied | see that repository, per language |\n")
     if gaps: rows.append(wiki.format("extra frequent words the list lacked"))
     if os.path.exists(f"{R}/hunspell/{l}.dic"): rows.append("| Hunspell dictionary (wooorm/dictionaries) | yes/no check when removing English words; no words copied | see that repository, per language |\n")
