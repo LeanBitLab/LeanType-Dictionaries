@@ -1,0 +1,37 @@
+# Hausa Boko orthography uses hooked letters (ɓ, ɗ, ƙ, and ƴ in Niger) which are phonemically distinct from plain b, d, k, y; never auto-replace plain b, d, k, y with hooked letters when the plain form is a valid word. unknown
+# Capitalize only the first letter of sentence-initial words, proper nouns, and digraphs (e.g., Shiga, Tsaya, 'Yanci). unknown
+# The apostrophe (') marks a word-medial glottal stop (e.g., jama'a, addu'a) or the glottalized semivowel 'y in Nigerian Hausa; never insert a word-initial apostrophe before vowels. unknown
+# Standard Hausa orthography does not mark grammatical tone or vowel length with accents or diacritics in everyday writing; do not auto-add tone or length marks. unknown
+# Genitive linkers (-n for masculine/plural, -r for feminine) attach directly to the preceding noun (e.g., motar Amina), while independent prepositions (a, da, na, domin) remain separate words. unknown
+# Never auto-change valid plain-ASCII words into hooked-letter or apostrophe forms when both are real words (e.g., bara vs ɓara, karya vs ƙarya, ya vs 'ya). unknown
+addua	addu'a
+jamaa	jama'a
+raayi	ra'ayi
+maaikata	ma'aikata
+muamala	mu'amala
+shaawa	sha'awa
+taaddanci	ta'addanci
+laakari	la'akari
+naura	na'ura
+waazi	wa'azi
+kidaa	kida'a
+sanaa	sana'a
+tabaa	taba'a
+gaskiyaa	gaskiya'a
+sharia	shari'a
+aluma	al'umma
+aladu	al'adu
+alada	al'ada
+dabi'a	ɗabi'a
+dakii	ɗaki
+karfi	ƙarfi
+kasa	ƙasa
+kofa	ƙofa
+kungiya	ƙungiya
+kwalwa	ƙwalwa
+kwai	ƙwai
+yanci	'yanci
+yancin	'yancin
+yan	'yan
+yar	'yar
+ya'ya	'ya'ya

@@ -1,0 +1,18 @@
+# Capitalize the first word of a sentence and proper nouns (people, places, organizations, titles), but keep weekdays, months, languages, and nationalities lowercase (e.g., esmaspäev, jaanuar, eesti keel). unknown
+# Treat õ, ä, ö, ü, š, and ž as distinct letters of the Estonian alphabet rather than optional accents on base letters. unknown
+# Use an apostrophe (’) when inflecting foreign proper names or loanwords whose written ending does not match their pronunciation (e.g., Skype’i, Versailles’ rahu, show’ga). unknown
+# Follow compound-word joining rules: noun + noun expressing type or kind is written together (e.g., vesiveski), while genitive modifiers expressing ownership or relation are written separately (e.g., vaiba puhastamine). unknown
+# Write geographical generic terms together with the name stem (e.g., Emajõgi, Lasnamägi) unless the modifier is a separately inflected adjective or genitive noun (e.g., Suur Munamägi). unknown
+# Never auto-capitalize adjectives or language/nationality words derived from proper nouns (e.g., eesti, tallinlane) as they are lowercase in Estonian. unknown
+# Never auto-correct short ASCII words that are valid Estonian words in their own right (e.g., too, ohtu, saar, oli, kool, noor, suu, aga, kas, kus) into diacritic forms. unknown
+aitah	aitäh
+tanan	tänan
+opetaja	õpetaja
+opilane	õpilane
+ulikool	ülikool
+uhiskond	ühiskond
+sunnipaev	sünnipäev
+oopaev	ööpäev
+sokolaad	šokolaad
+tallinn	Tallinn
+tartu	Tartu

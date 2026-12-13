@@ -1,0 +1,20 @@
+# Capitalization: capitalize sentence starts, proper nouns, days of the week, months, official holidays, and religious terms such as Allah and Al-Quran; capitalize the divine pronouns -Nya, -Mu, and -Ku after a hyphen. unknown
+# Apostrophes: do not use apostrophes for possession or plurals; modern standard Malay omits historical Arabic-origin apostrophes (e.g., rakyat, Jumaat, Quran) and restricts apostrophes to informal contractions like 'kan or 'lah. unknown
+# Accents and diacritics: standard modern Malay uses the 26 basic ISO Latin letters without accents or diacritics; optional marks on e (é or ê) appear only in dictionaries or pedagogical texts and must not be forced in normal typing. unknown
+# Hyphens and word joining: use a hyphen to join reduplicated words (e.g., anak-anak), to attach prefixes to capitalized proper nouns (e.g., anti-Rusia, pro-Malaysia), and to attach suffixes or prefixes to numerals (e.g., ke-17, 50-an). unknown
+# Prepositions vs prefixes: keep the locative prepositions di and ke separate from the following noun (e.g., di rumah, ke sekolah), but join the passive prefix di- and noun/numeral prefix ke- directly to the root word (e.g., dimakan, kedua). unknown
+# Never auto-change: do not auto-insert English-style possessive apostrophes, do not auto-add diacritics to the letter e, and do not blindly merge or split di/ke without syntactic context. unknown
+allah	Allah
+malaysia	Malaysia
+isnin	Isnin
+selasa	Selasa
+khamis	Khamis
+jumaat	Jumaat
+sabtu	Sabtu
+januari	Januari
+februari	Februari
+ogos	Ogos
+september	September
+oktober	Oktober
+november	November
+disember	Disember

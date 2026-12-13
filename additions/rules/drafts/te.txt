@@ -1,0 +1,8 @@
+# Capitalization: Telugu is a unicameral abugida with no uppercase or lowercase letters, so autocorrect must never apply capitalization. unknown
+# Apostrophes: Telugu does not use apostrophes for possession or contractions; it attaches vibhakti case suffixes directly to words, so never insert apostrophes. unknown
+# Vowel signs (matras): Dependent vowel signs (guninthalu) attach to consonants in logical order after the base consonant; never strip or swap short and long matras. unknown
+# Virama and conjuncts: The virama (pollu, U+0C4D) suppresses the inherent vowel or forms consonant clusters (vattulu); never auto-remove it or alter conjuncts. unknown
+# Nasalization and breath marks: Anusvara (sunna, U+0C02), candrabindu (U+0C01), and visarga (U+0C03) are distinct orthographic marks that must be preserved. unknown
+# Word joining and sandhi: Vibhakti suffixes and sandhi compounds join without spaces; do not split attached case markers or force casual spoken forms into formal sandhi. unknown
+# Never auto-change: Do not auto-correct proper nouns, English loanwords, or colloquial/dialectal (vyavaharika) verb endings into unrelated dictionary words. unknown
+# Punctuation: Modern Telugu uses standard Western punctuation (comma, period, question mark) and spaces between words; preserve user-typed punctuation. unknown

@@ -1,0 +1,7 @@
+# Korean Hangul is unicameral with no uppercase or lowercase letters, so auto-capitalization must never be applied. https://www.korean.go.kr
+# Hangul does not use apostrophes, accents, or diacritics; individual jamo are composed into square syllable blocks. https://www.korean.go.kr
+# Spaces separate eojeol (lexical units), while particles (josa) must attach directly to the preceding noun without a space. https://www.korean.go.kr
+# Dependent nouns (e.g., 수, 것) require a space before them, whereas auxiliary verbs may be spaced or attached depending on usage. https://www.korean.go.kr
+# Compound nouns representing a single concept are written joined without spaces, but ambiguous compounds or optional auxiliary spacing must not be aggressively auto-changed. https://www.korean.go.kr
+# Punctuation combines Western marks (., ?, !) with Korean conventions such as ~ for ranges and corner brackets (「 」, 『 』). unknown
+# Never auto-convert between South Korean (Hangeul Matchumbeop) and North Korean (Joseonmal Gyubeomjip) spelling standards. unknown

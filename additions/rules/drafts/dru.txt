@@ -1,0 +1,7 @@
+# Rukai uses a Latin-based official orthography established by Taiwan's Council of Indigenous Peoples with six main dialects (Budai, Maga, Mantauran, Tanan, Tona, Labuan). unknown
+# Preserve the apostrophe (') as a phonemic letter representing the glottal stop and morpheme/clitic boundaries; never strip or auto-replace it with a space. unknown
+# Preserve digraphs (dr, tr, hr, dh, th, lr, ng) as single phonemic units; never split them or alter their consonant combinations. unknown
+# Preserve special vowel letters and diacritics used in specific dialects, such as ɨ (high central vowel) and é, without stripping marks to plain ASCII. unknown
+# Do not auto-capitalize mid-word letters or force standard capitalization rules onto dialectal or cliticized forms that use apostrophes. unknown
+# Do not auto-join or auto-split words around clitics or echo vowels, as dialectal conventions vary on whether echo vowels are written. unknown
+# Never auto-correct dialectal variants (such as b vs. v in Mantauran) into another dialect's spelling. unknown

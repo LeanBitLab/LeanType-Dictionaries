@@ -1,0 +1,7 @@
+# Kaitag (xdq) has no single standardized official orthography; speakers use either Dargwa/Russian Cyrillic or modern community-developed Cyrillic (e.g., Urssivar) https://en.wikipedia.org/wiki/Kaitag_language
+# Modern Kaitag Cyrillic uses 24 base Russian letters (excluding ё, ф, щ, ъ, ы, ь, э, ю, я) plus 6 extended letters (ә, ғ, ҡ, ҳ, һ, ӏ) and 12 digraphs https://urssivar.com
+# The palochka (ӏ) is used both as a standalone letter for the glottal stop and in digraphs to mark ejective consonants (e.g., пӏ, тӏ, кӏ) and must not be auto-corrected to I, 1, or l https://urssivar.com
+# Geminate (doubled) consonants are phonemic and written as doubled letters; autocorrect must never collapse doubled consonants into single letters https://urssivar.com
+# Extended Cyrillic letters (ә, ғ, ҡ, ҳ, һ) represent distinct vowel, uvular, pharyngeal, and glottal phonemes and must not be auto-replaced with standard Russian letters https://urssivar.com
+# Standard Cyrillic sentence-initial and proper-noun capitalization rules apply, though palochka (ӏ) is often invariant in case https://en.wikipedia.org/wiki/Kaitag_language
+# Because Kaitag is unstandardized with competing Cyrillic conventions (traditional Dargwa-style vs. modern Urssivar), no single-word autocorrect replacements are safe https://en.wikipedia.org/wiki/Kaitag_language

@@ -1,0 +1,7 @@
+# Capitalize the first word of a sentence, proper nouns, and acronyms, using uppercase Ө and Ү when words begin with them https://toli.gov.mn/
+# Preserve the distinct Cyrillic vowels Ө/ө and Ү/ү; never auto-replace them with О/о or У/у unless dictionary-verified https://toli.gov.mn/
+# Standard Mongolian Cyrillic uses no apostrophes or diacritical accents; do not insert apostrophes or accent marks into words https://toli.gov.mn/
+# Preserve soft sign (ь) and hard sign (ъ) as palatalization and separation markers; do not strip or swap them arbitrarily https://toli.gov.mn/
+# Respect vowel harmony (back А, О, У, Я, Ё, Ю vs. front Э, Ө, Ү, with neutral И) when suggesting native word forms and suffixes https://toli.gov.mn/
+# Attach agglutinative suffixes directly to stems without inserting spaces or hyphens https://toli.gov.mn/
+# Never auto-change foreign loanwords to force vowel harmony, as loanwords are exempt from native harmony rules https://toli.gov.mn/

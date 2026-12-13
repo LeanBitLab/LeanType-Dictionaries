@@ -1,0 +1,8 @@
+# Capitalization: Bangla script is unicameral with no uppercase or lowercase letters, so autocorrect must never apply case transformations. unknown
+# Apostrophes: Apostrophes are not standard in formal Bangla and are only used rarely for poetic or colloquial contractions; never auto-insert or remove them. unknown
+# Diacritics (chandrabindu, anusvara, visarga): Nasalization (ঁ), anusvara (ং), and visarga (ঃ) are phonemic and semantically contrastive; never strip them. unknown
+# Hasanta and conjuncts: Hasanta (্) suppresses the inherent vowel and forms consonant conjuncts; never auto-remove hasanta or split valid conjuncts. unknown
+# Khanda ta: Khanda ta (ৎ) is a distinct syllable-final consonant form and must not be auto-converted to ত without exact dictionary confirmation. unknown
+# Word joining: Bound suffixes and enclitics (-টি, -টা, -গুলো) attach directly to nouns without a space, while postpositions must remain separate words. unknown
+# Vowel length and sibilants: Short vs. long vowel signs (ি/ী, ু/ূ) and sibilants (শ/ষ/স) follow Bangla Academy etymological rules and must not be swapped when both forms exist. unknown
+# Never auto-change: Never auto-correct proper nouns, foreign loanwords, or minimal pairs where removing or adding a diacritic yields another valid word. unknown

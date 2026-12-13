@@ -1,0 +1,6 @@
+# Capitalization: capitalize the first word of a sentence and proper nouns, noting that in Zulu proper nouns with a noun-class prefix (e.g. uMqhinga, iThekwini, isiZulu) the stem initial is capitalized while the prefix stays lowercase mid-sentence. unknown
+# Capitalization: at the start of a sentence or title, capitalize the initial letter of the full word (including its prefix) rather than only the stem. unknown
+# Apostrophes: used only to mark vowel elision between words in rapid or poetic speech; modern standard orthography prefers full words or conjunctive fusion without apostrophes. unknown
+# Diacritics: standard written Zulu uses only the 26 plain Latin letters with no accents, macrons, or other diacritics (tone and length marks appear only in linguistic/dictionary texts). unknown
+# Word joining: Zulu is conjunctive, so subject concords, tense markers, object markers, and verb/noun stems must be joined into single words and never auto-split. unknown
+# Never auto-change: do not strip or alter click consonants (c, q, x) or digraphs/trigraphs, and do not auto-insert apostrophes into fused conjunctive forms. unknown

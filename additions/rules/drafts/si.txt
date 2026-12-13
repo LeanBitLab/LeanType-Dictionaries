@@ -1,0 +1,7 @@
+# Capitalization: Sinhala is a unicameral abugida with no uppercase or lowercase letters, so autocorrect must never apply case-folding or auto-capitalization. unknown
+# Apostrophes: Native Sinhala orthography does not use apostrophes; they appear only in occasional foreign transliterations and should not be inserted automatically. unknown
+# Vowel signs (pili): Dependent vowel diacritics attach to consonants to modify the inherent short "a" vowel, with positional shape changes on letters like ර and ළ. unknown
+# Virama (al-lakuna): U+0DCA suppresses a consonant's inherent vowel and remains visible by default in consonant clusters rather than forming automatic ligatures. unknown
+# Word joining and conjuncts: Zero-Width Joiner (ZWJ, U+200D) after al-lakuna induces optional conjunct ligatures (bandi akuru), while ZWNJ (U+200C) prevents ligature formation. unknown
+# Never auto-change: Do not auto-convert between split virama forms and ZWJ conjuncts, as both are valid in modern Sinhala orthography. unknown
+# Never auto-change: Do not auto-replace between native (Elu) and Sanskrit/Pali (Misra) letters such as dental vs. retroflex (න/ණ, ල/ළ) or unaspirated vs. aspirated consonants, as these distinguish meanings. unknown

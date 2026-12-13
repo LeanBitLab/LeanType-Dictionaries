@@ -1,0 +1,14 @@
+# Capitalization follows standard sentence-initial and proper-noun rules, without auto-capitalizing common nouns or clitics unknown
+# Apostrophes mark frequent elisions with articles, prepositions, and clitics (e.g., l'albor, d'l'eva, a l'ha) and must not be stripped or split unknown
+# The letter ë (schwa) is a distinct vowel letter, never takes an accent mark, and triggers geminate pronunciation of a following single intervocalic consonant unknown
+# The letter ò is a distinct alphabet letter representing open-o, while ó is rarely used for a closed u-like sound unknown
+# Grave accents (à, è, ì, ò, ù) mark open vowels or irregular stress; acute é marks closed e unknown
+# Words ending in a consonant default to final-syllable stress and words ending in a vowel default to penultimate stress; accents are written only when breaking these rules or for disambiguation unknown
+# Hyphens link enclitic pronouns to verbs (e.g., firma-lo) and appear in nasal n- spellings, so hyphens must not be auto-replaced with apostrophes or spaces unknown
+# Never auto-change accented homophones or valid unaccented forms (e.g., fra vs frà, son vs sòn) or native single consonants into Italian-style doubles unknown
+piemonteis	piemontèis
+stember	stèmber
+lader	làder
+veder	véder
+puver	pùver
+America	América

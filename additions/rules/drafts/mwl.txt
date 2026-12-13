@@ -1,0 +1,12 @@
+# Capitalization follows Portuguese-style conventions: capitalize sentence beginnings and proper nouns, and do not auto-capitalize common nouns or language names like mirandés. https://en.wikipedia.org/wiki/Mirandese_language
+# Apostrophes are strongly discouraged in modern standard Mirandese; do not auto-insert apostrophes for spoken elisions across word boundaries. unknown
+# Acute (´) and circumflex (ˆ) accents mark lexical stress and open vs. closed vowel quality (á, é, í, ó, ú; â, ê, ô), and must be preserved when typed. unknown
+# Grave accent (`) is used for grammatical contractions such as à and às (preposition a + feminine article la/las). unknown
+# Tilde (~) is used on nasal vowels ã, õ, and ũ (e.g., ũa, algũa); do not auto-strip ũ to plain u. unknown
+# Cedilla (ç) represents /s/ before back vowels (a, o, u) and must not be auto-replaced with c or s. unknown
+# Digraphs lh (/ʎ/), nh (/ɲ/), and ch (/tʃ/) are standard Mirandese graphemes and must never be auto-split or altered. https://en.wikipedia.org/wiki/Mirandese_language
+# Do not auto-correct Mirandese-specific sibilants (z, s, c/ç), rising diphthongs (ie, uo without circumflex), or regional forms into Portuguese spellings. https://en.wikipedia.org/wiki/Mirandese_language
+lhengua	lhéngua
+mirandes	mirandés
+algua	algũa
+cuncencia	cuncéncia

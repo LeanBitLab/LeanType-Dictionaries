@@ -1,0 +1,8 @@
+# Devanagari has no uppercase or lowercase distinction, so autocorrect must never apply auto-capitalization or case changes. unknown
+# Nepali Devanagari does not use apostrophes, so autocorrect must not insert English-style apostrophes. unknown
+# Nasalization uses chandrabindu (ँ) for native tadbhav words (e.g., गाउँ, आँखा) and shirbindu (ं) for Sanskrit tatsam words (e.g., संस्कृत). unknown
+# Halant (्) suppresses the inherent vowel in conjuncts and specific Sanskrit tatsam endings (e.g., विद्वान्, संसद्), while native consonant-final nouns omit it (e.g., घर). unknown
+# Native and assimilated words generally use short vowels (ह्रस्व इ/उ) at word endings, whereas Sanskrit tatsam words retain etymological vowel length. unknown
+# Sibilants श and ष are preserved in Sanskrit tatsam words (e.g., आकाश, विशेष), while native and loanwords generally use dental स. unknown
+# Case markers (ले, लाई, बाट, को, मा) and compounds are joined to the preceding word (पदयोग), while adjectives and auxiliary verbs stay separated (पदवियोग). unknown
+# Never auto-change valid hraswa/dirgha minimal pairs, chandrabindu vs. shirbindu, or add/remove halant on unfamiliar words. unknown

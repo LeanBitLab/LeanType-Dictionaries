@@ -10,8 +10,12 @@ inp, outdir, maxdocs = sys.argv[1], sys.argv[2], int(sys.argv[3])
 os.makedirs(outdir, exist_ok=True)
 TOK = re.compile(WORD + r"|[0-9]+|[.!?;:]+")  # any Unicode letters, inner apostrophes
 BREAK = set(list(".!?;:"))
+# web text labelled as one language holds pages of a neighbour in the same script; two of its common words mark such a page
+OTHER = {"am": {"ኣብ", "እዩ", "ናይ", "ድማ", "እዚ", "እያ", "እዮም", "ኣለዎ"}}.get(os.environ.get("LDICT_LANG"), set())
+def foreign(text):
+    return bool(OTHER) and sum(w in OTHER for w in re.findall(WORD, text)) >= 2
 outs = {k: open(os.path.join(outdir, k + ".txt"), "w") for k in ("train", "dev", "test")}
-seen = set(); caps = collections.defaultdict(lambda: [0, 0]); ndocs = 0; ntok = 0; ndup = 0
+nforeign = 0; seen = set(); caps = collections.defaultdict(lambda: [0, 0]); ndocs = 0; ntok = 0; ndup = 0
 def sentences(text):
     for line in text.split("\n"):
         cur = []; 
@@ -31,6 +35,7 @@ with open(inp) as f:
         if ndocs >= maxdocs: break
         ndocs += 1
         text = json.loads(line)["text"]
+        if foreign(text): nforeign += 1; continue
         h = zlib.crc32(text[:200].encode()) % 100
         split = "test" if h < 5 else "dev" if h < 10 else "train"
         for s in sentences(text):
@@ -49,4 +54,4 @@ for o in outs.values(): o.close()
 with open(os.path.join(outdir, "caps.tsv"), "w") as o:
     for w, (n, c) in caps.items():
         if n >= 3: o.write(f"{w}\t{n}\t{c}\n")
-print(f"DONE docs {ndocs} tokens {ntok} dups {ndup}")
+print(f"DONE docs {ndocs} tokens {ntok} dups {ndup}" + (f" other-language docs {nforeign}" if OTHER else ""))

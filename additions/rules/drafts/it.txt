@@ -1,0 +1,87 @@
+# Capitalize the first word of a sentence and proper nouns, but keep days of the week, months, languages, and nationalities lowercase unless sentence-initial. unknown
+# Preserve accent marks on uppercase letters (e.g. È, not E'). unknown
+# Use the grave accent on stressed final a, i, u (città, così, virtù) and open e/o (caffè, però, è). unknown
+# Use the acute accent on closed final e in compounds ending in -ché (perché, poiché, affinché, benché) and numbers ending in -tré (ventitré). unknown
+# Use the apostrophe for elision (l'amico, un'ora, d'oro) and for the truncation po' (from poco), never an accent (not pò). unknown
+# Do not insert an apostrophe after masculine un (un amico) or in qual è (truncation, not elision). unknown
+# Do not auto-accent homographs that are valid unaccented words without context (e.g. e/è, da/dà, la/là, si/sì, pero/però, faro/farò, cosi/così). unknown
+# Do not join or split words automatically when both forms exist; only correct unambiguous missing accents or apostrophes. unknown
+perche	perché
+perchè	perché
+poiche	poiché
+poichè	poiché
+affinche	affinché
+affinchè	affinché
+benche	benché
+benchè	benché
+nonche	nonché
+nonchè	nonché
+finche	finché
+finchè	finché
+sicche	sicché
+sicchè	sicché
+purche	purché
+purchè	purché
+anziche	anziché
+anzichè	anziché
+pressoche	pressoché
+pressochè	pressoché
+giacchè	giacché
+citta	città
+piu	più
+gia	già
+puo	può
+cioe	cioè
+caffe	caffè
+virtu	virtù
+gioventu	gioventù
+schiavitu	schiavitù
+tiramisu	tiramisù
+laggiu	laggiù
+lassu	lassù
+quaggiu	quaggiù
+quassu	quassù
+lunedi	lunedì
+martedi	martedì
+mercoledi	mercoledì
+giovedi	giovedì
+venerdi	venerdì
+universita	università
+qualita	qualità
+quantita	quantità
+possibilita	possibilità
+realta	realtà
+verita	verità
+liberta	libertà
+societa	società
+attivita	attività
+difficolta	difficoltà
+facolta	facoltà
+velocita	velocità
+capacita	capacità
+sarò	sarò
+saro	sarò
+andro	andrò
+andra	andrà
+verra	verrà
+avra	avrà
+avro	avrò
+dovra	dovrà
+dovro	dovrò
+potra	potrà
+potro	potrò
+vorra	vorrà
+vorro	vorrò
+staro	starò
+stara	starà
+daro	darò
+dara	darà
+ventitre	ventitré
+trentatre	trentatré
+quarantatre	quarantatré
+cinquantatre	cinquantatré
+sessantatre	sessantatré
+settantatre	settantatré
+ottantatre	ottantatré
+novantatre	novantatré
+pò	po'

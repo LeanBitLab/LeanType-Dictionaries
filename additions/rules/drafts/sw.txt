@@ -1,0 +1,18 @@
+# Capitalize the first word of a sentence and proper nouns (people, places), but keep days of the week, months, and the pronoun mimi lowercase mid-sentence. unknown
+# Never auto-capitalize mimi (I) mid-sentence, and never auto-capitalize days (jumatatu-jumapili) or months (januari-desemba) unless sentence-initial. unknown
+# Use the apostrophe in ng' to represent the velar nasal /ŋ/ (e.g. ng'ombe, ng'ambo, ng'oa); never auto-change valid plain ng words (/ŋg/, e.g. ngoma, ngazi, ngozi). unknown
+# Do not add diacritics or accents (acute, circumflex, macron, tilde) to Swahili vowels (a, e, i, o, u), as standard orthography uses no diacritics. unknown
+# Keep grammatical and noun-class prefixes fused to the stem as a single word (e.g. Mtanzania, Kiswahili), never splitting them with spaces or capitals. unknown
+# Preserve Swahili consonant digraphs (ch, dh, gh, kh, ny, sh, th) intact without splitting or altering them. unknown
+ngombe	ng'ombe
+ngambo	ng'ambo
+ngoa	ng'oa
+kungoa	kung'oa
+ngaa	ng'aa
+kungaa	kung'aa
+ngara	ng'ara
+kungara	kung'ara
+ngata	ng'ata
+kungata	kung'ata
+ngoka	ng'oka
+kungoka	kung'oka

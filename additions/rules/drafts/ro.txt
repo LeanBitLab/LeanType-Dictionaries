@@ -1,0 +1,36 @@
+# Romanian uses five diacritic letters: ă, â, î, ș, ț; ș and ț must use comma-below (U+0219, U+021B), never cedilla (U+015F, U+0163). unknown
+# Use î at the beginning or end of a word and in prefixed/compound words where the root begins with î (e.g., neînțeles), and â strictly inside words. unknown
+# Capitalize sentence beginnings and proper nouns; keep days of the week, months, seasons, languages, and nationalities lowercase. unknown
+# In multi-word proper names, capitalize major words but keep internal prepositions, conjunctions, and articles lowercase; in titles, capitalize only the first word and proper nouns. unknown
+# Use the hyphen (cratima) without surrounding spaces for clitic/pronoun attachments (s-a, las-o), elisions forming one syllable, and non-fused compounds. unknown
+# The apostrophe is rare and optional (mostly poetry or colloquial elisions like dom’le), except in hyphen+apostrophe for prefixed abbreviated years (ante-'89). unknown
+# Never auto-change words whose unaccented form is ambiguous between multiple real words (e.g., fata/fată/față/fața, peste/pește, viata/viață/viața). unknown
+# Never auto-capitalize common nouns, days, months, or languages, and never replace comma-below ș/ț with cedilla variants. unknown
+romania	România
+bucuresti	București
+multumesc	mulțumesc
+intrebare	întrebare
+inteleg	înțeleg
+incepe	începe
+inainte	înainte
+inapoi	înapoi
+impreuna	împreună
+intotdeauna	întotdeauna
+niciodata	niciodată
+cateodata	câteodată
+deocamdata	deocamdată
+bineinteles	bineînțeles
+aveti	aveți
+vorbesti	vorbești
+vorbeste	vorbește
+stiu	știu
+stii	știi
+stie	știe
+stim	știm
+stiti	știți
+paine	pâine
+maine	mâine
+caine	câine
+pamant	pământ
+cuvant	cuvânt
+cand	când

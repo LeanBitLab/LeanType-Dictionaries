@@ -1,0 +1,8 @@
+# Capitalization: Sentence-initial words and proper nouns are capitalized; native common nouns, pronouns, and particles are lowercase. unknown
+# Apostrophes: Used for contractions (omitted letters in rapid speech) and sometimes informally/regionally for glottal stops (e.g., tan'aw), though hyphens are standard for glottal stops. unknown
+# Accents and diacritics: Acute, grave, circumflex, and macron mark stress, glottal stops, and vowel length in dictionaries and textbooks, but are normally omitted in everyday and digital text. unknown
+# Alphabet and special letters: The core Cebuano alphabet uses 20 Latin letters including the digraph ng; borrowed letters (c, f, j, ñ, q, v, x, z) appear only in proper nouns, scientific terms, or unassimilated loanwords. unknown
+# Word joining and hyphens: Reduplicated roots, prefixes before vowels/proper nouns, and glottal stops after consonants (e.g., tan-aw) use hyphens; vowel-final words before the linker og often contract (e.g., dakong). unknown
+# Never auto-change: Do not automatically insert diacritics onto unaccented words, as unaccented spellings are standard in casual/digital writing and diacritics distinguish different words. unknown
+# Never auto-change: Do not alter u/o or i/e vowel choices in native words or loanwords, as u/o and i/e have specific positional/allophonic conventions and regional variation. unknown
+# Never auto-change: Do not strip or replace apostrophes or hyphens in contracted or glottal-stop forms (e.g., tan-aw, tan'aw), as they mark phonemic glottal stops or contractions. unknown

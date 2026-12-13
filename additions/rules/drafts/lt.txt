@@ -1,0 +1,78 @@
+# Capitalize the first word of a sentence, proper nouns, and only the first word (plus embedded proper nouns) of multi-word institutions, titles, and geographic names; days of the week and months remain lowercase. https://www.vlkk.lt
+# Capitalize diacritic letters as full uppercase forms (Ą, Č, Ę, Ė, Į, Š, Ų, Ū, Ž). https://en.wikipedia.org/wiki/Lithuanian_orthography
+# Preserve the 9 Lithuanian diacritic letters (ą, č, ę, ė, į, š, ų, ū, ž); never strip or substitute them with plain ASCII letters. https://en.wikipedia.org/wiki/Lithuanian_orthography
+# Do not insert stress or pitch-accent marks (acute, grave, tilde) in normal writing; they are used only in dictionaries and grammar texts. https://en.wikipedia.org/wiki/Lithuanian_orthography
+# Use an apostrophe only to attach Lithuanian inflectional endings to unadapted foreign names ending in a silent consonant letter, or to abbreviations/omitted sounds in poetry; never insert apostrophes into native words. https://www.vlkk.lt
+# Join true compound words (dūriniai) as one word, keeping doubled consonants at morpheme boundaries (e.g., pusseserė); keep free word combinations separate and use hyphens only for coordinate compounds or double surnames. https://www.vlkk.lt
+# Never auto-change valid Lithuanian words that differ only by diacritics (e.g., kasti 'to dig' vs. kąsti 'to bite') or case endings. https://www.vlkk.lt
+aciu	ačiū
+atsiprasau	atsiprašau
+prasau	prašau
+zinau	žinau
+nezinau	nežinau
+zinoma	žinoma
+zmogus	žmogus
+zmones	žmonės
+sirdis	širdis
+siandien	šiandien
+sekmes	sėkmės
+sestadienis	šeštadienis
+treciadienis	trečiadienis
+azuolas	ąžuolas
+zasis	žąsis
+zalia	žalia
+zalias	žalias
+ziema	žiema
+zvaigzde	žvaigždė
+saule	saulė
+menulis	mėnulis
+zeme	žemė
+jura	jūra
+upes	upės
+ezeras	ežeras
+miskas	miškas
+gele	gėlė
+paukstis	paukštis
+suo	šuo
+kate	katė
+grazus	gražus
+grazi	graži
+grazu	gražu
+lietuva	Lietuva
+lietuvos	Lietuvos
+vilnius	Vilnius
+vilniaus	Vilniaus
+kaunas	Kaunas
+kauno	Kauno
+klaipeda	Klaipėda
+siauliai	Šiauliai
+panevezys	Panevėžys
+kaledos	Kalėdos
+velykos	Velykos
+lietuviu	lietuvių
+masina	mašina
+lektuvas	lėktuvas
+laikrastis	laikraštis
+zurnalas	žurnalas
+daile	dailė
+svente	šventė
+meile	meilė
+laime	laimė
+dziaugsmas	džiaugsmas
+liudesys	liūdesys
+baime	baimė
+tikejimas	tikėjimas
+sazine	sąžinė
+samone	sąmonė
+sajunga	sąjunga
+ivadas	įvadas
+ieiti	įeiti
+iseiti	išeiti
+griztu	grįžtu
+grizti	grįžti
+siunciu	siunčiu
+siusti	siųsti
+skesti	skęsti
+drasa	drąsa
+dristi	drįsti
+testi	tęsti

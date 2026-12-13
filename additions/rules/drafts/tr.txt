@@ -1,0 +1,68 @@
+# Capitalization: Turkish distinguishes dotted İ/i from dotless I/ı, so lowercase i must capitalize to İ (never I) and I must lowercase to ı (never i) https://en.wikipedia.org/wiki/Turkish_orthography
+# Capitalization: Proper nouns (people, places, languages, nationalities) and specific dates (e.g. 29 Ekim) are capitalized, while generic month/day names are lowercase https://tdk.gov.tr
+# Apostrophes: Inflectional suffixes on proper nouns, abbreviations, and numbers are separated by an apostrophe (e.g. İstanbul'da, TDK'nin, 1923'te) https://tdk.gov.tr
+# Apostrophes: Never insert an apostrophe before derivational suffixes on proper nouns (e.g. Türkçe, Ankaralı) or after institution/organization names (e.g. Türk Dil Kurumundan) https://tdk.gov.tr
+# Accents: The circumflex (â, î, û) marks palatalized k/g/l before a/u in loanwords (e.g. dükkân, hikâye, kâğıt) and distinguishes homographs (e.g. kar vs kâr, hala vs hâlâ) https://tdk.gov.tr
+# Special letters: Autocorrect must restore Turkish-specific letters (ç, ğ, ı, ö, ş, ü) when the ASCII-only typed form is not a valid Turkish word https://en.wikipedia.org/wiki/Turkish_orthography
+# Word joining: Compound words and clitics (de/da, ki, mi) follow strict TDK spacing rules and must not be merged or split without syntactic context https://tdk.gov.tr
+# Never auto-change: Valid ASCII-only words that have circumflex or diacritic homographs (e.g. kar/kâr, hala/hâlâ, adet/âdet, resmi/resmî, is/iş) must never be auto-changed https://tdk.gov.tr
+tesekkur	teşekkür
+tesekkurler	teşekkürler
+gunaydin	günaydın
+gorusuruz	görüşürüz
+ozur	özür
+lutfen	lütfen
+turkce	Türkçe
+turkiye	Türkiye
+istanbul	İstanbul
+izmir	İzmir
+ankara	Ankara
+dukkan	dükkân
+hikaye	hikâye
+kagit	kâğıt
+katip	kâtip
+mahkum	mahkûm
+dergah	dergâh
+tezgah	tezgâh
+yadigar	yadigâr
+karargah	karargâh
+gavur	gâvur
+cocuk	çocuk
+cicek	çiçek
+ogretmen	öğretmen
+ogrenci	öğrenci
+arkadas	arkadaş
+kardes	kardeş
+gunes	güneş
+yagmur	yağmur
+dag	dağ
+sag	sağ
+cok	çok
+simdi	şimdi
+boyle	böyle
+guzel	güzel
+buyuk	büyük
+kucuk	küçük
+olcu	ölçü
+sarki	şarkı
+sehir	şehir
+ulke	ülke
+dunya	dünya
+yasam	yaşam
+calisma	çalışma
+basari	başarı
+mutlulugu	mutluluğu
+ozgurluk	özgürlük
+guven	güven
+saglik	sağlık
+egitim	eğitim
+kultur	kültür
+kac	kaç
+gec	geç
+kis	kış
+carsamba	çarşamba
+persembe	perşembe
+sali	salı
+subat	şubat
+agustos	ağustos
+eylul	eylül

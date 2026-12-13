@@ -1,0 +1,7 @@
+# Capitalization: Gujarati script has no uppercase or lowercase letters, so autocorrect must never apply case changes. unknown
+# Apostrophes: Gujarati does not use Latin apostrophes; the rare avagraha (ઽ) marks elided initial a in Sanskritized forms and should not be auto-inserted. unknown
+# Vowel marks and anusvara: Short/long vowel matras (િ/ી, ુ/ૂ) and anusvara (ં) carry grammatical and lexical meaning (including gender and number agreement) and must not be stripped or altered arbitrarily. unknown
+# Virama and conjuncts: The halant/virama (્) suppresses the inherent vowel to form conjunct consonants (jodakshara) and must be preserved. unknown
+# Word joining: Case suffixes (e.g., -માં, -થી, -નો, -ને) attach directly to nouns without spaces, whereas postpositions (e.g., સાથે, દ્વારા, માટે) and emphatic જ are written separately. unknown
+# Reduplication: Reduplicated and echo words (e.g., ઘર-ઘેર, વાતો-ચીતો) are joined with a hyphen and must not be split or unhyphenated. unknown
+# Never auto-change: Do not auto-change valid short/long vowel pairs (hrasva/dirgha), optional anusvara on verb/adjective endings, or loanword vowels (ઍ, ઑ) without context. unknown

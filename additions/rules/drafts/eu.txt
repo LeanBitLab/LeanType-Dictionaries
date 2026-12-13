@@ -1,0 +1,16 @@
+# Capitalization: sentence starts and proper nouns (people, places, institutions like Euskaltzaindia) are capitalized, while generic geographic terms (ibaia, mendia, museoa) and titles before names stay lowercase. unknown
+# Apostrophes: Euskaltzaindia abolished declension apostrophes; case suffixes attach directly to nouns and proper names without an apostrophe (e.g. Bizkaiko, Jonen, not Bizkai'ko). unknown
+# Apostrophes: apostrophe use is restricted to rare fixed contractions like t'erdi (in Agur t'erdi) and unadapted foreign names (e.g. O'Neil). unknown
+# Accents and diacritics: standard Basque (Euskara Batua) does not use written acute or grave accent marks for stress. unknown
+# Special letters: ñ is the only native letter with a diacritic in standard Basque; ü appears only in Zuberoan dialectal texts, not in Euskara Batua. unknown
+# Alphabet and digraphs: c, q, v, w, y are excluded from native Basque words, while dd, ll, rr, ts, tt, tx, tz are standard digraphs. unknown
+# Word joining: declension suffixes and articles attach directly to the stem without spaces or hyphens; compound words follow Euskaltzaindia dictionary forms. unknown
+# Never auto-change: valid Basque words with silent or aspirated h (e.g. haize, herri), dialectal forms, and unadapted foreign loanwords or names. unknown
+andereno	andereño
+euskaltzaindia	Euskaltzaindia
+donostia	Donostia
+bilbo	Bilbo
+gasteiz	Gasteiz
+irunea	Iruñea
+iruñea	Iruñea
+baiona	Baiona

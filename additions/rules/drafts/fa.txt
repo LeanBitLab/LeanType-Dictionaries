@@ -1,0 +1,25 @@
+# Persian has no uppercase or lowercase letters, so autocorrect must never apply capitalization rules. unknown
+# Use Persian Kaf (U+06A9 ک) and Persian Yeh (U+06CC ی) instead of Arabic Kaf (U+0643 ك) and Arabic Yeh (U+064A ي). https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFnwr39TbeEOn0yEISphx3VNvX06o43Le903v4n3EWWk9DQSHhTXsYZN7461HaYwKFdMAw3suNgWciogaehy_sRS8nyDt61f_DkXQQISZj70bwGUckkJkh2MaPXBcYNw5Li5a3H8MLJlgzxFdzK7QxWxEGZYjy6zx492igYNKuTMGMrJO6lNyU=
+# Separate imperfective verb prefixes می‌ (mi-) and نمی‌ (nemi-) from the verb stem using a Zero-Width Non-Joiner (ZWNJ, U+200C), never a full space or direct join. https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEUBtxHR3N4waeLBNN4vD9Vbvq_Sw8sZ8xf1bnmetgzlpqmoP4u1vR852WtAMMcqQPOoUkFJvnZWo2yNzGkIaxeUUrey_BwP-hBWNiq1J7nKKAvqgG13SIerHdeVAem9tQnVZblo316xmHviucTr6ml0p_9VKdJgQa8O1YsDe-08DkRklCM44_KdgO0qouGbLnUtislh68v7HNVO8aN_didV9eMoFLMrb7cb3OI3IDevg==
+# Separate the plural suffix ـها (-ha) from the preceding noun using a ZWNJ (U+200C), and use ZWNJ before the Ezafe ی after ها (e.g., خانه‌های). https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGZLnhTZ2jfC-584mXHA5cbnTDMdD-amefXkjX7pERQGTOm1cXvegtXZsGr1WGLkUYoOPKsADL0T6jW7gCccvysQL4D9gYwXgtG5lNZUhD9PAbFsGuIUilYFSGCgxRGrYcFZsAqoe__uXaDBfBtIVvlpDX4PnLBrnH-MhOHlSb_7ocyFTig9A==
+# Separate comparative and superlative suffixes تر (-tar) and ترین (-tarin) from adjectives using a ZWNJ (U+200C). https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFjTRDY2qnbVAHlPQyoqxupLmWk00kISOC8Dx4sUWgQdUJczuGBajdgyum39V0zB7tAUJuG0qORr1Md9KXcZEKaRyy4txL9Kb3hWCpIzhxoxjBXYUHOpFLPzB7TDWAv113XS0OaA8ZAXguyOgg7d2BFCtjFyV3kyRNzXWsy2eMNq1hPI-K5RIeAO85guETBD1MrmNyZAqRzQnR3AcRDn_3_BXTF6wZSzaHTXMuCMpn1be7sanAH2Tw6N1M=
+# Separate derivatives and compounds ending in silent ه (he) from suffixes like ـمند or second stems using a ZWNJ (U+200C). https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFx7ro0I8ZfRxwuSHFxJX8pzdI6A9qmhs7JbBUX-mQMFx57SDHcVMnLTxAC-ZpNYHpw0rcmLQ8cNhxr4ZWRzrZUWuO9ImwRt7KyvyfhuYRgSsDLdQT1oPiZfGTo5B2JEEUlX2qyK1DY7hD6hysJINL5Ye2395pmuDbHDItJ0topoM9IGZUJSP-_FbcXB7LcNGollkjmzaBtLR2L
+# Never auto-change valid ZWNJ-separated compounds into fully joined words or space-separated words, and never strip ZWNJ (U+200C). https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGVs-63s79JQGlvNaPxDOLuJtdupO6c928pIcA--6UJ7M9LFrdMBgZF_ZvxOfLkpsmnheflVkKnEbtVHMrRTZc8fGS01wQhJE1cn0A0dP0k3drI8NYT_gqyH3SKSHaxD9ZHJMIcZeSsQQ==
+میخواهم	می‌خواهم
+نمیخواهم	نمی‌خواهم
+میروم	می‌روم
+نمیروم	نمی‌روم
+میدانم	می‌دانم
+نمیدانم	نمی‌دانم
+میکنم	می‌کنم
+نمیکنم	نمی‌کنم
+میگویم	می‌گویم
+نمیگویم	نمی‌گویم
+کتابها	کتاب‌ها
+خانهها	خانه‌ها
+درختها	درخت‌ها
+بزرگتر	بزرگ‌تر
+پاکترین	پاک‌ترین
+برنامهنویس	برنامه‌نویس
+علاقهمند	علاقه‌مند
+بیسواد	بی‌سواد

@@ -1,0 +1,91 @@
+# Capitalize the first word of a sentence and proper nouns, but keep months, days of the week, nationalities, and languages lowercase. unknown
+# Capitalize Вы and Ваш only when politely addressing a single person in formal or business correspondence, never for plural address. unknown
+# Use the letter ё where mandatory to prevent ambiguity (e.g., всё vs. все, нёбо vs. небо) and in dictionaries or children's texts, though е is often accepted in general print. unknown
+# Never replace the hard sign (ъ) with an apostrophe (e.g., always write съезд and объём, never с'езд or об'ём). unknown
+# Use the apostrophe only in foreign names with particles (д’Артаньян, О’Нил) or to attach Russian endings to Latin-script words (e-mail’ом). unknown
+# Do not auto-change words that differ only by е/ё when both forms are valid Russian words (e.g., все/всё, небо/нёбо, узнаем/узнаём). unknown
+# Preserve the soft sign (ь) after sibilants (ж, ш, ч, щ) where grammatically required (e.g., feminine nouns like дочь vs. masculine меч). unknown
+# Hyphenate compound adjectives denoting shades of color or equal concepts (e.g., светло-зелёный), and never split an apostrophe, ъ, or ь from the preceding consonant. unknown
+еж	ёж
+ежик	ёжик
+елка	ёлка
+ерш	ёрш
+емкий	ёмкий
+еще	ещё
+причем	причём
+нипочем	нипочём
+черт	чёрт
+желтый	жёлтый
+черный	чёрный
+теплый	тёплый
+темный	тёмный
+тяжелый	тяжёлый
+дешевый	дешёвый
+зеленый	зелёный
+мед	мёд
+лед	лёд
+пес	пёс
+осел	осёл
+козел	козёл
+орел	орёл
+костер	костёр
+шатер	шатёр
+актер	актёр
+режиссер	режиссёр
+шофер	шофёр
+тренажер	тренажёр
+боксер	боксёр
+дирижер	дирижёр
+сапер	сапёр
+шахтер	шахтёр
+монтажер	монтажёр
+самолет	самолёт
+вертолет	вертолёт
+пулемет	пулемёт
+гранатомет	гранатомёт
+звезды	звёзды
+слезы	слёзы
+береза	берёза
+черемуха	черёмуха
+ребенок	ребёнок
+теленок	телёнок
+котенок	котёнок
+цыпленок	цыплёнок
+пестрый	пёстрый
+твердый	твёрдый
+мертвый	мёртвый
+четкий	чёткий
+легкий	лёгкий
+полет	полёт
+отчет	отчёт
+расчет	расчёт
+учет	учёт
+прием	приём
+подъем	подъём
+объем	объём
+разъем	разъём
+проем	проём
+водоем	водоём
+наем	наём
+заем	заём
+съемка	съёмка
+ружье	ружьё
+белье	бельё
+жилье	жильё
+сырье	сырьё
+питье	питьё
+шитье	шитьё
+мытье	мытьё
+вранье	враньё
+старье	старьё
+зверье	зверьё
+воронье	вороньё
+дурачье	дурачьё
+тряпье	тряпьё
+гнилье	гнильё
+копье	копьё
+острие	остриё
+щетка	щётка
+россия	Россия
+москва	Москва
+санкт-петербург	Санкт-Петербург

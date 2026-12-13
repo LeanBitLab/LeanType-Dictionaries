@@ -1,0 +1,28 @@
+# Capitalization: sentence-initial and proper nouns are capitalized; days of the week (luns, martes), months (xaneiro), seasons, and languages/demonyms (galego) remain lowercase; capitals keep all accents and diacritics (África, Óscar) unknown
+# Apostrophe: not used in standard modern Galician for vowel elision; contractions are written as single words (do, na, deste, naquel) instead unknown
+# Apostrophe exceptions: permitted only when citing titles/headings after de or en (d'A Esmorga, n'Os Eoas) or to reproduce oral/dialectal speech in literary texts unknown
+# Accents: Galician uses only the acute accent (á, é, í, ó, ú), never grave or circumflex; stressed i/u next to another vowel take an accent to mark hiatus (lúa, aínda, saír) unknown
+# Diacritic accents: used on a small set of homophones to distinguish grammatical function (é vs e, á vs a, ó vs o) unknown
+# Special letters and marks: ñ (eñe) is a distinct letter of the Galician alphabet (mañá, fariña); diaeresis (ü) is used in güe/güi when u is pronounced (lingüística, bilingüe) unknown
+# Word joining: clitic pronouns attach to verbs without spaces (dixocho, darlle) and prepositions contract with articles and demonstratives (do, no, polo, deste) unknown
+# Never auto-change: valid unaccented/accented minimal pairs (e vs é, a vs á, o vs ó, pais vs país), proper names, or dialectal/literary apostrophe forms unknown
+tamen	tamén
+ninguen	ninguén
+alguen	alguén
+ainda	aínda
+sair	saír
+raiz	raíz
+baul	baúl
+arbore	árbore
+paxina	páxina
+dificil	difícil
+facil	fácil
+util	útil
+mobil	móbil
+caracter	carácter
+album	álbum
+rapido	rápido
+linguistica	lingüística
+bilingue	bilingüe
+Espana	España
+Coruna	Coruña

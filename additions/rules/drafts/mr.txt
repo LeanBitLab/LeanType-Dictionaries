@@ -1,0 +1,8 @@
+# Marathi uses Devanagari, a unicameral script with no capitalization (no uppercase or lowercase distinction). unknown
+# Apostrophes are not used in standard Marathi Devanagari orthography. unknown
+# Clear nasal sounds in native Marathi words must use the anusvara (ं) rather than half-nasal consonants, whereas Sanskrit tatsam words may use either anusvara or par-savarna nasals. https://mr.wikipedia.org/wiki/शुद्धलेखनाचे_नियम
+# Archaic or unnecessary anusvaras on words like हसणे, काही, कधी, and जेव्हा are dropped in modern standard Marathi. https://mr.wikipedia.org/wiki/शुद्धलेखनाचे_नियम
+# Halant/virama (्) forms conjunct consonants, while word-final halants in Sanskrit tatsam words like विद्वान and अर्थात are omitted in modern Marathi. https://mr.wikipedia.org/wiki/शुद्धलेखनाचे_नियम
+# Case suffixes (vibhakti pratyay) and postpositions (shabdayogi avyay) are joined directly to the preceding noun or pronoun stem without a space. unknown
+# Never auto-change valid par-savarna nasals in Sanskrit tatsam words to anusvara, and never auto-remove anusvaras that mark plural/oblique forms or distinguish meaning. https://mr.wikipedia.org/wiki/शुद्धलेखनाचे_नियम
+# Never auto-add word-final halants or archaic anusvaras to native Marathi words. unknown

@@ -1,0 +1,6 @@
+# Mansi uses the Cyrillic script consisting of the 33 Russian letters plus Ӈ/ӈ for the velar nasal [ŋ]. unknown
+# Vowel length is phonemic in Mansi and is marked with a macron (¯) above long vowels (e.g., а̄, е̄, ӣ, о̄, ӯ, ы̄, э̄, ю̄, я̄). unknown
+# Only Ӣ/ӣ and Ӯ/ӯ have precomposed Unicode code points; other long vowels use a base Cyrillic letter plus combining macron (U+0304), so autocorrect must preserve combining macrons. unknown
+# Never auto-strip or auto-insert macrons on vowels when both short and long forms are valid, as vowel length distinguishes word meanings. unknown
+# Never auto-replace Ӈ/ӈ with Н/н or the older digraph Нг/нг. unknown
+# Mansi does not use apostrophes as letters; standard Cyrillic capitalization applies to sentence starts and proper nouns. unknown

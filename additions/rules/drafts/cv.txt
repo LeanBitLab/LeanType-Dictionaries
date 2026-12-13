@@ -1,0 +1,6 @@
+# Chuvash uses the Russian Cyrillic alphabet plus four distinct letters (Ӑ ӑ, Ӗ ӗ, Ҫ ҫ, Ӳ ӳ); never strip their breves or descenders or replace them with а, е, с, у. unknown
+# Capitalize sentence-initial words and proper nouns (personal names, toponyms); keep days of the week, months, languages, nationalities (e.g., чӑваш чӗлхи), and the pronoun эпӗ lowercase unless sentence-initial. unknown
+# Apostrophes are not part of standard native Chuvash Cyrillic orthography; never insert apostrophes into native words. unknown
+# Preserve hyphens in compound geographical names, paired words, and Turkic reduplications; do not auto-join or split hyphenated compounds. unknown
+# Native Chuvash words and suffixes obey front/back vowel harmony (а, ӑ, у, ы vs. е, ӗ, ӳ, и); never auto-change a suffix vowel to the opposite harmony class. unknown
+# Established Russian loanwords retain Russian-specific letters (such as ф, ц, ж, щ, ъ) and spellings; never auto-convert them to native Chuvash phonemes. unknown

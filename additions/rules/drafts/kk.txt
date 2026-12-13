@@ -1,0 +1,11 @@
+# Capitalize the first word of a sentence, proper nouns (personal names, cities, countries like Қазақстан), and the first word of official titles and publications. unknown
+# Preserve the 9 Kazakh-specific Cyrillic letters (Ә, Ғ, Қ, Ң, Ө, Ұ, Ү, Һ, І) and their uppercase forms; never auto-replace them with Russian Cyrillic lookalikes (А, Г, К, Н, О, У, Х, И/Ы). unknown
+# Enforce vowel harmony (front vowels Ә, Е, Ө, Ү, І vs. back vowels А, О, Ұ, Ы) when suggesting suffixes or inflections. unknown
+# Do not use apostrophes in standard Kazakh Cyrillic orthography; do not insert apostrophes into native words. unknown
+# Keep compound words and agglutinative suffixes joined according to standard orthography; do not split suffixes from roots. unknown
+# Never auto-correct Russian or international loanwords (containing В, Ф, Х, Ц, Ч, Щ, Ъ, Ь, Э) into native Kazakh phonetic spellings. unknown
+# Never auto-change valid Kazakh words that differ only by a special letter (e.g., оң vs. он, ал vs. әл, қал vs. хал). unknown
+казакстан	Қазақстан
+қазақстан	Қазақстан
+кыргызстан	Қырғызстан
+озбекстан	Өзбекстан

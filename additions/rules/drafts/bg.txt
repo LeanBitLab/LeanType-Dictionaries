@@ -1,0 +1,12 @@
+# Capitalize sentence-initial words and proper nouns (people, countries, cities, rivers); in multi-word institution names capitalize only the first word and embedded proper nouns. unknown
+# Never auto-capitalize days of the week, months, nationalities, languages, titles, or the pronoun "аз" (I) mid-sentence. unknown
+# Use the grave accent on "ѝ" (U+045D) for the short dative/possessive pronoun "her" and certain imperative verb forms; never auto-change the conjunction "и" to "ѝ" or substitute "й". unknown
+# Do not auto-insert general stress marks, as stress is not marked in standard Bulgarian text except in dictionaries or to disambiguate homographs. unknown
+# Do not use apostrophes for possession; reserve apostrophes for foreign proper names (e.g., Д’Артанян, О’Лиъри) and poetic/dialectal elisions. unknown
+# Preserve hyphens in hyphenated compounds and titles (e.g., министър-председател) rather than merging or splitting them automatically. unknown
+# Never auto-change valid short forms or homographs (e.g., "и" vs "ѝ", "вàля" vs "валè") without context. unknown
+българия	България
+пловдив	Пловдив
+варна	Варна
+бургас	Бургас
+дунав	Дунав

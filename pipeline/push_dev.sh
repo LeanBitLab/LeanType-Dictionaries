@@ -8,7 +8,7 @@ for l in "$@"; do
   [ -s $m ] && [ -s $o.body ] || { echo "$l: not built" >&2; exit 1; }
   d=${l/_/-}; [ $l = en ] && d=en-US   # the app keeps US English in its own folder, which wins over "en"
   adb -s $S shell "mkdir -p $base/$d/ngram.dict" || exit 1
-  adb -s $S push $m $base/$d/main.dict >/dev/null && adb -s $S push $o.header $base/$d/ngram.dict/ngram.dict.header >/dev/null &&
+  adb -s $S push $m $base/$d/main_leantype_user.dict >/dev/null && adb -s $S push $o.header $base/$d/ngram.dict/ngram.dict.header >/dev/null &&
     adb -s $S push $o.body $base/$d/ngram.dict/ngram.dict.body >/dev/null || exit 1
   echo "pushed $l ($(stat -c %s $m) + $(stat -c %s $o.body) bytes)"
 done

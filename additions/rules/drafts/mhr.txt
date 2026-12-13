@@ -1,0 +1,7 @@
+# Meadow Mari uses the 36-letter Cyrillic alphabet including Ҥ ҥ, Ӧ ӧ, and Ӱ ӱ; never auto-replace these special letters with Н н, О о, or У у. unknown
+# Capitalize the first word of a sentence, direct quotations, and proper nouns (e.g. Марий Эл); uppercase Ҥ appears only in all-caps because /ŋ/ does not occur word-initially. unknown
+# No apostrophes are used in standard Meadow Mari orthography; use ъ and ь only where required by standard spelling. unknown
+# Attach the plural suffix -влак, certain enclitic particles, and coordinated compound words (йыгырмут-влак) with a hyphen; never auto-remove the hyphen or split them. unknown
+# Agglutinative case and derivational suffixes attach directly to the stem without spaces or hyphens. unknown
+# Suffixes follow partial vowel harmony with the root; never auto-change front/back vowel variants across word forms. unknown
+# Loanwords from Russian and other languages are adapted to Mari phonology and orthography; never auto-revert adapted spellings to Russian norms. unknown

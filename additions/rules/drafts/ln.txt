@@ -1,0 +1,8 @@
+# Capitalize the first word of sentences and proper nouns (such as Lingála, personal names, and place names) following standard Latin-script conventions. unknown
+# Use apostrophes for vowel elision when a word ending in a vowel precedes a word beginning with a vowel or when clitics/pronouns contract before verb roots. unknown
+# Formal Lingala uses seven vowels including the special letters ɛ (open-mid front) and ɔ (open-mid back), which distinguish word meanings from e and o. unknown
+# Tone marks (acute accent for high tone, circumflex for falling, caron for rising; low tone unmarked) are used in dictionaries and pedagogical texts but are normally omitted in everyday writing. unknown
+# Prenasalized consonant clusters (mb, nd, ng, nz, mp, nt, nk, ns) and digraphs (ny, gb, kp, sh) function as single phonological units and must not be split. unknown
+# Keep words separated rather than joining them unless standard elision with an apostrophe applies. unknown
+# Never auto-change e to ɛ, o to ɔ, or add tone diacritics automatically, because pairs like koko (elbow) vs kɔkɔ (grandparent) are both valid words. unknown
+# Never auto-correct informal ASCII spellings (e/o for ɛ/ɔ, or unmarked tones) when the typed form is already a valid Lingala word. unknown

@@ -1,0 +1,8 @@
+# Urdu has no uppercase or lowercase letters, so autocorrect must never apply capitalization. unknown
+# Native Urdu orthography does not use apostrophes; glottal stops and vowel glides use hamza (ء) or seated hamza (ئ، ؤ، أ). unknown
+# Short vowel diacritics (zabar, zer, pesh, tashdid, jazm) are normally omitted in standard Urdu text and must not be forcibly inserted. unknown
+# Alif maddah (آ) for long /ā/ and word-final noon ghunna (ں) for nasalization are distinct required letters, not optional marks. unknown
+# Zero-Width Non-Joiner (ZWNJ, U+200C) is used in compound words and suffixes to prevent cursive joining without adding a space. unknown
+# Right-joining-only letters (ا، آ، د، ڈ، ذ، ر، ڑ، ز، ژ، و، ے) naturally break cursive connection to the following letter. unknown
+# Urdu uses right-to-left punctuation: comma (،), question mark (؟), and full stop (۔), which should not be replaced with Latin equivalents. unknown
+# Autocorrect must never alter valid unvocalized words, remove ZWNJ boundaries in compounds, or merge separate words. unknown

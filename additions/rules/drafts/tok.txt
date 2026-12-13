@@ -1,0 +1,6 @@
+# Toki Pona (sitelen Lasina) uses only 14 plain Latin letters (a, e, i, o, u, p, t, k, s, m, n, l, j, w) with no diacritics or special letters. unknown
+# Regular Toki Pona words are always lowercase, even at the start of a sentence, so sentence-start auto-capitalization must be disabled. unknown
+# Only proper nouns/adjectives (names of people, places, languages, or brands) are capitalized on their first letter. unknown
+# Standard Toki Pona does not use apostrophes in native vocabulary or grammar. unknown
+# Words are written separately with spaces and must not be joined into compound words. unknown
+# Never auto-capitalize regular lowercase Toki Pona words or auto-correct them into words from other languages. unknown

@@ -1,0 +1,7 @@
+# Capitalization: Tamil script is unicameral with no uppercase or lowercase letters; never auto-capitalize words or sentences. unknown
+# Apostrophes: Tamil does not use apostrophes for possession or contractions; grammatical case suffixes attach directly to nouns. unknown
+# Pulli (virama): The dot mark (், U+0BCD) strips the inherent 'a' vowel to form a pure consonant; never auto-add or auto-remove it without lexical certainty. unknown
+# Vowel signs (matras): Dependent vowel signs attach to base consonants in logical Unicode order; never strip or normalize them away. unknown
+# Special letters: Preserve Grantha letters (ஜ, ஷ, ஸ, ஹ, க்ஷ, ஶ்ரீ) and āytam (ஃ) in loanwords and names; never auto-replace them with native Tamil letters. unknown
+# Word joining and sandhi: Hard consonants (க், ச், த், ப்) double between words only in specific grammatical contexts (vallinam mikum); never auto-join words or alter sandhi consonants blindly. unknown
+# Never auto-change: Spoken/colloquial Tamil spellings, proper nouns, and Tanglish or English loanwords written in Tamil script. unknown

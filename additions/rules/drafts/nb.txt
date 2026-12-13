@@ -1,0 +1,8 @@
+# Capitalize the first word of a sentence and proper nouns, but keep weekdays, months, languages, and nationalities lowercase. https://sprakradet.no/
+# In multi-word proper nouns, capitalize only the first element unless a later element is itself a proper noun. https://sprakradet.no/
+# Do not use an apostrophe before the genitive -s (e.g., EUs, TV 2s); use a trailing apostrophe only after words ending in s, x, or z (e.g., Vesaas'). https://sprakradet.no/
+# For lowercase initialisms or single letters, use an apostrophe or hyphen before endings (e.g., pc'en or pc-en). https://sprakradet.no/
+# Acute accents (e.g., idé, kafé, én) are optional in Norwegian Bokmål except in certain foreign-origin proper nouns (e.g., André), so never force-add accents to common words. https://sprakradet.no/
+# Write compound words as a single word without spaces (sammenskriving), avoiding English-style open compounds. https://sprakradet.no/
+# Use a hyphen in compounds with digits, symbols, or abbreviations (e.g., 15-åring, E-post) and for omitted shared elements (e.g., søn- og helligdager). https://sprakradet.no/
+# Never auto-replace æ, ø, å with ASCII digraphs or auto-change words like en/én, alle/allé, or for/fôr where both forms are valid words. https://sprakradet.no/

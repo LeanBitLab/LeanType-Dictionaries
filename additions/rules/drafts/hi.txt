@@ -1,0 +1,27 @@
+# Hindi uses the Devanagari script, which has no uppercase or lowercase letters, so autocorrect must never apply capitalization. https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH3Y34WYx6fB_oKveMbUrcaHJTbu6Z-k_33QINKEJfJCaYkaIBt6tLp0uYfGsTtxaSTs7hwQ3vlIoLVwVquT0pQy5NWogEyJifFO8xuzr8RYEt9TSFhn_ZZV_sUnI3bzNgMEkoTPl--C8PmCw01Tqk60y0iv63PB_dX87WSQswG8pzE4oOmgrI=
+# Hindi does not use apostrophes for possession; instead it uses separate postpositions (का, के, की) that must not be merged. https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFDpnd_xPoi-2eH35MKC2-d5XleAyKSM_4uj_KGOSROfEb9z8qKCbmjVmfSMx4U0ALsSD-kbnv8sz0wvMeOLT1DqV7EIjHj94MnC0A_7tGOYJzpXT51_xDBtFpUKb1f841ljEI=
+# Use chandrabindu (ँ) for nasalized vowels when no matra projects above the shirorekha, and anusvara (ं) when a matra (e.g. े, ै) occupies the space above it. https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGt-nSumJY7c-fBkQ33-sR1BHgVtLAuAXgp49FPwRguykjkI9Jf33pCSeso-3v0C4BX3DuDwQhOpsmpg6ooq7G_JMJCZqTEfUE3LZdMfhWRqZAW0WKIbAwgxuXI6w_g0_3-vhfetupWhTpaEB1uZnz-VUVA5h_Z0VrMYDS6mioSCUIrgsH3t057K-vVHYw=
+# Modern standard Hindi prefers anusvara (ं) over homorganic half-nasals (ङ, ञ, ण, न, म) before stops, though both forms exist in formal texts. https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFP1OgFMdzh3avfUMW39WQfRN6yOIFYTKwKXIYL5hkoAesz2HJDR8TgLlM_bJK_HQKfeForQmD-VVUgXHo-pnQmrP3rjAjkmFjjqtapmK9287dkBTf8E7LvoBadRcjKHInAHCM5HcmoCHalg7aFGXYb-PlrLMgYHKtlypTAivuGMq3HRA==
+# Nukta (़) marks borrowed sounds (क़, ख़, ग़, ज़, फ़) and native flaps (ड़, ढ़); autocorrect must not strip nukta where it distinguishes meaning (e.g. राज vs राज़). https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGI8MHtgLyPrMTyy8fdzXm9YXPMbBduojx95Dqs_jkBKUL_6PD4vwJY9DfqsjSOxUQTWMpUMpOEkt-cuhnWf8IglYGHfVnTfLp0VKDBuMmjsiiD59kVP0LMjsIJX9lf9bMa
+# Paired, opposite, or reduplicated words are joined with a hyphen (योजक चिह्न) with no spaces around it, while Sanskritic compounds (samasa/sandhi) are written as one word. https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEEy1kby-uJJcuhVM117a9P7gkWFeonENmW_WER3XC5Gbj-gT4u2X2JDuBoVkZ2Lzl8OwA03NT4bWqwFc6NOaP-HAJZ4ODWWsAcLqSZrxb00d8PoLOaKDn5uNFnSJ0tJjfx
+# Do not auto-change valid inflected forms that differ only by anusvara (e.g. है vs हैं) or nukta, as both are real words with distinct grammar or meaning. https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGI8MHtgLyPrMTyy8fdzXm9YXPMbBduojx95Dqs_jkBKUL_6PD4vwJY9DfqsjSOxUQTWMpUMpOEkt-cuhnWf8IglYGHfVnTfLp0VKDBuMmjsiiD59kVP0LMjsIJX9lf9bMa
+नही	नहीं
+मै	मैं
+हू	हूँ
+यहा	यहाँ
+वहा	वहाँ
+क्यो	क्यों
+क्योकि	क्योंकि
+पाच	पाँच
+गाँव	गाँव
+आख	आँख
+दात	दाँत
+चाद	चाँद
+साप	साँप
+मुह	मुँह
+बूद	बूँद
+ऊचा	ऊँचा
+काच	काँच
+टाग	टाँग
+आगन	आँगन
+अगूठी	अँगूठी
