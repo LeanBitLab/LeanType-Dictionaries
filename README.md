@@ -34,12 +34,13 @@ Packs from release v3 on include the emoji dictionary. LeanType installs it toge
 ## 🌍 Languages
 
 <!-- languages:start -->
-49 ready, 22 beta, 24 not released yet.
+49 ready, 24 beta, 23 not released yet.
 
 | language | status | version | words | coverage |
 |---|---|---|---|---|
 | Afrikaans | ✅ ready | v2 | 215,276 | 98.1% |
 | Akan | ⏳ not released yet | - | - | - |
+| Amharic | 🧪 beta | v1 | 352,733 | 94.6% |
 | Arabic | ✅ ready | v2 | 470,783 | 95.3% |
 | Armenian | ✅ ready | v1 | 138,827 | 96.7% |
 | Azerbaijani | 🧪 beta | v1 | 164,492 | 92.8% |
@@ -118,7 +119,7 @@ Packs from release v3 on include the emoji dictionary. LeanType installs it toge
 | Sinhala | ⏳ not released yet | - | - | - |
 | Slovak | ✅ ready | v2 | 741,971 | 98.8% |
 | Slovenian | ✅ ready | v2 | 1,184,390 | 98.3% |
-| Southern Sotho | ⏳ not released yet | - | - | - |
+| Southern Sotho | 🧪 beta | v1 | 96,956 | 93.3% |
 | Spanish | ✅ ready | v2 | 698,725 | 97.9% |
 | Swahili | 🧪 beta | v1 | 86,434 | 93.6% |
 | Swedish | ✅ ready | v2 | 1,129,239 | 99.5% |

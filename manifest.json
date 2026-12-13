@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "release": 8,
+ "release": 9,
  "languages": {
   "af": {
    "name": "Afrikaans",
@@ -20,6 +20,28 @@
      "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/af-full-v2.zip",
      "sha256": "55f872cc9de50c459bf55467754ecd0c64d3d02c99c23ec245101a8eb464bf62",
      "bytes": 3802099
+    }
+   }
+  },
+  "am": {
+   "name": "Amharic",
+   "locale": "am",
+   "version": 1,
+   "release": 9,
+   "status": "beta",
+   "coverage": 94.6,
+   "words": 352733,
+   "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/am.md",
+   "files": {
+    "lite": {
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v9/am-lite-v1.zip",
+     "sha256": "ae4825e72ccdad6e9fb87285c4f533dcebc4100c865c4ea532c9e54cbbdd9edf",
+     "bytes": 3216622
+    },
+    "full": {
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v9/am-full-v1.zip",
+     "sha256": "b8ca946b127ba165edf2596d35c84f37c0662f45177ce92176e28a4f5c323ed3",
+     "bytes": 4430911
     }
    }
   },
@@ -1301,6 +1323,28 @@
      "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v6/sr-full-v1.zip",
      "sha256": "b3bc49210f70440b963a21cbdb77d173ab6c9c2e0473f90fed7ae171cb19450f",
      "bytes": 3586960
+    }
+   }
+  },
+  "st": {
+   "name": "Southern Sotho",
+   "locale": "st",
+   "version": 1,
+   "release": 9,
+   "status": "beta",
+   "coverage": 93.3,
+   "words": 96956,
+   "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/st.md",
+   "files": {
+    "lite": {
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v9/st-lite-v1.zip",
+     "sha256": "de93cd0256744a566445953b2f3cd34fa6048e4beb97950bb223bfa5422fd5e5",
+     "bytes": 2124980
+    },
+    "full": {
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v9/st-full-v1.zip",
+     "sha256": "0d1f51fa145cc2ab86d041fa5f5a2b060e0e9b72c063d50b98a1a0520d862e2c",
+     "bytes": 3222670
     }
    }
   },
