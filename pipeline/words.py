@@ -56,3 +56,7 @@ if __name__ == "__main__":
     for text, want in [('צה"ל ו"שלום" בע״מ', ['צה"ל', 'ו"שלום', 'בע"מ']), ('"שלום" col·legi a · b say "hi"', ['שלום', 'col·legi', 'a', 'b', 'say', 'hi'])]:
         assert re.findall(WORD, nfc(text)) == want, (text, re.findall(WORD, nfc(text)))
     assert re.findall(WORD, "abc123_def") == ["abc", "def"]; print("ok")
+# web text labelled as one language holds pages of a neighbour in the same script; two of its common words mark such a page
+OTHER = {"am": {"ኣብ", "እዩ", "ናይ", "ድማ", "እዚ", "እያ", "እዮም", "ኣለዎ"}}.get(os.environ.get("LDICT_LANG"), set())
+def foreign(text):
+    return bool(OTHER) and sum(w in OTHER for w in re.findall(WORD, text)) >= 2
