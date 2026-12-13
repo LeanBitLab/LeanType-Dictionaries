@@ -4,3 +4,9 @@ ta	https://huggingface.co/datasets/ai4bharat/IndicCorpV2/resolve/main/data/ta.tx
 kn	https://huggingface.co/datasets/ai4bharat/IndicCorpV2/resolve/main/data/kn.txt
 ml	https://huggingface.co/datasets/ai4bharat/IndicCorpV2/resolve/main/data/ml.txt
 te	https://huggingface.co/datasets/ai4bharat/IndicCorpV2/resolve/main/data/te.txt
+# Castorini WURA passages (audited mC4 plus news crawls), Apache 2.0 by its README.
+am	https://huggingface.co/datasets/castorini/wura/resolve/main/passages-v1.0/train/amh.txt
+ig	https://huggingface.co/datasets/castorini/wura/resolve/main/passages-v1.0/train/ibo.txt
+st	https://huggingface.co/datasets/castorini/wura/resolve/main/passages-v1.0/train/sot.txt
+yo	https://huggingface.co/datasets/castorini/wura/resolve/main/passages-v1.0/train/yor.txt
+zu	https://huggingface.co/datasets/castorini/wura/resolve/main/passages-v1.0/train/zul.txt

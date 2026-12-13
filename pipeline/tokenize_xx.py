@@ -5,15 +5,11 @@ Splits docs by hash into train (90%), dev (5%), test (5%); dedups exact sentence
 Writes OUTDIR/{train,dev,test}.txt, caps.tsv (word, midsentence_total, midsentence_capitalised)."""
 import json, re, sys, os, zlib, collections
 import sys, os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from words import lower, WORD, nfc
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from words import lower, WORD, nfc, foreign, OTHER
 inp, outdir, maxdocs = sys.argv[1], sys.argv[2], int(sys.argv[3])
 os.makedirs(outdir, exist_ok=True)
 TOK = re.compile(WORD + r"|[0-9]+|[.!?;:]+")  # any Unicode letters, inner apostrophes
 BREAK = set(list(".!?;:"))
-# web text labelled as one language holds pages of a neighbour in the same script; two of its common words mark such a page
-OTHER = {"am": {"ኣብ", "እዩ", "ናይ", "ድማ", "እዚ", "እያ", "እዮም", "ኣለዎ"}}.get(os.environ.get("LDICT_LANG"), set())
-def foreign(text):
-    return bool(OTHER) and sum(w in OTHER for w in re.findall(WORD, text)) >= 2
 outs = {k: open(os.path.join(outdir, k + ".txt"), "w") for k in ("train", "dev", "test")}
 nforeign = 0; seen = set(); caps = collections.defaultdict(lambda: [0, 0]); ndocs = 0; ntok = 0; ndup = 0
 def sentences(text):
