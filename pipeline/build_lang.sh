@@ -13,7 +13,7 @@ base=${l%_*}; tld=; export LDICT_LANG=$base   # lower-casing rules (Turkish i)
 # C4 has no web text for these: their Wikipedia articles are the corpus
 case $base in ak|bem|bs|ckb|cv|dag|dru|ee|gaa|hr|kab|ki|lg|ln|mhr|mns|mwl|nn|pms|sc|tok|xdq) wikionly=1;; *) wikionly=;; esac
 # small ones also take FineWeb2 text; xdq (Kaitag) only has its neighbour Dargwa there
-case $base in ak) fw="twi_Latn fat_Latn";; xdq) fw=dar_Cyrl;; mns) fw=mns_Cyrl;; bem|dag|dru|gaa) fw=${base}_Latn;; ee) fw=ewe_Latn;; ki) fw=kik_Latn;; lg) fw=lug_Latn;; ln) fw=lin_Latn;; *) fw=;; esac
+case $base in ak) fw="twi_Latn fat_Latn";; xdq) fw=dar_Cyrl;; mns) fw=mns_Cyrl;; bem|dag|dru|gaa) fw=${base}_Latn;; ee) fw=ewe_Latn;; ki) fw=kik_Latn;; lg) fw=lug_Latn;; ln) fw=lin_Latn;; cv) fw=chv_Cyrl;; mhr) fw=mhr_Cyrl;; mwl) fw=mwl_Latn;; sc) fw=srd_Latn;; *) fw=;; esac
 case $base in ak|bem|dru|gaa|mns|xdq) nowiki=1;; *) nowiki=;; esac
 [ "$l" != en ] || export LOCALE_TAG=en_US REF=${REF:-main_en_US__experimental}
 # dialects (en_GB, pt_BR): the base word list with its spellings swapped (dialect.py), corpus limited to the country's domain
@@ -53,14 +53,18 @@ fetch_c4() {  # shard count differs per language: probe the candidates once and 
     i=$((i+1)); done
   [ "$(tail -c1 $d/c4.jsonl | wc -l)" = 1 ] || sed -i '$d' $d/c4.jsonl   # drop a line cut by the byte cap
 }
-fetch_extra() {  # a second text source for languages listed in pipeline/extra_sources.tsv: 16 slices of 30 MB across the file, counts into data/LANG/extra/vocab.tsv
-  [ -s $d/extra/vocab.tsv ] && return 0
-  local u size k off len; u=$(awk -F'\t' -v l=$l '$1==l{print $2}' pipeline/extra_sources.tsv); [ -n "$u" ] || return 0
-  mkdir -p $d/extra
-  size=$(curl -sIL -m 60 $u | grep -i '^content-length' | tail -1 | tr -dc 0-9)
+extra_text() {  # $1 = URL; plain text as a sample, .jsonl.gz (a document per line in "text") from its start
+  case $1 in *.jsonl.gz) curl -sL --retry 3 -m 900 $1 | gunzip -c 2>/dev/null | head -c 1000000000 | sed '$d' | jq -r '.text | gsub("\\\\n"; "\n")'; return;; esac
+  local size k off len; size=$(curl -sIL -m 60 $1 | grep -i '^content-length' | tail -1 | tr -dc 0-9)
   # a file under 480 MB is read once: overlapping slices would count the same sentence several times
   len=$((size / 16 < 30000000 ? size / 16 : 30000000))
-  for k in $(seq 0 15); do off=$((size / 16 * k)); curl -sL --retry 3 -m 300 -r $off-$((off + len - 1)) $u | sed 1d; done | python3 -I pipeline/extra_count.py $d/extra/vocab.tsv > $d/extra.log 2>&1
+  for k in $(seq 0 15); do off=$((size / 16 * k)); curl -sL --retry 3 -m 300 -r $off-$((off + len - 1)) $1 | sed 1d; done
+}
+fetch_extra() {  # a second text source for languages listed in pipeline/extra_sources.tsv: 16 slices of 30 MB across the file, counts into data/LANG/extra/vocab.tsv
+  [ -s $d/extra/vocab.tsv ] && return 0
+  local u us; us=$(awk -F'\t' -v l=$l '$1==l{print $2}' pipeline/extra_sources.tsv); [ -n "$us" ] || return 0
+  mkdir -p $d/extra
+  for u in $us; do extra_text $u; done | python3 -I pipeline/extra_count.py $d/extra/vocab.tsv > $d/extra.log 2>&1
   [ "$(wc -l < $d/extra/vocab.tsv)" -gt 1000 ] || { echo "extra source for $l is empty, see $d/extra.log" >&2; rm -f $d/extra/vocab.tsv; return 1; }
 }
 fetch_wiki() {  # $1 = wikipedia code; word counts into data/LANG/wiki/vocab.tsv

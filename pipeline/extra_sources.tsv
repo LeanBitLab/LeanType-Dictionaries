@@ -10,3 +10,17 @@ ig	https://huggingface.co/datasets/castorini/wura/resolve/main/passages-v1.0/tra
 st	https://huggingface.co/datasets/castorini/wura/resolve/main/passages-v1.0/train/sot.txt
 yo	https://huggingface.co/datasets/castorini/wura/resolve/main/passages-v1.0/train/yor.txt
 zu	https://huggingface.co/datasets/castorini/wura/resolve/main/passages-v1.0/train/zul.txt
+# MADLAD-400 clean (audited CommonCrawl documents), ODC-BY 1.0 / CC BY 4.0 by its card.
+ceb	https://huggingface.co/datasets/allenai/MADLAD-400/resolve/main/data/ceb/ceb_clean_0000.jsonl.gz
+cv	https://huggingface.co/datasets/allenai/MADLAD-400/resolve/main/data/cv/cv_clean_0000.jsonl.gz
+ee	https://huggingface.co/datasets/allenai/MADLAD-400/resolve/main/data/ee/ee_clean_0000.jsonl.gz
+ig	https://huggingface.co/datasets/allenai/MADLAD-400/resolve/main/data/ig/ig_clean_0000.jsonl.gz
+ko	https://huggingface.co/datasets/allenai/MADLAD-400/resolve/main/data/ko/ko_clean_0000.jsonl.gz
+ky	https://huggingface.co/datasets/allenai/MADLAD-400/resolve/main/data/ky/ky_clean_0000.jsonl.gz
+lg	https://huggingface.co/datasets/allenai/MADLAD-400/resolve/main/data/lg/lg_clean_0000.jsonl.gz
+ln	https://huggingface.co/datasets/allenai/MADLAD-400/resolve/main/data/ln/ln_clean_0000.jsonl.gz
+mhr	https://huggingface.co/datasets/allenai/MADLAD-400/resolve/main/data/chm/chm_clean_0000.jsonl.gz
+si	https://huggingface.co/datasets/allenai/MADLAD-400/resolve/main/data/si/si_clean_0000.jsonl.gz
+uz	https://huggingface.co/datasets/allenai/MADLAD-400/resolve/main/data/uz/uz_clean_0000.jsonl.gz
+yo	https://huggingface.co/datasets/allenai/MADLAD-400/resolve/main/data/yo/yo_clean_0000.jsonl.gz
+zu	https://huggingface.co/datasets/allenai/MADLAD-400/resolve/main/data/zu/zu_clean_0000.jsonl.gz
