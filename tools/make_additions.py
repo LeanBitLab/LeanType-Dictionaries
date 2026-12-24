@@ -10,7 +10,7 @@ from words import lower, nfc
 
 # added words carry no possibly_offensive mark, so vulgar ones stay out (typing them works as before)
 VULGAR = {"bn": r"চোদ|চুদ|মাগি|মাগী|খানকি|ভোদা|গুদ(?!াম|ারা)|ধোন(?!ি|ো)|নুনু|হারামি|হারামজাদ|বেশ্যা|পর্ন|বাঞ্চোত|পোঁদ|পুটকি|^শুয়োর",
-          "be": r"ху[йеёя]|пізд|[ео]?[её]бан|[её]бац|бляд|курв|порн|мінет|шлюх|залуп|мудак",
+          "be": r"ху[йеёя]|пізд|[ео]?[её]бан|[её]бац|бляд|курв|порн|мінет|шлюх|залуп|мудак|цыц[кца]|^дуп[аыуе]|афіген",
           "fi": r"vittu|vitu[nt]|kyrp|perse(?!i|p)|huora|huori|paska|pask[oai]|pillu|mulkku|mulku|kusipä|runk[kua]|porno|nussi|panomie",
           "id": r"bokep|entot|kontol|memek|jembut|ngewe|pepek|bugil|pelacur|jablay|bangsat|toket|porn|lonte",
           "ka": r"ყლე|მუტელ|ტრაკ(?!ტ)|ჩათლახ|ნაბოზ|^ბოზ|შობელძაღლ|პორნ",
