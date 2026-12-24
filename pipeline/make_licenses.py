@@ -34,6 +34,8 @@ for l in langs:
     if "_" in l: rows.insert(0, f"| Hunspell dictionaries (wooorm/dictionaries) | yes/no checks to swap regional spellings; no words copied | see that repository, per language |\n")
     if gaps: rows.append(wiki.format("extra frequent words the list lacked"))
     if os.path.exists(f"{R}/hunspell/{l}.dic"): rows.append("| Hunspell dictionary (wooorm/dictionaries) | yes/no check when removing English words; no words copied | see that repository, per language |\n")
+    checked = re.match(r"# .*confirmed by: (.+)", read(f"{D}/additions/{l}.txt"))   # first line written by tools/make_additions.py
+    if checked: rows.append(f"| {checked[1].split(' | ')[0]} | yes/no check of extra words from our own text; no words copied | {checked[1].split(' | ')[1]} |\n")
     if l in "ak bem dag dru ee gaa ki lg ln mns xdq".split(): rows.append("| FineWeb2 (HuggingFaceFW/fineweb-2) | web text for word and next-word counts | ODC-By 1.0 |\n")
     rows.append("| Unicode CLDR annotations (unicode-org/cldr-json) | emoji words | Unicode-3.0 |\n| Signal emoji search index (signalapp/emoji-search-index) | emoji words and popularity | AGPL-3.0 |\n")
     open(f"{D}/LICENSES/{l}.md", "w", encoding="utf-8").write(
