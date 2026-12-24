@@ -5,7 +5,7 @@ import ast, re, subprocess, sys
 
 # these run around the build and do not change what is in a dictionary
 NOT_BUILD = re.compile(r"pipeline/(plan|make_release|make_licenses|readme_table|test_release|score_replay|replay_summary|"
-                       r"make_replay_lists|emoji_all)\.\w+$|pipeline/(replay\w*|push_dev|watch)\.sh$|\.md$")
+                       r"make_replay_lists|emoji_all|coverage|quality)\.\w+$|pipeline/(replay\w*|push_dev|watch)\.sh$|\.md$")
 
 
 def rows(tsv):
@@ -66,6 +66,7 @@ def demo():
     assert pick(["languages.tsv", "pipeline/words.py"], t, t + "fr\tFrench\t\n", w, w.replace("eng", "eng fr:fra")) == ["fr"]
     assert pick(["pipeline/words.py"], t, t, w, w.replace("1", "2")) == ["all"]
     assert pick(["pipeline/build_xx.py"], t, t, w, w) == ["all"]
+    assert pick(["pipeline/coverage.py", "pipeline/quality.py"], t, t, w, w) == []
     assert pick(["README.md", "pipeline/README.md"], t, t, w, w) == []
     code = 'def f():\n    """old"""\n    return 1\n'
     same = lambda path: (code, '# note\ndef f():\n    """new"""\n    return 1  # why\n')
