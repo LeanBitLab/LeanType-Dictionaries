@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "release": 9,
+ "release": 10,
  "languages": {
   "af": {
    "name": "Afrikaans",
@@ -132,21 +132,22 @@
   "bn": {
    "name": "Bangla",
    "locale": "bn",
-   "version": 2,
-   "release": 3,
-   "status": "beta",
-   "words": 147920,
+   "version": 3,
+   "release": 10,
+   "status": "ready",
+   "coverage": 96.3,
+   "words": 173368,
    "license": "https://github.com/LeanBitLab/LeanType-Dictionaries/blob/main/LICENSES/bn.md",
    "files": {
     "lite": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/bn-lite-v2.zip",
-     "sha256": "4dde3abac7da46794c01b8fa289852ddf79d001b6b78d58bddaf43e79d4892e7",
-     "bytes": 2225431
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v10/bn-lite-v3.zip",
+     "sha256": "0831b1538d75bd9a93bdb00596f3e5342d10a5bcadf66cc14dc79d08239d16db",
+     "bytes": 2346109
     },
     "full": {
-     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v3/bn-full-v2.zip",
-     "sha256": "75f9c98cd4153ff41c90cd65ef9e49e9a02f0c76ed7df93710fb2dd64e9c4a00",
-     "bytes": 3386889
+     "url": "https://github.com/LeanBitLab/LeanType-Dictionaries/releases/download/v10/bn-full-v3.zip",
+     "sha256": "94bd503b87f271ec9d34b5b96f898f99821d2774d609387f1457aaead04500b7",
+     "bytes": 3527876
     }
    }
   },
