@@ -54,14 +54,14 @@ fetch_c4() {  # shard count differs per language: probe the candidates once and 
   [ "$(tail -c1 $d/c4.jsonl | wc -l)" = 1 ] || sed -i '$d' $d/c4.jsonl   # drop a line cut by the byte cap
 }
 grab_part() {  # $1 = URL, $2 = first byte, $3 = length; the bytes on stdout, only when all of them arrived
-  curl -sL --fail --retry 3 --retry-all-errors -m 900 -r $2-$(($2 + $3 - 1)) -o $d/extra/part $1 && [ "$(stat -c %s $d/extra/part)" = $3 ] && cat $d/extra/part && return 0
-  echo "incomplete download: $1 from byte $2" >&2; touch $d/extra/failed; return 1
+  curl -sL --fail --retry 3 --retry-all-errors -m 900 -r $2-$(($2 + $3 - 1)) -o $d/extra/part $1 && [ "$(stat -c %s $d/extra/part)" = $3 ] || { echo "incomplete download: $1 from byte $2" >&2; touch $d/extra/failed; return 1; }
+  cat $d/extra/part 2>/dev/null || true   # the reader may stop early, at its own limit
 }
 extra_text() {  # $1 = URL; plain text as a sample, .jsonl.gz (a document per line in "text") from its start
   local size k len; size=$(curl -sIL --retry 3 -m 60 $1 | grep -i '^content-length' | tail -1 | tr -dc 0-9)
   [ "${size:-0}" -gt 1000000 ] || { echo "no size for $1" >&2; touch $d/extra/failed; return 1; }
-  # 450 MB unpack to over 1 GB of text; the cut end of a longer file is expected
-  case $1 in *.jsonl.gz) grab_part $1 0 $((size < 450000000 ? size : 450000000)) | gunzip -c 2>/dev/null | head -c 1000000000 | sed '$d' | jq -r '.text | gsub("\\\\n"; "\n")'; return 0;; esac
+  # 300 MB unpack to 0.8 to 1.1 GB of text; the cut end of a longer file is expected
+  case $1 in *.jsonl.gz) grab_part $1 0 $((size < 300000000 ? size : 300000000)) | gunzip -c 2>/dev/null | head -c 1000000000 | sed '$d' | jq -r '.text | gsub("\\\\n"; "\n")'; return 0;; esac
   # a file under 480 MB is read once: overlapping slices would count the same sentence several times
   len=$((size / 16 < 30000000 ? size / 16 : 30000000))
   for k in $(seq 0 15); do grab_part $1 $((size / 16 * k)) $len | sed 1d; done
