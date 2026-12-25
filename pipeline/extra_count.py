@@ -9,6 +9,12 @@ if sys.argv[1] == "--test":
     with tempfile.TemporaryDirectory() as d:
         subprocess.run([sys.executable, __file__, f"{d}/v"], input="Kot kot. Ala\nkot ma\n", text=True, check=True)
         assert open(f"{d}/v").read() == "kot\t3\n"
+        text = "부산 출장안마 출장샵\n그는 부산 출장 중이다\n부산 출장 토토로\n"
+        subprocess.run([sys.executable, __file__, f"{d}/v"], input=text, text=True, check=True, env={**os.environ, "LDICT_LANG": "ko"})
+        assert open(f"{d}/v").read() == "부산\t2\n출장\t2\n"   # the advertising line is not counted
+        text = "что это такое\nбул китеп жана бул үй\n"
+        subprocess.run([sys.executable, __file__, f"{d}/v"], input=text + text, text=True, check=True, env={**os.environ, "LDICT_LANG": "ky"})
+        assert "бул\t4" in open(f"{d}/v").read() and "что" not in open(f"{d}/v").read()
     print("ok"); sys.exit()
 sys.stdin.reconfigure(encoding="utf-8", errors="replace")
 c = collections.Counter()

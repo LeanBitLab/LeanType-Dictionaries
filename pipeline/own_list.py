@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build a word list without a third-party list: words seen both in C4 (>=5) and in Wikipedia (>=3), one script only,
-minus leaked English and accent-less typos; words in the offensive file get possibly_offensive=true.
+minus leaked English and accent-less typos (Latin script and Kyrgyz); a word only the extra source confirms must also be more common than in English; words in the offensive file get possibly_offensive=true.
 Usage: own_list.py LANG OUT.combined [OFFENSIVE.txt]
        own_list.py LANG LIST.combined --fill   (gap fill: append to an existing list the frequent words it lacks, stricter rules)"""
 import collections, math, os, re, sys, time, unicodedata
@@ -32,16 +32,17 @@ if main == "LATIN" and l != "en":
     for x in open(f"{D}/arms/en_mainfull/ours.combined", encoding="utf-8"):
         m = re.match(r"\s*word=([^,]+),\s*f=(\d+)", x)
         if m: en[m.group(1).lower()] = 2 ** ((int(m.group(2)) - 255) / 8.589237)
-def plain(w): return "".join(c for c in unicodedata.normalize("NFD", w.replace("ł", "l").replace("ø", "o").replace("đ", "d")) if unicodedata.category(c) != "Mn")
+PLAIN = str.maketrans("łøđүөңқғҳ", "lodуонкгх")   # letters often typed as the plain one, which NFD does not split
+def plain(w): return "".join(c for c in unicodedata.normalize("NFD", w.translate(PLAIN)) if unicodedata.category(c) != "Mn")
 best = collections.Counter()
-if main == "LATIN":
+if main == "LATIN" or l == "ky":
     for w, n in wiki.items():
         k = plain(w)
         if k != w: best[k] = max(best[k], n)
 # gap fill adds to a curated list, so it asks for more evidence; single letters are mostly initials unless very frequent (sk a, v, s; ne र)
 min_c4, min_wiki, en_ratio = (max(10, 3e-6 * tot), 20, 5) if fill else (5, 3, 20)
 words = {w: n for w, n in c4.items() if n >= min_c4 and (wiki.get(w, 0) >= min_wiki or (not fill and extra.get(w, 0) >= 3)) and len(w) <= 30 and set(w) <= alpha
-         and not en.get(w, 0) > en_ratio * n / tot and not (best[w] and best[w] >= 20 * wiki.get(w, 0)) and not (fill and len(w) == 1 and n < 1e-3 * tot)}
+         and not en.get(w, 0) > (en_ratio if wiki.get(w, 0) >= min_wiki else 1) * n / tot and not (best[w] and best[w] >= 20 * wiki.get(w, 0)) and not (fill and len(w) == 1 and n < 1e-3 * tot)}
 # cased languages: capitalise words that are nearly always capitalised mid-sentence (names, German nouns)
 caps_file = f"{D}/data/{l}/tok/caps.tsv"
 upper = {w for w, n, c in (x.rstrip("\n").split("\t") for x in open(caps_file, encoding="utf-8")) if int(n) >= 5 and int(c) >= 0.8 * int(n)} if os.path.exists(caps_file) else set()
