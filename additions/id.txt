@@ -2411,3 +2411,7 @@ toksoid
 tuktuk
 volumetrik
 wilayat
+# everyday words from our own text (C4) that Wikipedia hardly has
+nggak
+gak
+apapun
