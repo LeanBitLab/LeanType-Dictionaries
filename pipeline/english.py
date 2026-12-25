@@ -6,8 +6,8 @@ and does not take the language's endings,
 and is not used in the language's Tatoeba sentences.
 Usage: english.py                  full report
        english.py --sample LANG ...   50 random leaked words per language"""
-import collections, glob, os, random, re, shutil, subprocess, sys, unicodedata, urllib.request
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from words import tatoeba
+import collections, glob, os, random, re, shutil, subprocess, sys, unicodedata, urllib.error
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from words import tatoeba, web
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RATIO = 20; COMMON_RATIO = 5; COMMON = 300   # the 300 most frequent English words (the, and, you) get the stricter ratio
 def spelled(lang, words):
     """Words the language's own Hunspell dictionary accepts (asked yes/no only, nothing copied). Empty without hunspell or a dictionary."""
@@ -17,9 +17,12 @@ def spelled(lang, words):
         os.makedirs(os.path.dirname(base), exist_ok=True)
         try:
             for ext in ("aff", "dic"):
-                urllib.request.urlretrieve(f"https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/{folder}/index.{ext}", f"{base}.{ext}.part")
+                data = web(f"https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/{folder}/index.{ext}")
+                with open(f"{base}.{ext}.part", "wb") as f: f.write(data)
                 os.replace(f"{base}.{ext}.part", f"{base}.{ext}")
-        except Exception as e: print(f"no hunspell dictionary for {lang}: {e}", file=sys.stderr); return set()
+        except urllib.error.HTTPError as e:   # only a missing one may be skipped: without it the filter is weaker
+            if e.code != 404: raise
+            print(f"no hunspell dictionary for {lang}: {e}", file=sys.stderr); return set()
     r = subprocess.run(["hunspell", "-d", base, "-i", "utf-8", "-G"], input="\n".join(sorted(words)), capture_output=True, text=True, encoding="utf-8")
     return set(r.stdout.split())
 def native_use(lang):
