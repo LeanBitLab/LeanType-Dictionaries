@@ -7,6 +7,7 @@ No third-party word list.
 | Wikipedia (word counts only, no text) | the word list (words seen in both C4 and Wikipedia) | CC BY-SA 4.0 |
 | C4 (allenai/c4), web text | word frequencies and word pairs | ODC-BY 1.0, Common Crawl terms of use |
 | Tatoeba sentences | testing, list of words in real use | CC BY 2.0 FR |
+| Swahili spelling dictionary (LibreOffice/dictionaries) | yes/no check of extra words from our own text; no words copied | LGPL |
 | Unicode CLDR annotations (unicode-org/cldr-json) | emoji words | Unicode-3.0 |
 | Signal emoji search index (signalapp/emoji-search-index) | emoji words and popularity | AGPL-3.0 |
 
