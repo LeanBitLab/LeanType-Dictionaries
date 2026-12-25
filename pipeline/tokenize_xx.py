@@ -50,4 +50,4 @@ for o in outs.values(): o.close()
 with open(os.path.join(outdir, "caps.tsv"), "w") as o:
     for w, (n, c) in caps.items():
         if n >= 3: o.write(f"{w}\t{n}\t{c}\n")
-print(f"DONE docs {ndocs} tokens {ntok} dups {ndup}" + (f" other-language docs {nforeign}" if OTHER else ""))
+print(f"DONE docs {ndocs} tokens {ntok} dups {ndup}" + (f" other-language docs {nforeign}" if OTHER or SPAM else ""))

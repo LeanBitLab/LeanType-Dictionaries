@@ -15,6 +15,10 @@ if sys.argv[1] == "--test":
         text = "что это такое\nбул китеп жана бул үй\n"
         subprocess.run([sys.executable, __file__, f"{d}/v"], input=text + text, text=True, check=True, env={**os.environ, "LDICT_LANG": "ky"})
         assert "бул\t4" in open(f"{d}/v").read() and "что" not in open(f"{d}/v").read()
+        text = "출장 만족도 조사 결과\n해외 출장 오피스 안내\n바카라 크리스털 와인잔\n먹튀 논란 선수\n바카라사이트 추천\n"
+        subprocess.run([sys.executable, __file__, f"{d}/v"], input=text + text, text=True, check=True, env={**os.environ, "LDICT_LANG": "ko"})
+        kept = open(f"{d}/v").read()
+        assert all(x in kept for x in ("만족도", "오피스", "크리스털", "먹튀")) and "추천" not in kept, kept
     print("ok"); sys.exit()
 sys.stdin.reconfigure(encoding="utf-8", errors="replace")
 c = collections.Counter()

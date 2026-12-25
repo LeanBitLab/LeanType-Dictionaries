@@ -1,0 +1,4 @@
+# real words that the filter for letters typed without their tail takes for typos (of жаңы, төрт, үч)
+жаны
+торт
+уч
