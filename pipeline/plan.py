@@ -4,7 +4,7 @@ Usage: plan.py BASE   (prints codes, "all", or nothing)  |  plan.py --test"""
 import ast, re, subprocess, sys
 
 # these run around the build and do not change what is in a dictionary
-NOT_BUILD = re.compile(r"pipeline/(plan|make_release|make_licenses|readme_table|test_release|score_replay|replay_summary|"
+NOT_BUILD = re.compile(r"pipeline/(plan|make_release|make_licenses|readme_table|test_release|test_web|counts_key|score_replay|replay_summary|"
                        r"make_replay_lists|emoji_all|coverage|quality)\.\w+$|pipeline/(replay\w*|push_dev|watch)\.sh$|\.md$")
 
 
@@ -47,6 +47,9 @@ def pick(changed, old_tsv, new_tsv, old_words, new_words, show=lambda path: None
         hand = re.fullmatch(r"(?:additions|removals)/(\w+)\.txt", path)
         if hand:  # a language's list also applies to its regions
             out |= {l for l in new if hand[1] in (l, l.split("_")[0])}
+        elif path == "pipeline/extra_sources.tsv" and show(path):
+            a, b = (set(x for x in t.splitlines() if x and x[0] != "#") for t in show(path))
+            out |= {x.split("\t")[0] for x in a ^ b} & new.keys()
         elif path == "pipeline/words.py":
             if no_tat(old_words) != no_tat(new_words): return ["all"]
         elif path.startswith(("pipeline/", "host/")) and not NOT_BUILD.search(path):
@@ -72,6 +75,7 @@ def demo():
     same = lambda path: (code, '# note\ndef f():\n    """new"""\n    return 1  # why\n')
     assert pick(["pipeline/build_xx.py"], t, t, w, w, same) == []
     assert pick(["pipeline/build_xx.py"], t, t, w, w, lambda path: (code, code.replace("1", "2"))) == ["all"]
+    assert pick(["pipeline/extra_sources.tsv"], t, t, w, w, lambda path: ("# a\nde\tu1\n", "# b\nde\tu1\nde\tu2\nzz\tu\n")) == ["de"]
     sh = 'case $base in ee|hr) wikionly=1;; *) wikionly=;; esac\ncase $base in ee) fw=ewe_Latn;; *) fw=;; esac\n'
     n = "de\tGerman\t\nee\tEwe\town-ee\nen_GB\tEnglish (UK)\t\nha\tHausa\town-ha\nhr\tCroatian\t\n"
     assert pick(["pipeline/own_list.py"], n, n, w, w, build_sh=sh) == ["ee", "ha"]
