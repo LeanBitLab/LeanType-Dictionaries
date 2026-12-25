@@ -58,10 +58,14 @@ if __name__ == "__main__":
     assert re.findall(WORD, "abc123_def") == ["abc", "def"]; print("ok")
 # web text labelled as one language holds pages of a neighbour in the same script; two of its common words mark such a page
 _RU = {"что", "это", "как", "или", "если", "также", "только", "который", "которые", "был", "было"}
-OTHER = {"am": {"ኣብ", "እዩ", "ናይ", "ድማ", "እዚ", "እያ", "እዮም", "ኣለዎ"}, "ky": _RU, "mhr": _RU, "cv": _RU}.get(os.environ.get("LDICT_LANG"), set())
+_TT = {"өчен", "дип", "белән", "һәм", "булган", "буенча", "түгел", "бик", "аның", "кебек", "иде"}   # Tatar, none of them Kyrgyz
+_HIL = {"kag", "sang", "gid", "indi", "ini", "sini", "ukon", "subong"}   # Hiligaynon, none of them Cebuano
+OTHER = {"am": {"ኣብ", "እዩ", "ናይ", "ድማ", "እዚ", "እያ", "እዮም", "ኣለዎ"}, "ky": _RU | _TT, "ceb": _HIL, "mhr": _RU, "cv": _RU}.get(os.environ.get("LDICT_LANG"), set())
 # gambling and escort advertising, a large share of Korean web text; one of these terms marks the page, the plain words (출장 business trip, 바카라 also a glass maker) do not
 SPAM = {"ko": re.compile(r"출장\s?(?:안마|샵|업소|마사지|맛사지|만남|최강|만족(?!도)|몸매|오피(?!스)|아가씨|여대생)|콜걸|오피걸|대딸방|바카라\s?(?:사이트|게임|추천|주소|아바타|하는)|릴게임|아바타게임|야마토게임|먹튀\s?(?:검증|사이트|카페|폴리스)"
-    r"|카지노\s?(?:사이트|추천|주소|하는곳|게임|쿠폰)|(?:온라인|우리|더킹|솔레어|코인|예스)\s?카지노|(?:사설|안전)\s?토토|토토\s?(?:사이트|추천)")}.get(os.environ.get("LDICT_LANG"))
+    r"|카지노\s?(?:사이트|추천|주소|하는곳|게임|쿠폰)|(?:온라인|우리|더킹|솔레어|코인|예스)\s?카지노|(?:사설|안전)\s?토토|토토\s?(?:사이트|추천)"),
+    # copies of the place articles that a program wrote for the Cebuano Wikipedia, all from one template
+    "ceb": re.compile(r"\boldid\b|\bGeonames\b")}.get(os.environ.get("LDICT_LANG"))
 def foreign(text):
     if SPAM and SPAM.search(text): return True
     return bool(OTHER) and sum(w in OTHER for w in re.findall(WORD, text)) >= 2
