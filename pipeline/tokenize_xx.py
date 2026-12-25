@@ -5,7 +5,7 @@ Splits docs by hash into train (90%), dev (5%), test (5%); dedups exact sentence
 Writes OUTDIR/{train,dev,test}.txt, caps.tsv (word, midsentence_total, midsentence_capitalised)."""
 import json, re, sys, os, zlib, collections
 import sys, os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from words import lower, WORD, nfc, foreign, OTHER
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from words import lower, WORD, nfc, foreign, SPAM, OTHER
 inp, outdir, maxdocs = sys.argv[1], sys.argv[2], int(sys.argv[3])
 os.makedirs(outdir, exist_ok=True)
 TOK = re.compile(WORD + r"|[0-9]+|[.!?;:]+")  # any Unicode letters, inner apostrophes
