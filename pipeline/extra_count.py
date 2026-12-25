@@ -15,6 +15,9 @@ if sys.argv[1] == "--test":
         text = "что это такое\nбул китеп жана бул үй\n"
         subprocess.run([sys.executable, __file__, f"{d}/v"], input=text + text, text=True, check=True, env={**os.environ, "LDICT_LANG": "ky"})
         assert "бул\t4" in open(f"{d}/v").read() and "что" not in open(f"{d}/v").read()
+        for lang, good, bad in [("ky", "мага китеп бер жана сен бер\n", "Казан өчен булган эш\n"), ("ceb", "ang balay sa among lungsod\n", "sang tawo kag balay\nGeonames lungsod sa palibot\n")]:
+            subprocess.run([sys.executable, __file__, f"{d}/v"], input=(good + bad) * 2, text=True, check=True, env={**os.environ, "LDICT_LANG": lang})
+            assert {x.split("\t")[0] for x in open(f"{d}/v")} == set(good.split()), lang   # neighbour languages and robot articles are not counted
         text = "출장 만족도 조사 결과\n해외 출장 오피스 안내\n바카라 크리스털 와인잔\n먹튀 논란 선수\n바카라사이트 추천\n"
         subprocess.run([sys.executable, __file__, f"{d}/v"], input=text + text, text=True, check=True, env={**os.environ, "LDICT_LANG": "ko"})
         kept = open(f"{d}/v").read()
