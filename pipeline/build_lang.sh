@@ -87,6 +87,11 @@ fetch_wiki() {  # $1 = wikipedia code; word counts into data/LANG/wiki/vocab.tsv
   curl -sL -m 900 $url | bunzip2 -c 2>/dev/null | head -c 1500000000 | python3 -I pipeline/wiki_count.py $d/wiki/vocab.tsv ${wikionly:+$d/c4.jsonl} > $d/wiki.log 2>&1
   [ "$(wc -l < $d/wiki/vocab.tsv)" -gt 1000 ] || { echo "Wikipedia count for $l is empty, see $d/wiki.log" >&2; rm -f $d/wiki/vocab.tsv; return 1; }
 }
+CB_RETRY="--retry 5 --retry-all-errors --retry-delay 15"   # Codeberg drops connections (curl error 92), which --retry alone does not retry; not for pipes
+fetch_optional() {  # $1 = URL, $2 = file: empty if the server says 404; any other failure is a failure, not a missing file
+  local code; code=$(curl -sL $CB_RETRY -m 200 -o $2.part -w '%{http_code}' $1) || code=0
+  case $code in 200) mv $2.part $2;; 404) rm -f $2.part; : > $2;; *) rm -f $2.part $2; echo "download failed: $1" >&2; return 1;; esac
+}
 fetch_ref() {  # prefer the experimental list when its source file states CC BY 4.0, else the standard one (REF overrides, e.g. main_pt_PT__experimental); stop if none does
   [ -s $R/ref/$l.name ] && return 0
   rm -f $R/ref/$l.gaps
@@ -94,18 +99,26 @@ fetch_ref() {  # prefer the experimental list when its source file states CC BY 
   own-*)
     fetch_wiki ${REF#own-} || return 1; fetch_extra || return 1
     # optional list of vulgar words (CC BY 4.0), marked possibly_offensive in the dictionary
-    curl -sfL -m 60 https://raw.githubusercontent.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words/master/$l -o $R/ref/$l.offensive || { rm -f $R/ref/$l.offensive; echo "no offensive-word list for $l" >&2; }
+    fetch_optional https://raw.githubusercontent.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words/master/$l $R/ref/$l.offensive || return 1
+    [ -s $R/ref/$l.offensive ] || { rm -f $R/ref/$l.offensive; echo "no offensive-word list for $l" >&2; }
     rm -f $R/ref/$l.combined; echo $REF > $R/ref/$l.name; return 0;;
   esac
   for v in ${REF:-main_${l}__experimental main_$l}; do
-    if curl -sL --retry 3 -m 60 $B/$v.source | grep -q "CC BY 4.0\|by/4.0"; then
-      curl -sfL --retry 3 -m 280 $B/$v.combined -o $R/ref/$l.combined.part && mv $R/ref/$l.combined.part $R/ref/$l.combined && echo $v > $R/ref/$l.name && return 0
+    # 404 means there is no such list; any other failure must stop, or an outage would silently pick the older list
+    src=$(curl -sL $CB_RETRY -m 60 -w '\nHTTP %{http_code}' $B/$v.source) || src=
+    case $src in *"HTTP 200"|*"HTTP 404") ;; *) echo "cannot read $v.source" >&2; return 1;; esac
+    if grep -q "CC BY 4.0\|by/4.0" <<< "$src"; then
+      curl -sfL $CB_RETRY -m 280 $B/$v.combined -o $R/ref/$l.combined.part && mv $R/ref/$l.combined.part $R/ref/$l.combined && echo $v > $R/ref/$l.name && return 0
+      echo "download failed: $v.combined" >&2; return 1
     fi
   done; echo "word list for $l failed: no CC BY 4.0 statement, or the download failed (disk full? $(df -h /home | tail -1 | awk '{print $4}') free)" >&2; return 1
 }
 fetch_tat() {  # Tatoeba is optional: without it the corpus test text and no real-word list are used
   [ -e $d/$t3.tsv ] && return 0
-  curl -sfL --retry 3 -m 200 "https://downloads.tatoeba.org/exports/per_language/$t3/${t3}_sentences.tsv.bz2" | bunzip2 -c > $d/$t3.tsv.part 2>/dev/null && mv $d/$t3.tsv.part $d/$t3.tsv || { : > $d/$t3.tsv; rm -f $d/$t3.tsv.part; echo "no tatoeba for $l: empty file, corpus test text will be used" >&2; }
+  fetch_optional "https://downloads.tatoeba.org/exports/per_language/$t3/${t3}_sentences.tsv.bz2" $d/$t3.bz2 || return 1
+  [ -s $d/$t3.bz2 ] || echo "no tatoeba for $l: empty file, corpus test text will be used" >&2
+  bunzip2 -c < $d/$t3.bz2 > $d/$t3.tsv.part 2>/dev/null || [ ! -s $d/$t3.bz2 ] || return 1
+  mv $d/$t3.tsv.part $d/$t3.tsv; rm -f $d/$t3.bz2
 }
 
 if [ $mode = redo ]; then
@@ -116,7 +129,7 @@ fi
 # tools that are not in git: the AOSP dictionary compiler (pinned by hash) and our n-gram counter (compiled)
 if [ $mode = build1 ] || [ $mode = build ]; then
   if [ ! -s tools/dicttool_aosp.jar ]; then mkdir -p tools
-    curl -sfL --retry 3 -m 300 https://codeberg.org/Helium314/aosp-dictionaries/raw/branch/main/dicttool_aosp.jar -o tools/dicttool_aosp.jar.part
+    curl -sfL $CB_RETRY -m 300 https://codeberg.org/Helium314/aosp-dictionaries/raw/branch/main/dicttool_aosp.jar -o tools/dicttool_aosp.jar.part
     echo "a8c5bd21f631ed0a92235d42d2fe83af5d70216172bf7e22781a9a946858237e  tools/dicttool_aosp.jar.part" | sha256sum -c --quiet && mv tools/dicttool_aosp.jar.part tools/dicttool_aosp.jar
   fi
   [ -x data/ngram_count ] || { mkdir -p data; g++ -O3 -std=c++17 -pthread pipeline/ngram_count.cpp -o data/ngram_count; }

@@ -3,7 +3,8 @@
 Same method as HeliBoard's emoji dictionaries: CLDR annotations (Unicode-3.0) for the words, Signal's emoji search
 index (AGPL-3.0) for popularity, and the very common words of our own list are not taken from longer phrases.
 Usage: emoji_words.py LANG MAIN.combined OUT.combined     (exit 3: CLDR has no annotations for LANG)"""
-import json, os, re, sys, time, urllib.error, urllib.request
+import json, os, re, sys, time, urllib.error
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from words import web
 
 CACHE = os.path.join(os.environ.get("LDICT_DATA", os.path.expanduser("~/ldict-data")), "emoji")
 GH = "https://raw.githubusercontent.com"
@@ -17,7 +18,7 @@ def fetch(url):
     path = os.path.join(CACHE, re.sub(r"\W+", "_", url.split("://")[1]))
     if not os.path.exists(path):
         try:
-            data = urllib.request.urlopen(url, timeout=60).read()
+            data = web(url)
         except urllib.error.HTTPError as e:
             if e.code != 404: raise
             return None

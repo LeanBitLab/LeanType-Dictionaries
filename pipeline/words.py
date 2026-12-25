@@ -1,6 +1,6 @@
 """One word pattern for every corpus step: a letter followed by letters, combining marks (Bengali/Devanagari vowel signs,
 Arabic harakat, decomposed Vietnamese) and zero-width (non-)joiners (Persian). Text must be NFC-normalized first."""
-import collections, os, re, sys, unicodedata
+import collections, http.client, os, re, sys, unicodedata
 _M = "".join(chr(c) for c in range(sys.maxunicode + 1) if unicodedata.category(chr(c))[0] == "M")
 _PART = rf"[^\W\d_](?:[^\W\d_]|[{_M}‌‍])*"
 # punctuation that is part of a word: apostrophe, Catalan middle dot (col·legi), quote marks inside Hebrew abbreviations (צה"ל)
@@ -35,11 +35,22 @@ def lower_twins(words, caps_file, lang):
     return out
 # Tatoeba code per dictionary language
 TAT = dict(x.split(":") for x in "af:afr am:amh ar:ara bg:bul bn:ben ca:cat ceb:ceb cs:ces da:dan de:deu en:eng eo:epo es:spa et:est fa:pes fi:fin fr:fra ga:gle gl:glg hi:hin hu:hun id:ind is:isl it:ita iw:heb kk:kaz lt:lit lv:lvs mg:mlg ne:npi nl:nld pl:pol pt:por ro:ron ru:rus sk:slk sl:slv sv:swe tr:tur uk:ukr vi:vie az:aze be:bel el:ell eu:eus gu:guj ha:hau hy:hye ig:ibo ka:kat kn:kan ko:kor ky:kir la:lat lb:ltz mk:mkd ml:mal mn:mon mr:mar ms:zsm nb:nob si:sin sr:srp st:sot sw:swh ta:tam te:tel tl:tgl ur:urd uz:uzb yo:yor zu:zul bs:bos ckb:ckb cv:chv dag:dag ee:ewe hr:hrv kab:kab ki:kik lg:lug ln:lin mhr:mhr mwl:mwl nn:nno pms:pms sc:srd tok:tok ak:twi bem:bem dru:dru gaa:gaa mns:mns xdq:xdq".split())
+def web(url, tries=5, wait=15):
+    """The bytes at url. A missing file (404) raises at once, a busy or dropped server is asked again; the last failure raises."""
+    import time, urllib.error, urllib.request
+    for left in range(tries - 1, -1, -1):
+        try:
+            with urllib.request.urlopen(url, timeout=120) as r: return r.read()
+        except urllib.error.HTTPError as e:
+            if not left or e.code not in (429, 500, 502, 503, 504): raise
+        except (OSError, http.client.HTTPException):
+            if not left: raise
+        time.sleep(wait)
 def tatoeba(lang, limit=100000):
     """Sentences of the language, streamed from Tatoeba (human-written, clean); nothing is stored."""
-    import bz2, urllib.request
+    import bz2, io
     t = TAT[lang]
-    with urllib.request.urlopen(f"https://downloads.tatoeba.org/exports/per_language/{t}/{t}_sentences.tsv.bz2", timeout=120) as r:
+    with io.BytesIO(web(f"https://downloads.tatoeba.org/exports/per_language/{t}/{t}_sentences.tsv.bz2")) as r:
         for i, line in enumerate(bz2.open(r, "rt", encoding="utf-8")):
             if i == limit: return
             yield [lower(w, lang) for w in re.findall(WORD, nfc(line.rstrip("\n").split("\t")[-1]).replace("\u2019", "'"))]
