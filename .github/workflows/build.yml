@@ -158,9 +158,9 @@ jobs:
           retention-days: 5
 
   release:
-    # only when every build succeeded; a language held back by the quality gate is not a failure
+    # a language that failed or was held back by the quality gate keeps its published pack; it must not hold up the others
     needs: [plan, english, build]
-    if: ${{ !cancelled() && needs.english.result == 'success' && needs.build.result != 'failure' }}
+    if: ${{ !cancelled() && needs.english.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -174,13 +174,19 @@ jobs:
       - name: Create draft release
         env:
           GH_TOKEN: ${{ github.token }}
+          MATRIX: ${{ needs.plan.outputs.matrix }}
         run: |
-          ready=; held=
+          ready=; held=; failed=
           for f in arms/*.status; do
             l=$(basename "$f" .status)
             if [ "$(cat "$f")" = HOLD ]; then held="$held $l"; else ready="$ready $l"; fi
           done
+          for l in $(jq -r '.[].lang' <<< "$MATRIX"); do [ -e "arms/$l.status" ] || failed="$failed $l"; done
           python3 pipeline/make_release.py $ready --repo "$GITHUB_REPOSITORY" --skipped "$held" --check-links
+          if [ -n "$failed" ]; then   # the next push does not see them as changed, so they have to be started by hand
+            echo "::warning::not built:$failed. Fix them, then run this workflow with these codes."
+            printf '\nNot updated (the build failed):%s\n' "$failed" >> dist/notes.md
+          fi
           n=$(python3 -c 'import json; print(json.load(open("dist/manifest.json"))["release"])')
           if gh release view "v$n" >/dev/null 2>&1; then echo "::error::v$n already exists (an unpublished draft?). Publish or delete it first."; exit 1; fi
           gh release create "v$n" --draft --target "$GITHUB_SHA" --title "LeanType Dictionaries v$n" --notes-file dist/notes.md dist/*.zip dist/manifest.json
