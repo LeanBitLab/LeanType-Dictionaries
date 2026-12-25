@@ -1,6 +1,7 @@
 #!/bin/bash
 # Build everything for one language: compact main dictionary + overlay tiers + replay lists.
 # Usage: build_lang.sh fetch LANG TATOEBA3     (network only, safe to run for several languages in parallel)
+#        build_lang.sh count LANG              (the part of build that depends only on the text sources; build does it when it is missing)
 #        build_lang.sh build LANG              (CPU: tokenize, count, main dictionary, overlays; run one at a time, 7.5 GB RAM)
 #        build_lang.sh redo LANG               (delete what a build made, so the next fetch/build starts over; use after a pipeline fix)
 # REF=own-<wikipedia code> builds our own word list from C4 + Wikipedia (languages without a licensed list), e.g. REF=own-he fetch iw heb
@@ -127,7 +128,7 @@ if [ $mode = redo ]; then
 fi
 
 # tools that are not in git: the AOSP dictionary compiler (pinned by hash) and our n-gram counter (compiled)
-if [ $mode = build1 ] || [ $mode = build ]; then
+if [ $mode = build1 ] || [ $mode = build ] || [ $mode = count ]; then
   if [ ! -s tools/dicttool_aosp.jar ]; then mkdir -p tools
     curl -sfL $CB_RETRY -m 300 https://codeberg.org/Helium314/aosp-dictionaries/raw/branch/main/dicttool_aosp.jar -o tools/dicttool_aosp.jar.part
     echo "a8c5bd21f631ed0a92235d42d2fe83af5d70216172bf7e22781a9a946858237e  tools/dicttool_aosp.jar.part" | sha256sum -c --quiet && mv tools/dicttool_aosp.jar.part tools/dicttool_aosp.jar
@@ -148,15 +149,23 @@ if [ $mode = fetch ]; then
   echo "fetched $l: c4 $(wc -l < $d/c4.jsonl 2>/dev/null) docs, ref $(cat $R/ref/$l.name 2>/dev/null), tatoeba $(wc -l < $d/$t3.tsv) sentences"; exit 0
 fi
 
-# ---- build stage 1 (single core: tokenize, count, main dictionary, contexts) ----
-build1() {
+# ---- counts: everything that depends only on the text sources. CI keeps the result between builds, see counts_key.py ----
+counts() {
 export VALID_UNICODE=1
-[ $l = en ] || [ -s arms/en_mainfull/ours.combined ] || { echo "build English first (en:eng): english.py compares each list with it" >&2; exit 1; }
 if [ ! -s $d/tok/caps.tsv ]; then step tokenize; python3 -I pipeline/tokenize_xx.py $d/c4.jsonl $d/tok 150000 > $d/tok.log 2>&1; done_step; fi
 if [ ! -e $d/real_tatoeba.txt ]; then step tatoeba; t3=$(ls $d/*.tsv | head -1)
   if [ -s $t3 ]; then python3 -I pipeline/prep_tatoeba.py $t3 $d/tatoeba.txt $d/real_tatoeba.txt; else : > $d/real_tatoeba.txt; cp $d/tok/test.txt $d/tatoeba.txt; fi; done_step; fi
 if [ ! -s $d/counts3/vocab.tsv ]; then step count; mkdir -p $d/counts3; data/ngram_count $d/tok/train.txt $d/counts3 3 3 > $d/counts3.log 2>&1; done_step; fi
 rm -f $d/c4.jsonl $d/tok/train.txt $d/counts3/ng4.tsv $d/counts3/ctx4.tsv   # regenerable; order 4 is never used (overlays are trigram)
+}
+if [ $mode = count ]; then counts; echo "TIMINGS $l: $(awk -F'\t' '{printf "%s=%ss ", $1, $2}' $d/timings.tsv)"; rm -f $d/tok/test.txt $d/timings.tsv; exit 0; fi
+# END OF COUNTS (counts_key.py reads this file up to here)
+
+# ---- build stage 1 (single core: tokenize, count, main dictionary, contexts) ----
+build1() {
+export VALID_UNICODE=1
+[ $l = en ] || [ -s arms/en_mainfull/ours.combined ] || { echo "build English first (en:eng): english.py compares each list with it" >&2; exit 1; }
+counts
 if [ -n "$tld" ] && [ ! -e $d/dialect.done ]; then step dialect; python3 -I pipeline/dialect.py $l $R/ref/$l.combined; touch $d/dialect.done; done_step; fi
 case $(cat $R/ref/$l.name 2>/dev/null) in own-*)
   if [ ! -s $R/ref/$l.combined ]; then step own_list; python3 -I pipeline/own_list.py $l $R/ref/$l.combined $R/ref/$l.offensive; done_step; fi;; esac

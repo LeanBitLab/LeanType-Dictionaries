@@ -58,11 +58,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
+      - id: key
+        run: echo "key=$(python3 pipeline/counts_key.py en)" >> "$GITHUB_OUTPUT"
+      - id: counts   # the text counts change only with their sources: downloading and counting is two thirds of a build
+        uses: actions/cache/restore@v4
+        with: &en-counts
+          path: |
+            ~/ldict-data/en
+            ~/ldict-data/ref/en.*
+          key: ${{ steps.key.outputs.key }}
+      - name: Count English
+        if: steps.counts.outputs.cache-hit != 'true'
+        run: bash pipeline/build_lang.sh fetch en eng && bash pipeline/build_lang.sh count en
+      - if: steps.counts.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with: *en-counts
       - name: Build English
         env:
           RELEASE: ${{ needs.plan.outputs.english }}
         run: |
-          bash pipeline/build_lang.sh fetch en eng
           if [ "$RELEASE" = true ]; then bash pipeline/build_lang.sh build en eng; else bash pipeline/build_lang.sh build1 en eng; fi
       - name: Quality gate
         if: needs.plan.outputs.english == 'true'
@@ -102,14 +116,32 @@ jobs:
         with:
           name: english
           path: arms/en_mainfull
-      - name: Build ${{ matrix.lang }}
+      - id: key
+        run: echo "key=$(python3 pipeline/counts_key.py "${{ matrix.lang }}")" >> "$GITHUB_OUTPUT"
+      - id: counts   # the text counts change only with their sources: downloading and counting is two thirds of a build
+        uses: actions/cache/restore@v4
+        with: &lang-counts
+          path: |
+            ~/ldict-data/${{ matrix.lang }}
+            ~/ldict-data/ref/${{ matrix.lang }}.*
+          key: ${{ steps.key.outputs.key }}
+      - name: Count ${{ matrix.lang }}
+        if: steps.counts.outputs.cache-hit != 'true'
         env:
           LANG_ID: ${{ matrix.lang }}
           REF: ${{ matrix.ref }}
         run: |
           t3=$(python3 -c 'import os,sys; sys.path.insert(0,"pipeline"); from words import TAT; print(TAT[os.environ["LANG_ID"].split("_")[0]])')
           bash pipeline/build_lang.sh fetch "$LANG_ID" "$t3"
-          bash pipeline/build_lang.sh build "$LANG_ID" "$t3"
+          bash pipeline/build_lang.sh count "$LANG_ID"
+      - if: steps.counts.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with: *lang-counts
+      - name: Build ${{ matrix.lang }}
+        env:
+          LANG_ID: ${{ matrix.lang }}
+          REF: ${{ matrix.ref }}
+        run: bash pipeline/build_lang.sh build "$LANG_ID"
       - name: Quality gate
         run: pipeline/ci_gate.sh ${{ matrix.lang }}
       - uses: actions/upload-artifact@v4

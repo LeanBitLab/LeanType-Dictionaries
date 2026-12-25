@@ -12,6 +12,10 @@ runs:
         repository: LeanBitLab/LeanType
         path: leantype
         sparse-checkout: app/src/main/jni
+    - uses: actions/cache@v4   # one download from Codeberg instead of one per language; build_lang.sh checks the hash
+      with:
+        path: tools/dicttool_aosp.jar
+        key: dicttool-a8c5bd21
     - shell: bash
       run: |
         sudo apt-get update -q -o Acquire::Retries=3 -o APT::Update::Error-Mode=any && sudo apt-get install -y -qq -o Acquire::Retries=3 hunspell >/dev/null
