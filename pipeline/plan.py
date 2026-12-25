@@ -4,7 +4,7 @@ Usage: plan.py BASE   (prints codes, "all", or nothing)  |  plan.py --test"""
 import ast, re, subprocess, sys
 
 # these run around the build and do not change what is in a dictionary
-NOT_BUILD = re.compile(r"pipeline/(plan|make_release|make_licenses|readme_table|test_release|test_web|counts_key|score_replay|replay_summary|"
+NOT_BUILD = re.compile(r"pipeline/(plan|make_release|make_licenses|readme_table|test_release|test_web|test_own_list|counts_key|score_replay|replay_summary|"
                        r"make_replay_lists|emoji_all|coverage|quality)\.\w+$|pipeline/(replay\w*|push_dev|watch)\.sh$|\.md$")
 
 
