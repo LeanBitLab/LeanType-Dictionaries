@@ -48,7 +48,7 @@ Packs from release v3 on include the emoji dictionary. LeanType installs it toge
 | Basque | ✅ ready | v2 | 200,493 | 96.8% |
 | Belarusian | ✅ ready | v2 | 220,348 | 95.8% |
 | Bemba | ⏳ not released yet | - | - | - |
-| Bosnian | ✅ ready | v1 | 213,189 | 96.4% |
+| Bosnian | ✅ ready | v2 | 202,955 | 95.9% |
 | Bulgarian | ✅ ready | v3 | 898,112 | 98.8% |
 | Catalan | ✅ ready | v3 | 238,956 | 98.6% |
 | Cebuano | 🧪 beta | v1 | 58,255 | 93.7% |
@@ -70,14 +70,14 @@ Packs from release v3 on include the emoji dictionary. LeanType installs it toge
 | Georgian | ✅ ready | v2 | 190,202 | 96.2% |
 | German | ✅ ready | v3 | 1,342,988 | 99.1% |
 | Greek | ✅ ready | v2 | 144,729 | 97.4% |
-| Gujarati | 🧪 beta | v1 | 87,941 | 92.9% |
-| Hausa | ✅ ready | v2 | 73,086 | 98.4% |
+| Gujarati | 🧪 beta | v2 | 86,015 | 92.7% |
+| Hausa | ✅ ready | v3 | 73,094 | 98.4% |
 | Hebrew | ✅ ready | v3 | 236,877 | 97.2% |
 | Hindi | ✅ ready | v3 | 83,547 | 98.3% |
 | Hungarian | ✅ ready | v3 | 1,058,122 | 97.8% |
 | Icelandic | ✅ ready | v3 | 289,228 | 97.8% |
 | Igbo | ⏳ not released yet | - | - | - |
-| Indonesian | ✅ ready | v3 | 231,845 | 95.6% |
+| Indonesian | ✅ ready | v4 | 231,848 | 95.7% |
 | Irish | ✅ ready | v3 | 842,692 | 98.9% |
 | Italian | ✅ ready | v3 | 202,604 | 97.8% |
 | Kabyle | ✅ ready | v2 | 98,093 | 99.0% |
@@ -95,13 +95,13 @@ Packs from release v3 on include the emoji dictionary. LeanType installs it toge
 | Luxembourgish | ✅ ready | v2 | 55,421 | 95.2% |
 | Macedonian | ✅ ready | v2 | 129,816 | 96.0% |
 | Malagasy | 🧪 beta | v2 | 14,485 | 91.3% |
-| Malay | ✅ ready | v1 | 88,816 | 95.7% |
+| Malay | ✅ ready | v2 | 87,037 | 95.7% |
 | Malayalam | 🧪 beta | v2 | 300,166 | 91.9% |
 | Marathi | 🧪 beta | v2 | 73,451 | 90.2% |
 | Meadow Mari | ⏳ not released yet | - | - | - |
 | Mirandese | ⏳ not released yet | - | - | - |
 | Mongolian | 🧪 beta | v2 | 71,494 | 96.3% |
-| Nepali | 🧪 beta | v2 | 597,233 | 90.0% |
+| Nepali | 🧪 beta | v3 | 600,508 | 90.5% |
 | Norwegian Bokmål | ✅ ready | v2 | 1,132,964 | 99.1% |
 | Norwegian Nynorsk | ✅ ready | v2 | 179,318 | 97.8% |
 | Persian | ✅ ready | v3 | 1,520,799 | 96.7% |
@@ -115,7 +115,7 @@ Packs from release v3 on include the emoji dictionary. LeanType installs it toge
 | Sardinian | ⏳ not released yet | - | - | - |
 | Serbian | ✅ ready | v2 | 197,912 | 96.7% |
 | Sinhala | 🧪 beta | v1 | 252,371 | 94.4% |
-| Slovak | ✅ ready | v2 | 741,971 | 98.8% |
+| Slovak | ✅ ready | v3 | 741,772 | 98.8% |
 | Slovenian | ✅ ready | v3 | 1,184,379 | 98.3% |
 | Southern Sotho | 🧪 beta | v2 | 71,964 | 93.3% |
 | Spanish | ✅ ready | v3 | 698,710 | 97.9% |
@@ -127,7 +127,7 @@ Packs from release v3 on include the emoji dictionary. LeanType installs it toge
 | Toki Pona | ⏳ not released yet | - | - | - |
 | Turkish | ✅ ready | v3 | 1,393,804 | 95.1% |
 | Ukrainian | ✅ ready | v3 | 1,347,683 | 98.0% |
-| Urdu | ✅ ready | v1 | 77,620 | 97.8% |
+| Urdu | ✅ ready | v2 | 74,036 | 97.5% |
 | Uzbek | ⏳ not released yet | - | - | - |
 | Vietnamese | ✅ ready | v3 | 11,748 | 98.1% |
 | Yoruba | ⏳ not released yet | - | - | - |
