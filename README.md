@@ -34,104 +34,102 @@ Packs from release v3 on include the emoji dictionary. LeanType installs it toge
 ## 🌍 Languages
 
 <!-- languages:start -->
-50 ready, 23 beta, 23 not released yet.
+52 ready, 28 beta, 14 not released yet.
 
 | language | status | version | words | coverage |
 |---|---|---|---|---|
-| Afrikaans | ✅ ready | v2 | 215,276 | 98.1% |
+| Afrikaans | ✅ ready | v3 | 215,274 | 98.1% |
 | Akan | ⏳ not released yet | - | - | - |
-| Amharic | 🧪 beta | v1 | 352,733 | 94.6% |
-| Arabic | ✅ ready | v2 | 470,783 | 95.3% |
-| Armenian | ✅ ready | v1 | 138,827 | 96.7% |
-| Azerbaijani | 🧪 beta | v1 | 164,492 | 92.8% |
-| Bangla | ✅ ready | v3 | 173,368 | 96.3% |
-| Basque | ✅ ready | v1 | 203,311 | 96.9% |
-| Belarusian | 🧪 beta | v1 | 198,739 | 94.3% |
+| Amharic | 🧪 beta | v2 | 352,657 | 94.6% |
+| Arabic | ✅ ready | v3 | 470,783 | 95.3% |
+| Armenian | ✅ ready | v2 | 135,265 | 96.0% |
+| Azerbaijani | 🧪 beta | v2 | 157,587 | 91.8% |
+| Bangla | ✅ ready | v4 | 173,368 | 96.3% |
+| Basque | ✅ ready | v2 | 200,493 | 96.8% |
+| Belarusian | ✅ ready | v2 | 220,348 | 95.8% |
 | Bemba | ⏳ not released yet | - | - | - |
 | Bosnian | ✅ ready | v1 | 213,189 | 96.4% |
-| Bulgarian | ✅ ready | v2 | 898,113 | 98.8% |
-| Catalan | ✅ ready | v2 | 238,973 | 98.6% |
-| Cebuano | ⏳ not released yet | - | - | 83.7% |
+| Bulgarian | ✅ ready | v3 | 898,112 | 98.8% |
+| Catalan | ✅ ready | v3 | 238,956 | 98.6% |
+| Cebuano | 🧪 beta | v1 | 58,255 | 93.7% |
 | Central Kurdish | 🧪 beta | v1 | 104,715 | 90.3% |
 | Chuvash | ⏳ not released yet | - | - | - |
-| Croatian | ✅ ready | v1 | 1,090,156 | 99.0% |
-| Czech | ✅ ready | v2 | 3,154,966 | 99.5% |
-| Dagbani | ⏳ not released yet | - | - | - |
-| Danish | ✅ ready | v2 | 1,383,572 | 99.5% |
-| Dutch | ✅ ready | v2 | 529,765 | 99.4% |
-| English | ✅ ready | v2 | 280,155 | 99.8% |
-| English (UK) | ✅ ready | v2 | 278,539 | 99.6% |
-| Esperanto | ✅ ready | v2 | 249,832 | 97.9% |
-| Estonian | 🧪 beta | v2 | 724,290 | 94.0% |
-| Ewe | ⏳ not released yet | - | - | - |
-| Finnish | 🧪 beta | v2 | 322,934 | 93.6% |
-| French | ✅ ready | v2 | 670,973 | 99.7% |
-| Ga | 🧪 beta | v1 | 12,652 | 94.7% |
-| Galician | ✅ ready | v2 | 171,045 | 98.2% |
-| Georgian | 🧪 beta | v1 | 173,588 | 93.9% |
-| German | ✅ ready | v2 | 1,343,006 | 99.1% |
-| Greek | ✅ ready | v1 | 150,707 | 98.0% |
+| Croatian | ✅ ready | v2 | 1,090,123 | 99.1% |
+| Czech | ✅ ready | v3 | 3,154,951 | 99.5% |
+| Danish | ✅ ready | v3 | 1,383,503 | 99.5% |
+| Dutch | ✅ ready | v3 | 529,753 | 99.4% |
+| English | ✅ ready | v3 | 280,142 | 99.8% |
+| English (UK) | ✅ ready | v3 | 278,537 | 99.6% |
+| Esperanto | ✅ ready | v3 | 249,832 | 97.9% |
+| Estonian | 🧪 beta | v3 | 724,290 | 94.0% |
+| Ewe | 🧪 beta | v1 | 22,546 | 90.8% |
+| Finnish | 🧪 beta | v3 | 346,723 | 94.6% |
+| French | ✅ ready | v3 | 670,966 | 99.7% |
+| Ga | 🧪 beta | v2 | 12,652 | 94.7% |
+| Galician | ✅ ready | v3 | 170,859 | 98.2% |
+| Georgian | ✅ ready | v2 | 190,202 | 96.2% |
+| German | ✅ ready | v3 | 1,342,988 | 99.1% |
+| Greek | ✅ ready | v2 | 144,729 | 97.4% |
 | Gujarati | 🧪 beta | v1 | 87,941 | 92.9% |
-| Hausa | ✅ ready | v1 | 74,696 | 98.4% |
-| Hebrew | ✅ ready | v2 | 246,888 | 97.3% |
-| Hindi | ✅ ready | v2 | 84,953 | 98.1% |
-| Hungarian | ✅ ready | v2 | 1,058,127 | 97.8% |
-| Icelandic | ✅ ready | v2 | 289,228 | 97.8% |
+| Hausa | ✅ ready | v2 | 73,086 | 98.4% |
+| Hebrew | ✅ ready | v3 | 236,877 | 97.2% |
+| Hindi | ✅ ready | v3 | 83,547 | 98.3% |
+| Hungarian | ✅ ready | v3 | 1,058,122 | 97.8% |
+| Icelandic | ✅ ready | v3 | 289,228 | 97.8% |
 | Igbo | ⏳ not released yet | - | - | - |
-| Indonesian | ✅ ready | v2 | 229,430 | 95.2% |
-| Irish | ✅ ready | v2 | 842,763 | 98.9% |
-| Italian | ✅ ready | v2 | 202,606 | 97.8% |
-| Kabyle | ✅ ready | v1 | 98,093 | 99.0% |
+| Indonesian | ✅ ready | v3 | 231,845 | 95.6% |
+| Irish | ✅ ready | v3 | 842,692 | 98.9% |
+| Italian | ✅ ready | v3 | 202,604 | 97.8% |
+| Kabyle | ✅ ready | v2 | 98,093 | 99.0% |
 | Kaitag | ⏳ not released yet | - | - | - |
-| Kannada | 🧪 beta | v1 | 265,726 | 90.8% |
-| Kazakh | 🧪 beta | v2 | 1,194,818 | 90.4% |
+| Kannada | 🧪 beta | v2 | 265,659 | 90.8% |
+| Kazakh | 🧪 beta | v3 | 1,198,981 | 91.1% |
 | Kikuyu | ⏳ not released yet | - | - | - |
-| Korean | ⏳ not released yet | - | - | - |
-| Kyrgyz | ⏳ not released yet | - | - | - |
+| Korean | 🧪 beta | v1 | 493,125 | 91.7% |
+| Kyrgyz | 🧪 beta | v1 | 159,830 | 93.7% |
 | Latin | 🧪 beta | v1 | 135,095 | 90.3% |
-| Latvian | ✅ ready | v2 | 346,832 | 98.4% |
-| Lingala | ⏳ not released yet | - | - | - |
-| Lithuanian | ✅ ready | v2 | 442,632 | 98.2% |
-| Luganda | ⏳ not released yet | - | - | - |
-| Luxembourgish | ✅ ready | v1 | 58,895 | 95.6% |
-| Macedonian | ✅ ready | v1 | 131,729 | 96.3% |
+| Latvian | ✅ ready | v3 | 346,810 | 98.4% |
+| Lingala | 🧪 beta | v1 | 27,950 | 93.2% |
+| Lithuanian | ✅ ready | v3 | 442,628 | 98.2% |
+| Luganda | 🧪 beta | v1 | 89,855 | 91.3% |
+| Luxembourgish | ✅ ready | v2 | 55,421 | 95.2% |
+| Macedonian | ✅ ready | v2 | 129,816 | 96.0% |
 | Malagasy | 🧪 beta | v2 | 14,485 | 91.3% |
 | Malay | ✅ ready | v1 | 88,816 | 95.7% |
-| Malayalam | 🧪 beta | v1 | 300,289 | 91.9% |
-| Mansi | ⏳ not released yet | - | - | - |
-| Marathi | 🧪 beta | v1 | 75,147 | 90.5% |
+| Malayalam | 🧪 beta | v2 | 300,166 | 91.9% |
+| Marathi | 🧪 beta | v2 | 73,451 | 90.2% |
 | Meadow Mari | ⏳ not released yet | - | - | - |
 | Mirandese | ⏳ not released yet | - | - | - |
-| Mongolian | 🧪 beta | v1 | 72,091 | 96.4% |
+| Mongolian | 🧪 beta | v2 | 71,494 | 96.3% |
 | Nepali | 🧪 beta | v2 | 597,233 | 90.0% |
-| Norwegian Bokmål | ✅ ready | v1 | 1,132,996 | - |
-| Norwegian Nynorsk | ✅ ready | v1 | 183,979 | 97.9% |
-| Persian | ✅ ready | v2 | 1,520,799 | 96.5% |
+| Norwegian Bokmål | ✅ ready | v2 | 1,132,964 | 99.1% |
+| Norwegian Nynorsk | ✅ ready | v2 | 179,318 | 97.8% |
+| Persian | ✅ ready | v3 | 1,520,799 | 96.7% |
 | Piedmontese | 🧪 beta | v1 | 33,283 | 90.5% |
-| Polish | ✅ ready | v2 | 2,599,598 | 99.6% |
-| Portuguese | ✅ ready | v2 | 1,182,526 | 99.2% |
-| Portuguese (Brazil) | ✅ ready | v2 | 520,798 | 99.6% |
-| Romanian | ✅ ready | v2 | 2,438,595 | 99.5% |
+| Polish | ✅ ready | v3 | 2,599,588 | 99.6% |
+| Portuguese | ✅ ready | v3 | 1,182,506 | 99.2% |
+| Portuguese (Brazil) | ✅ ready | v3 | 520,781 | 99.6% |
+| Romanian | ✅ ready | v3 | 2,438,624 | 99.5% |
 | Rukai | ⏳ not released yet | - | - | - |
-| Russian | ✅ ready | v2 | 1,542,011 | 99.5% |
+| Russian | ✅ ready | v3 | 1,542,008 | 99.5% |
 | Sardinian | ⏳ not released yet | - | - | - |
-| Serbian | ✅ ready | v1 | 198,016 | 96.7% |
-| Sinhala | ⏳ not released yet | - | - | - |
+| Serbian | ✅ ready | v2 | 197,912 | 96.7% |
+| Sinhala | 🧪 beta | v1 | 252,371 | 94.4% |
 | Slovak | ✅ ready | v2 | 741,971 | 98.8% |
-| Slovenian | ✅ ready | v2 | 1,184,390 | 98.3% |
-| Southern Sotho | 🧪 beta | v1 | 96,956 | 93.3% |
-| Spanish | ✅ ready | v2 | 698,725 | 97.9% |
-| Swahili | 🧪 beta | v1 | 86,434 | 93.6% |
-| Swedish | ✅ ready | v2 | 1,129,239 | 99.5% |
-| Tagalog | 🧪 beta | v1 | 23,170 | 92.1% |
-| Tamil | 🧪 beta | v1 | 277,959 | 91.5% |
-| Telugu | 🧪 beta | v1 | 237,548 | 91.2% |
+| Slovenian | ✅ ready | v3 | 1,184,379 | 98.3% |
+| Southern Sotho | 🧪 beta | v2 | 71,964 | 93.3% |
+| Spanish | ✅ ready | v3 | 698,710 | 97.9% |
+| Swahili | 🧪 beta | v2 | 91,562 | 94.5% |
+| Swedish | ✅ ready | v3 | 1,129,198 | 99.5% |
+| Tagalog | 🧪 beta | v2 | 22,963 | 92.1% |
+| Tamil | 🧪 beta | v2 | 277,499 | 91.4% |
+| Telugu | 🧪 beta | v2 | 237,422 | 91.2% |
 | Toki Pona | ⏳ not released yet | - | - | - |
-| Turkish | ✅ ready | v2 | 1,393,801 | 95.1% |
-| Ukrainian | ✅ ready | v2 | 1,347,683 | 98.0% |
+| Turkish | ✅ ready | v3 | 1,393,804 | 95.1% |
+| Ukrainian | ✅ ready | v3 | 1,347,683 | 98.0% |
 | Urdu | ✅ ready | v1 | 77,620 | 97.8% |
 | Uzbek | ⏳ not released yet | - | - | - |
-| Vietnamese | ✅ ready | v2 | 11,748 | 98.1% |
+| Vietnamese | ✅ ready | v3 | 11,748 | 98.1% |
 | Yoruba | ⏳ not released yet | - | - | - |
 | Zulu | ⏳ not released yet | - | - | - |
 <!-- languages:end -->
