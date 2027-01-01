@@ -49,8 +49,8 @@ Packs from release v3 on include the emoji dictionary. LeanType installs it toge
 | Belarusian | ✅ ready | v2 | 220,348 | 95.8% |
 | Bemba | ⏳ not released yet | - | - | - |
 | Bosnian | ✅ ready | v2 | 202,955 | 95.9% |
-| Bulgarian | ✅ ready | v3 | 898,112 | 98.8% |
-| Catalan | ✅ ready | v3 | 238,956 | 98.6% |
+| Bulgarian | ✅ ready | v4 | 898,112 | 98.8% |
+| Catalan | ✅ ready | v4 | 238,946 | 98.6% |
 | Cebuano | 🧪 beta | v1 | 58,255 | 93.7% |
 | Central Kurdish | 🧪 beta | v1 | 104,715 | 90.3% |
 | Chuvash | ⏳ not released yet | - | - | - |
@@ -64,7 +64,7 @@ Packs from release v3 on include the emoji dictionary. LeanType installs it toge
 | Estonian | 🧪 beta | v3 | 724,290 | 94.0% |
 | Ewe | 🧪 beta | v1 | 22,546 | 90.8% |
 | Finnish | 🧪 beta | v3 | 346,723 | 94.6% |
-| French | ✅ ready | v3 | 670,966 | 99.7% |
+| French | ✅ ready | v4 | 670,956 | 99.7% |
 | Ga | 🧪 beta | v2 | 12,652 | 94.7% |
 | Galician | ✅ ready | v3 | 170,859 | 98.2% |
 | Georgian | ✅ ready | v2 | 190,202 | 96.2% |
@@ -77,8 +77,8 @@ Packs from release v3 on include the emoji dictionary. LeanType installs it toge
 | Hungarian | ✅ ready | v3 | 1,058,122 | 97.8% |
 | Icelandic | ✅ ready | v3 | 289,228 | 97.8% |
 | Igbo | ⏳ not released yet | - | - | - |
-| Indonesian | ✅ ready | v4 | 231,848 | 95.7% |
-| Irish | ✅ ready | v3 | 842,692 | 98.9% |
+| Indonesian | ✅ ready | v5 | 231,848 | 95.7% |
+| Irish | ✅ ready | v4 | 842,575 | 98.9% |
 | Italian | ✅ ready | v3 | 202,604 | 97.8% |
 | Kabyle | ✅ ready | v2 | 98,093 | 99.0% |
 | Kaitag | ⏳ not released yet | - | - | - |
@@ -107,11 +107,11 @@ Packs from release v3 on include the emoji dictionary. LeanType installs it toge
 | Persian | ✅ ready | v3 | 1,520,799 | 96.7% |
 | Piedmontese | 🧪 beta | v1 | 33,283 | 90.5% |
 | Polish | ✅ ready | v3 | 2,599,588 | 99.6% |
-| Portuguese | ✅ ready | v3 | 1,182,506 | 99.2% |
+| Portuguese | ✅ ready | v4 | 1,182,486 | 99.2% |
 | Portuguese (Brazil) | ✅ ready | v3 | 520,781 | 99.6% |
-| Romanian | ✅ ready | v3 | 2,438,624 | 99.5% |
+| Romanian | ✅ ready | v4 | 2,438,543 | 99.5% |
 | Rukai | ⏳ not released yet | - | - | - |
-| Russian | ✅ ready | v3 | 1,542,008 | 99.5% |
+| Russian | ✅ ready | v4 | 1,542,006 | 99.5% |
 | Sardinian | ⏳ not released yet | - | - | - |
 | Serbian | ✅ ready | v2 | 197,912 | 96.7% |
 | Sinhala | 🧪 beta | v1 | 252,371 | 94.4% |
