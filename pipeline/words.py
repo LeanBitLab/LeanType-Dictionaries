@@ -5,7 +5,12 @@ _M = "".join(chr(c) for c in range(sys.maxunicode + 1) if unicodedata.category(c
 _PART = rf"[^\W\d_](?:[^\W\d_]|[{_M}‌‍])*"
 # punctuation that is part of a word: apostrophe, Catalan middle dot (col·legi), quote marks inside Hebrew abbreviations (צה"ל)
 _JOIN = r"""(?:'|(?<=[lL])·(?=[lL])|(?<=[א-ת])["'](?=[א-ת]))"""
-WORD = rf"{_PART}(?:{_JOIN}{_PART})*"
+# languages that write everyday words with a hyphen (Romanian s-a, m-am): without it these words count as never seen
+HYPHENATED = {"bg", "ca", "ceb", "fr", "ga", "id", "kk", "ms", "pt", "ro", "ru", "tl"}
+def word_pattern(lang):
+    join = rf"(?:-|{_JOIN})" if lang.split("_")[0] in HYPHENATED else _JOIN
+    return rf"{_PART}(?:{join}{_PART})*"
+WORD = word_pattern(os.environ.get("LDICT_LANG", ""))
 # NFC splits the Bengali letters ড় ঢ় য় (composition exclusions); word lists and keyboards use the single characters
 _BN = (("\u09a1\u09bc", "\u09dc"), ("\u09a2\u09bc", "\u09dd"), ("\u09af\u09bc", "\u09df"))
 # older Malayalam text spells the final consonants (chillu) as consonant + virama + joiner; keyboards type the single letter
@@ -66,6 +71,9 @@ if __name__ == "__main__":
     assert nfc("\u09b9\u09df") == nfc("\u09b9\u09af\u09bc") == "\u09b9\u09df"
     for text, want in [('צה"ל ו"שלום" בע״מ', ['צה"ל', 'ו"שלום', 'בע"מ']), ('"שלום" col·legi a · b say "hi"', ['שלום', 'col·legi', 'a', 'b', 'say', 'hi'])]:
         assert re.findall(WORD, nfc(text)) == want, (text, re.findall(WORD, nfc(text)))
+    hyphens = "- M-am dus într-o casă - s-a -i 1-a"
+    assert re.findall(word_pattern("ro"), hyphens) == ["M-am", "dus", "într-o", "casă", "s-a", "i", "a"]
+    assert re.findall(word_pattern("en"), "s-a") == ["s", "a"]
     assert re.findall(WORD, "abc123_def") == ["abc", "def"]; print("ok")
 # web text labelled as one language holds pages of a neighbour in the same script; two of its common words mark such a page
 _RU = {"что", "это", "как", "или", "если", "также", "только", "который", "которые", "был", "было"}
