@@ -8,6 +8,17 @@ NOT_BUILD = re.compile(r"pipeline/(plan|make_release|make_licenses|readme_table|
                        r"make_replay_lists|emoji_all|coverage|quality)\.\w+$|pipeline/(replay\w*|push_dev|watch)\.sh$|\.md$")
 
 
+def shared(words):
+    """words.py without its two per-language lines: the Tatoeba codes (they only change when a language is added, which
+    languages.tsv already says) and the languages that count words with a hyphen"""
+    return re.sub(r"(?m)^(TAT|HYPHENATED) = .*$", "", words)
+
+
+def hyphenated(words):
+    found = re.search(r"(?m)^HYPHENATED = (.*)$", words)
+    return set(re.findall(r'"(\w+)"', found[1])) if found else set()
+
+
 def rows(tsv):
     return {l.split("\t")[0]: l for l in tsv.splitlines() if l and not l.startswith("#")}
 
@@ -39,8 +50,6 @@ def users(path, new, build_sh):
 
 
 def pick(changed, old_tsv, new_tsv, old_words, new_words, show=lambda path: None, build_sh=""):
-    # the Tatoeba codes in words.py only change when a language is added, which languages.tsv already says
-    no_tat = lambda s: re.sub(r"(?m)^TAT = .*$", "", s)
     old, new = rows(old_tsv), rows(new_tsv)
     out = {l for l in new if old.get(l) != new[l]}
     for path in changed:
@@ -51,7 +60,8 @@ def pick(changed, old_tsv, new_tsv, old_words, new_words, show=lambda path: None
             a, b = (set(x for x in t.splitlines() if x and x[0] != "#") for t in show(path))
             out |= {x.split("\t")[0] for x in a ^ b} & new.keys()
         elif path == "pipeline/words.py":
-            if no_tat(old_words) != no_tat(new_words): return ["all"]
+            if shared(old_words) != shared(new_words): return ["all"]
+            out |= {l for l in new if l.split("_")[0] in hyphenated(old_words) ^ hyphenated(new_words)}
         elif path.startswith(("pipeline/", "host/")) and not NOT_BUILD.search(path):
             before_after = show(path)  # None: added or deleted
             if before_after and meaning(path, before_after[0]) == meaning(path, before_after[1]): continue
@@ -68,6 +78,8 @@ def demo():
     assert pick(["removals/de.txt", "README.md", "pipeline/make_release.py"], t, t, w, w) == ["de"]
     assert pick(["languages.tsv", "pipeline/words.py"], t, t + "fr\tFrench\t\n", w, w.replace("eng", "eng fr:fra")) == ["fr"]
     assert pick(["pipeline/words.py"], t, t, w, w.replace("1", "2")) == ["all"]
+    h = w + 'HYPHENATED = {"fr"}\n'
+    assert pick(["pipeline/words.py"], t, t, h, h.replace('{', '{"en", ')) == ["en", "en_GB"]
     assert pick(["pipeline/build_xx.py"], t, t, w, w) == ["all"]
     assert pick(["pipeline/coverage.py", "pipeline/quality.py"], t, t, w, w) == []
     assert pick(["README.md", "pipeline/README.md"], t, t, w, w) == []
