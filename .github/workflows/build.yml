@@ -1,6 +1,7 @@
 name: Build dictionaries
 # Builds the chosen languages and prepares a DRAFT release. Nothing is public until that draft is published.
-# A push to main builds what changed since the last published release (pipeline/plan.py).
+# A push to main builds what changed since the last published release (pipeline/plan.py), but never all languages:
+# a change that affects every language only leaves a warning, start the workflow by hand with the codes that need it.
 on:
   push:
     branches: [main]
@@ -8,9 +9,8 @@ on:
   workflow_dispatch:
     inputs:
       languages:
-        description: 'Language codes from languages.tsv separated by spaces, or "all"'
+        description: 'Language codes from languages.tsv separated by spaces; "all" builds about 80, only when every dictionary really changes'
         required: true
-        default: all
 
 permissions:
   contents: read
@@ -35,6 +35,10 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = push ]; then
             base=$(git tag --list 'v*' --sort=-v:refname | head -n 1)
             if [ -n "$base" ]; then WANT=$(python3 pipeline/plan.py "$base"); else WANT=all; fi
+            if [ "$WANT" = all ]; then
+              echo "::warning::This change can affect every language, so nothing was built. Run this workflow by hand with the codes that need it."
+              WANT=
+            fi
             export WANT
             echo "changed since ${base:-the start}: ${WANT:-nothing}"
           fi
