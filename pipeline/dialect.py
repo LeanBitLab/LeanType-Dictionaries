@@ -19,6 +19,8 @@ assert regional and plain, f"spellchecker missing for {l} or {base} (is hunspell
 # only lower-case words are spellings: names and brands the other spellchecker happens to know stay
 drop = {w for w in (have & plain) - regional if w.islower()}
 if base != "en": drop -= spelled("en", drop)   # loanwords (email, online)
+# the Brazilian spellchecker knows sexta-feira only as two words: one the region's own text uses stays unless a part of it is a base spelling
+drop = {w for w in drop if "-" not in w or vocab.get(w, 0) < 5 or any(p in drop for p in w.split("-"))}
 caps = f"{D}/data/{l}/tok/caps.tsv"
 upper = {w for w, n, c in (x.rstrip("\n").split("\t") for x in open(caps, encoding="utf-8")) if int(n) >= 5 and int(c) >= 0.8 * int(n)}
 def bare(w): return "".join(c for c in unicodedata.normalize("NFD", w) if unicodedata.category(c) != "Mn")
