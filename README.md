@@ -51,7 +51,7 @@ Packs from release v3 on include the emoji dictionary. LeanType installs it toge
 | Bosnian | ✅ ready | v2 | 202,955 | 95.9% |
 | Bulgarian | ✅ ready | v4 | 898,112 | 98.8% |
 | Catalan | ✅ ready | v4 | 238,946 | 98.6% |
-| Cebuano | 🧪 beta | v1 | 58,255 | 93.7% |
+| Cebuano | 🧪 beta | v2 | 61,506 | 93.3% |
 | Central Kurdish | 🧪 beta | v1 | 104,715 | 90.3% |
 | Chuvash | ⏳ not released yet | - | - | - |
 | Croatian | ✅ ready | v2 | 1,090,123 | 99.1% |
@@ -83,7 +83,7 @@ Packs from release v3 on include the emoji dictionary. LeanType installs it toge
 | Kabyle | ✅ ready | v2 | 98,093 | 99.0% |
 | Kaitag | ⏳ not released yet | - | - | - |
 | Kannada | 🧪 beta | v2 | 265,659 | 90.8% |
-| Kazakh | 🧪 beta | v3 | 1,198,981 | 91.1% |
+| Kazakh | 🧪 beta | v4 | 1,198,944 | 91.1% |
 | Kikuyu | ⏳ not released yet | - | - | - |
 | Korean | 🧪 beta | v1 | 493,125 | 91.7% |
 | Kyrgyz | 🧪 beta | v1 | 159,830 | 93.7% |
@@ -95,7 +95,7 @@ Packs from release v3 on include the emoji dictionary. LeanType installs it toge
 | Luxembourgish | ✅ ready | v2 | 55,421 | 95.2% |
 | Macedonian | ✅ ready | v2 | 129,816 | 96.0% |
 | Malagasy | 🧪 beta | v2 | 14,485 | 91.3% |
-| Malay | ✅ ready | v2 | 87,037 | 95.7% |
+| Malay | ✅ ready | v3 | 90,205 | 95.6% |
 | Malayalam | 🧪 beta | v2 | 300,166 | 91.9% |
 | Marathi | 🧪 beta | v2 | 73,451 | 90.2% |
 | Meadow Mari | ⏳ not released yet | - | - | - |
@@ -108,7 +108,7 @@ Packs from release v3 on include the emoji dictionary. LeanType installs it toge
 | Piedmontese | 🧪 beta | v1 | 33,283 | 90.5% |
 | Polish | ✅ ready | v3 | 2,599,588 | 99.6% |
 | Portuguese | ✅ ready | v4 | 1,182,486 | 99.2% |
-| Portuguese (Brazil) | ✅ ready | v3 | 520,781 | 99.6% |
+| Portuguese (Brazil) | ✅ ready | v4 | 524,863 | 99.6% |
 | Romanian | ✅ ready | v4 | 2,438,543 | 99.5% |
 | Rukai | ⏳ not released yet | - | - | - |
 | Russian | ✅ ready | v4 | 1,542,006 | 99.5% |
@@ -121,7 +121,7 @@ Packs from release v3 on include the emoji dictionary. LeanType installs it toge
 | Spanish | ✅ ready | v3 | 698,710 | 97.9% |
 | Swahili | 🧪 beta | v2 | 91,562 | 94.5% |
 | Swedish | ✅ ready | v3 | 1,129,198 | 99.5% |
-| Tagalog | 🧪 beta | v2 | 22,963 | 92.1% |
+| Tagalog | 🧪 beta | v3 | 22,999 | 92.0% |
 | Tamil | 🧪 beta | v2 | 277,499 | 91.4% |
 | Telugu | 🧪 beta | v2 | 237,422 | 91.2% |
 | Toki Pona | ⏳ not released yet | - | - | - |
